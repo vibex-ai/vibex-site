@@ -323,7 +323,7 @@ document.querySelector("#app").innerHTML = `
                     </div>
                   </div>
                   <div class="vx-titlebar-main" data-desktop-title-main>
-                    <span class="vx-titlebar-section" data-desktop-chrome-section hidden><span class="vx-titlebar-section-tile" data-desktop-chrome-icon></span><strong data-desktop-chrome-label></strong></span>
+                    <span class="vx-titlebar-section" data-desktop-chrome-section hidden><span class="vx-titlebar-section-tile" data-desktop-chrome-icon></span><strong data-desktop-chrome-label></strong><button class="vx-titlebar-refresh" type="button" data-desktop-chrome-refresh hidden data-i18n-aria="showcase.desktop.usage.refresh" aria-label="Refresh"><i data-lucide="rotate-ccw"></i></button></span>
                     <div class="vx-titlebar-session" data-desktop-chrome-session>
                       <span class="vx-session-title" data-desktop-title>Refactor agent session timeline</span>
                       <button class="vx-chrome-btn is-sm" type="button" aria-label="Session actions"><i data-lucide="ellipsis"></i></button>
@@ -889,17 +889,11 @@ document.querySelector("#app").innerHTML = `
 
                     <section class="vx-panel" data-desktop-panel="usage">
                       <div class="vx-usage">
-                        <div class="vx-usage-header">
-                          <i data-lucide="activity"></i>
-                          <strong data-i18n="showcase.desktop.usage">Usage Statistics</strong>
-                          <span class="vx-usage-spacer"></span>
-                          <button class="vx-icon-btn is-sm" type="button" aria-label="Refresh"><i data-lucide="rotate-cw"></i></button>
-                        </div>
                         <div class="vx-usage-toolbar">
                           <div class="vx-usage-range">
                             <button type="button" data-i18n="showcase.desktop.usage.today">Today</button>
-                            <button type="button" data-i18n="showcase.desktop.usage.days7">7 days</button>
-                            <button class="is-active" type="button" data-i18n="showcase.desktop.usage.days30">30 days</button>
+                            <button class="is-active" type="button" data-i18n="showcase.desktop.usage.days7">7 days</button>
+                            <button type="button" data-i18n="showcase.desktop.usage.days30">30 days</button>
                             <button type="button" data-i18n="showcase.desktop.usage.all">All</button>
                           </div>
                           <span class="vx-usage-spacer"></span>
@@ -2370,6 +2364,10 @@ function syncTitleSection(view) {
         label.setAttribute("data-i18n", section.label);
         label.textContent = translate(currentLanguage, section.label);
       }
+      // Only the Usage Statistics plate carries the refresh control; the
+      // Config Center plate is a bare tile and label.
+      const refresh = plate.querySelector("[data-desktop-chrome-refresh]");
+      if (refresh) refresh.hidden = view !== "usage";
       renderIcons();
     }
   }

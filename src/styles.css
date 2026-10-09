@@ -999,6 +999,30 @@ h3 {
   height: 14px;
 }
 
+.vx-titlebar-refresh {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  margin-left: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vx-fg);
+  cursor: pointer;
+}
+
+.vx-titlebar-refresh svg {
+  width: 15px;
+  height: 15px;
+}
+
+.vx-titlebar-refresh:hover {
+  background: color-mix(in srgb, var(--vx-muted) 50%, transparent);
+}
+
 .vx-titlebar-section strong {
   overflow: hidden;
   font-size: 12.25px;
@@ -4590,28 +4614,28 @@ h3 {
 
 .vx-usage-range {
   display: flex;
-  height: 32px;
+  height: 24px;
+  flex: none;
   align-items: center;
   gap: 2px;
-  margin-right: 4px;
-  padding: 0 3px;
-  border: 1px solid var(--vx-border-soft);
-  border-radius: 8px;
-  background: rgba(39, 39, 42, 0.2);
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--vx-muted);
 }
 
 .vx-usage-range button {
   display: flex;
-  height: 24px;
+  height: 20px;
   align-items: center;
-  padding: 0 10px;
+  padding: 0 7px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 4px;
   background: transparent;
   color: var(--vx-muted-fg);
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 12.25px;
+  white-space: nowrap;
+  transition: background 0.2s cubic-bezier(0, 0, 0.58, 1), color 0.2s cubic-bezier(0, 0, 0.58, 1);
 }
 
 .vx-usage-range button:hover {
@@ -4619,31 +4643,33 @@ h3 {
 }
 
 .vx-usage-range button.is-active {
-  background: var(--vx-selected);
+  background: var(--vx-bg);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1), 0 1px 1px -1px rgba(0, 0, 0, 0.1);
   color: var(--vx-fg);
 }
 
 .vx-usage-filter {
   display: inline-flex;
-  height: 32px;
+  height: 21px;
   align-items: center;
-  gap: 6px;
-  padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 5.25px;
+  padding: 0 7px;
+  border: 1px solid var(--vx-border);
   border-radius: 6px;
   background: transparent;
-  color: var(--vx-muted-fg);
+  color: var(--vx-fg);
   cursor: pointer;
-  font-size: 12px;
+  font-size: 12.25px;
 }
 
 .vx-usage-filter:hover {
-  color: var(--vx-fg);
+  background: color-mix(in srgb, var(--vx-muted) 50%, transparent);
 }
 
 .vx-usage-filter svg {
-  width: 13px;
-  height: 13px;
+  width: 12.25px;
+  height: 12.25px;
+  opacity: 0.72;
 }
 
 .vx-usage-filter svg:last-child {
@@ -4708,36 +4734,56 @@ h3 {
   display: grid;
   flex: none;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10.5px;
 }
 
+@media (max-width: 1179px) {
+  .vx-usage-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  .vx-usage-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Summary tile: rounded-8 surface on the card plate at 72%, a 20px icon
+   chip, and a text_xl semibold value. */
 .vx-usage-metric {
   display: flex;
-  height: 72px;
+  min-width: 0;
+  min-height: 69px;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  gap: 7px;
+  padding: 10.5px 12.25px;
+  border: 1px solid var(--vx-border);
   border-radius: 8px;
-  background: var(--vx-card);
+  background: color-mix(in srgb, var(--vx-card) 72%, var(--vx-bg));
 }
 
 .vx-usage-mlabel {
   display: flex;
+  min-width: 0;
   align-items: center;
-  gap: 5px;
+  gap: 5.25px;
   overflow: hidden;
   color: var(--vx-muted-fg);
-  font-size: 11px;
+  font-size: 10.5px;
   white-space: nowrap;
 }
 
 .vx-usage-mlabel svg {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   flex: none;
-  color: rgba(228, 228, 231, 0.82);
+  padding: 4px;
+  box-sizing: content-box;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--vx-primary) 8%, transparent);
+  color: color-mix(in srgb, var(--vx-primary) 82%, transparent);
 }
 
 .vx-usage-metric strong {
@@ -4753,10 +4799,11 @@ h3 {
   display: flex;
   flex: none;
   flex-direction: column;
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--vx-border-soft);
-  border-bottom: 1px solid var(--vx-border-soft);
+  gap: 10.5px;
+  padding: 10.5px 14px;
+  border: 1px solid var(--vx-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vx-card) 72%, var(--vx-bg));
 }
 
 .vx-usage-trendhead {
@@ -4818,9 +4865,12 @@ h3 {
   height: 176px;
 }
 
+/* Grid lines are the border hairline, dashed [4, 2], with the floor line
+   dropped — four lines for five ticks. */
 .vx-chart-grid {
-  stroke: rgba(255, 255, 255, 0.07);
+  stroke: var(--vx-border);
   stroke-width: 1;
+  stroke-dasharray: 4 2;
 }
 
 .vx-chart-axis text {
@@ -4988,24 +5038,23 @@ h3 {
 
 .vx-usage-tr {
   display: flex;
+  height: 42px;
   min-height: 42px;
   align-items: center;
-  padding: 0 10px;
-  font-size: 12px;
+  padding: 0 8px;
+  font-size: 10.5px;
 }
 
 .vx-usage-tr.is-head {
-  height: 34px;
-  min-height: 34px;
-  border-bottom: 1px solid var(--vx-border-soft);
-  background: rgba(39, 39, 42, 0.28);
+  height: 42px;
+  min-height: 42px;
+  border-bottom: 1px solid color-mix(in srgb, var(--vx-border) 55%, transparent);
   color: var(--vx-muted-fg);
-  font-size: 11px;
   font-weight: 500;
 }
 
 .vx-usage-tr:not(.is-head):nth-child(odd) {
-  background: rgba(39, 39, 42, 0.16);
+  background: color-mix(in srgb, var(--vx-muted) 35%, transparent);
 }
 
 .vx-usage-tr > span {
@@ -7745,7 +7794,7 @@ h3 {
 }
 
 .desktop-app.is-light .vx-chart-grid {
-  stroke: rgba(9, 9, 11, 0.08);
+  stroke: var(--vx-border);
 }
 
 .desktop-app.is-light .vx-usage-legend button.is-active {

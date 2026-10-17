@@ -144,8 +144,6 @@ import deepseekHarness from "./assets/agents/deepseek-harness.svg";
 import devin from "./assets/agents/devin.svg";
 import devinLight from "./assets/agents/devin-light.svg";
 import gemini from "./assets/agents/gemini.svg";
-import glmAcpAgent from "./assets/agents/glm-acp-agent.svg";
-import glmAcpAgentLight from "./assets/agents/glm-acp-agent-light.svg";
 import grok from "./assets/agents/grok.svg";
 import grokLight from "./assets/agents/grok-light.svg";
 import hermes from "./assets/agents/hermes.svg";
@@ -156,7 +154,6 @@ import openaiLight from "./assets/agents/openai-light.svg";
 import opencode from "./assets/agents/opencode.svg";
 import pi from "./assets/agents/pi.svg";
 import piLight from "./assets/agents/pi-light.svg";
-import qwen from "./assets/agents/qwen.svg";
 import zcode from "./assets/agents/zcode.svg";
 import zcodeLight from "./assets/agents/zcode-light.svg";
 import importIcon from "./assets/icons/import.svg";
@@ -193,6 +190,43 @@ function detectDownloadPlatform() {
 }
 
 const downloadPlatform = detectDownloadPlatform();
+
+// The built-in presets Vibex actually exposes to users, in the order the
+// runtime catalog presents them (USER_VISIBLE_AGENT_IDS in
+// crates/core/src/agent_config.rs). The ACP catalog carries more integrations
+// than the product surfaces, so this list is the public one.
+//
+// The marks are the dark-page variants: this page has no light theme, so the
+// themed marks ship at #fafafa and the colored ones already read on the ground.
+const builtInAgents = [
+  { name: "Google Antigravity", logo: antigravity },
+  { name: "Claude Code", logo: claude },
+  { name: "Cline", logo: clineLight },
+  { name: "Codebuddy", logo: codebuddyCode },
+  { name: "Codex", logo: openaiLight },
+  { name: "Cursor", logo: cursorLight },
+  { name: "Gemini CLI", logo: gemini },
+  { name: "GitHub Copilot", logo: copilotLight },
+  { name: "Devin CLI", logo: devinLight },
+  { name: "Grok Build", logo: grokLight },
+  { name: "Hermes", logo: hermesLight },
+  { name: "Kimi Code CLI", logo: kimi },
+  { name: "OpenCode", logo: opencode },
+  { name: "Pi", logo: piLight },
+  { name: "ZCode", logo: zcodeLight },
+  { name: "DeepSeek Harness", logo: deepseekHarness },
+];
+
+// One marquee set: every built-in mark once. `offset` rotates the list so the
+// second row never mirrors the first, and `duplicate` marks the copy that only
+// exists to make the track loop seamlessly.
+function agentTileSet({ offset = 0, duplicate = false } = {}) {
+  const rotated = [...builtInAgents.slice(offset), ...builtInAgents.slice(0, offset)];
+  const tiles = rotated
+    .map(({ name, logo }) => `<li class="agent-tile" title="${name}"><img src="${logo}" alt="${name}" /></li>`)
+    .join("");
+  return `<ul class="agent-track-set"${duplicate ? ' aria-hidden="true"' : ""}>${tiles}</ul>`;
+}
 
 let currentLanguage = getInitialLanguage();
 
@@ -1948,27 +1982,19 @@ document.querySelector("#app").innerHTML = `
             <span class="agent-registry-title"><i data-lucide="plug"></i><span data-agent-registry>ACP registry</span></span>
             <span class="agents-foot-mono">ACP schema 1.6 · provider-neutral</span>
           </div>
-          <div class="agent-cloud">
-            <span class="agent-chip"><img src=${claude} alt="" />Claude Code</span>
-            <span class="agent-chip"><img src=${openaiLight} alt="" />Codex</span>
-            <span class="agent-chip"><img src=${zcodeLight} alt="" />ZCode</span>
-            <span class="agent-chip"><img src=${opencode} alt="" />OpenCode</span>
-            <span class="agent-chip"><img src=${gemini} alt="" />Gemini CLI</span>
-            <span class="agent-chip"><img src=${copilotLight} alt="" />GitHub Copilot</span>
-            <span class="agent-chip"><img src=${antigravity} alt="" />Antigravity</span>
-            <span class="agent-chip"><img src=${cursorLight} alt="" />Cursor</span>
-            <span class="agent-chip"><img src=${clineLight} alt="" />Cline</span>
-            <span class="agent-chip"><img src=${devinLight} alt="" />Devin CLI</span>
-            <span class="agent-chip"><img src=${grokLight} alt="" />Grok</span>
-            <span class="agent-chip"><img src=${hermesLight} alt="" />Hermes</span>
-            <span class="agent-chip"><img src=${kimi} alt="" />Kimi Code</span>
-            <span class="agent-chip"><img src=${piLight} alt="" />Pi</span>
-            <span class="agent-chip"><img src=${qwen} alt="" />Qwen Code</span>
-            <span class="agent-chip"><img src=${codebuddyCode} alt="" />Codebuddy Code</span>
-            <span class="agent-chip"><img src=${deepseekHarness} alt="" />DeepSeek Harness</span>
-            <span class="agent-chip"><img src=${glmAcpAgentLight} alt="" />GLM ACP Agent</span>
-            <span class="agent-chip agent-chip-acp"><i data-lucide="plug"></i><span data-acp-chip>Any ACP-compatible agent</span></span>
+          <div class="agent-marquee" role="group" aria-label="Built-in agents" data-agent-marquee>
+            <div class="agent-marquee-row">
+              <div class="agent-track">${agentTileSet()}${agentTileSet({ duplicate: true })}</div>
+            </div>
+            <div class="agent-marquee-row is-reverse" aria-hidden="true">
+              <div class="agent-track">${agentTileSet({ offset: 8 })}${agentTileSet({ offset: 8, duplicate: true })}</div>
+            </div>
           </div>
+          <p class="agent-marquee-note">
+            <span data-i18n="agents.builtin">16 built-in presets</span>
+            <span class="agent-marquee-sep" aria-hidden="true">·</span>
+            <span data-acp-chip>Any ACP-compatible agent</span>
+          </p>
           <div class="agent-registry-foot">
             <span class="agents-missing">
               <span>Missing yours?</span>
@@ -2253,6 +2279,7 @@ const attrBindings = [
   [".desktop-nav", "aria-label", "nav.primary"],
   ["[data-desktop-tablist]", "aria-label", "showcase.desktop.aria"],
   [".desktop-app", "aria-label", "showcase.desktop.aria"],
+  ["[data-agent-marquee]", "aria-label", "agents.marqueeLabel"],
   [".phone-device", "aria-label", "remote.aria"],
   ["[data-tui-tablist]", "aria-label", "tui.aria"],
   ["[data-tui-grid]", "aria-label", "tui.aria"],
@@ -5202,7 +5229,6 @@ if (desktopApp && desktopCanvas) {
     [piLight]: pi,
     [grokLight]: grok,
     [copilotLight]: copilot,
-    [glmAcpAgentLight]: glmAcpAgent,
     [zcodeLight]: zcode,
     [vibexMarkTightLight]: vibexMarkTightDark,
     [vibexStartupMark]: vibexStartupMarkDark,

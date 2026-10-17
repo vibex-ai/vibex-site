@@ -9002,49 +9002,123 @@ h3 {
   text-decoration: underline;
 }
 
-.agent-cloud {
+/* The built-in catalog, in motion: two rows carry every mark the product
+   exposes, the second one rotated and reversed so the wall never mirrors
+   itself. Each row repeats its set once for the loop and fades at the edges
+   so marks enter and leave the card instead of being cut off. */
+
+.agent-marquee {
+  display: grid;
+  gap: 24px;
+  margin-top: 34px;
+  padding-block: 6px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.agent-marquee-row {
+  overflow: hidden;
+}
+
+.agent-track {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 32px;
-  padding: 0 26px;
+  width: max-content;
+  animation: agent-marquee 46s linear infinite;
 }
 
-.agent-chip {
-  display: inline-flex;
+.agent-marquee-row.is-reverse .agent-track {
+  animation-direction: reverse;
+  animation-duration: 58s;
+}
+
+/* A tooltip should not have to be chased across the card. */
+.agent-marquee:hover .agent-track,
+.agent-marquee:focus-within .agent-track {
+  animation-play-state: paused;
+}
+
+.agent-track-set {
+  display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 16px 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--page);
-  color: var(--muted-strong);
-  font-size: 14px;
-  font-weight: 500;
-  transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
+  gap: 44px;
+  margin: 0;
+  padding: 0 44px 0 0;
+  list-style: none;
 }
 
-.agent-chip:hover {
-  border-color: #4a4e45;
-  color: var(--text);
-  transform: translateY(-1px);
+.agent-tile {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  opacity: 0.74;
+  transition: opacity 180ms ease, transform 180ms ease;
 }
 
-.agent-chip img {
-  width: 17px;
-  height: 17px;
-  border-radius: 4px;
+.agent-tile img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
 }
 
-.agent-chip svg {
-  font-size: 15px;
+.agent-tile:hover {
+  opacity: 1;
+  transform: translateY(-2px);
 }
 
-.agent-chip-acp {
-  border-color: #2c6b46;
-  background: rgba(88, 201, 135, 0.08);
-  color: var(--green);
+@keyframes agent-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.agent-marquee-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-family: "Lilex", monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.agent-marquee-sep {
+  color: #4a4e45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .agent-marquee-row.is-reverse,
+  .agent-track-set[aria-hidden="true"] {
+    display: none;
+  }
+
+  .agent-track {
+    display: block;
+    width: 100%;
+    animation: none;
+  }
+
+  .agent-track-set {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 26px;
+    padding-right: 0;
+  }
 }
 
 .agents-foot-mono {
@@ -11302,19 +11376,42 @@ h3 {
     padding-block: 88px;
   }
 
-  .agent-cloud {
-    gap: 8px;
-    margin-top: 48px;
+  .agent-marquee {
+    gap: 18px;
+    margin-top: 28px;
   }
 
-  .agent-chip {
-    padding: 8px 13px 8px 10px;
-    font-size: 13px;
+  .agent-marquee-note {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .agent-track {
+    animation-duration: 30s;
+  }
+
+  .agent-marquee-row.is-reverse .agent-track {
+    animation-duration: 38s;
+  }
+
+  .agent-track-set {
+    gap: 28px;
+    padding-right: 28px;
+  }
+
+  .agent-tile {
+    width: 34px;
+    height: 34px;
+  }
+
+  .agent-tile img {
+    width: 26px;
+    height: 26px;
   }
 
   .agent-registry-head,
-  .agent-registry-foot,
-  .agent-cloud {
+  .agent-registry-foot {
     padding-inline: 18px;
   }
 

@@ -24,6 +24,11 @@ import {
   CircleDot,
   CircleCheck,
   CircleUser,
+  CircleHelp,
+  CircleX,
+  ClipboardPaste,
+  History,
+  SlidersHorizontal,
   Clock3,
   Clipboard,
   Code2,
@@ -1634,26 +1639,38 @@ document.querySelector("#app").innerHTML = `
                   <div class="iphone-panes">
                     <div class="iphone-pane is-active" data-phone-pane="agent">
                       <header class="iphone-nav">
-                        <span class="iphone-nav-icon" aria-hidden="true"><i data-lucide="menu"></i></span>
-                        <span class="iphone-nav-brand">
-                          <img src=${vibexMark} alt="" />
-                          <span class="iphone-nav-dot" data-phone-dot></span>
+                        <span class="iphone-nav-btn" aria-hidden="true"><i data-lucide="menu"></i></span>
+                        <span class="iphone-nav-btn" aria-hidden="true"><i data-lucide="history"></i></span>
+                        <span class="iphone-nav-title">
                           <strong data-i18n="showcase.desktop.sessionTitle">Refactor agent session timeline</strong>
+                          <span class="iphone-nav-mark" data-phone-mark>
+                            <span class="vx-activity-ring is-success" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                          </span>
                         </span>
-                        <span class="iphone-nav-icon is-dim" aria-hidden="true"><i data-lucide="rotate-cw"></i></span>
+                        <span class="iphone-nav-btn is-trailing" aria-hidden="true"><i data-lucide="search"></i></span>
+                        <span class="iphone-nav-btn is-trailing" aria-hidden="true"><i data-lucide="panel-right"></i></span>
                       </header>
 
                       <div class="iphone-thread" data-phone-thread></div>
 
-                      <div class="iphone-dock">
-                        <div class="iphone-input">
-                          <span class="iphone-input-hint" data-i18n="remote.phone.composer">Message Vibex…</span>
-                          <span class="iphone-send" data-phone-send aria-hidden="true"><i class="is-send" data-lucide="arrow-up"></i><i class="is-stop" data-lucide="square"></i></span>
-                        </div>
-                        <div class="iphone-runtime">
-                          <span class="iphone-runtime-name" data-i18n="remote.phone.runtime">Runtime</span>
-                          <span class="iphone-runtime-meta"><strong>gpt-6-astra</strong><small data-i18n="remote.phone.runtimeSub">Agent account</small></span>
-                          <span class="iphone-runtime-more" aria-hidden="true">&gt;</span>
+                      <div class="iphone-composer">
+                        <span class="iphone-composer-clock" aria-hidden="true"><i data-lucide="clock"></i></span>
+                        <div class="iphone-composer-card">
+                          <div class="iphone-composer-field">
+                            <span class="iphone-composer-hint" data-i18n="remote.phone.composer">Type / for commands, @ for workspace files, $ for skills</span>
+                          </div>
+                          <div class="iphone-composer-row">
+                            <span class="iphone-composer-icon" aria-hidden="true"><i data-lucide="plus"></i></span>
+                            <span class="iphone-composer-chip">
+                              <img src=${openaiLight} alt="" />
+                              <span data-phone-model>gpt-6-astra</span>
+                            </span>
+                            <span class="iphone-composer-icon is-option is-set" aria-hidden="true"><i data-lucide="brain"></i></span>
+                            <span class="iphone-composer-icon is-option" aria-hidden="true"><i data-lucide="shield-alert"></i></span>
+                            <span class="iphone-composer-icon is-option" aria-hidden="true"><i data-lucide="sliders-horizontal"></i></span>
+                            <span class="iphone-composer-usage" aria-hidden="true"><span class="iphone-usage-ring" data-phone-usage></span></span>
+                            <span class="iphone-send" data-phone-send aria-hidden="true"><i class="is-send" data-lucide="arrow-up"></i><i class="is-stop" data-lucide="square"></i></span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1664,14 +1681,13 @@ document.querySelector("#app").innerHTML = `
                           <span class="iphone-drawer-brand"><img src=${vibexStartupMark} alt="" /><span>ibex</span></span>
                           <span class="iphone-drawer-tools" aria-hidden="true">
                             <span class="iphone-drawer-tool"><i data-lucide="plus"></i></span>
-                            <span class="iphone-drawer-tool"><i data-lucide="activity"></i></span>
-                            <span class="iphone-drawer-tool"><i data-lucide="chevron-right"></i></span>
+                            <span class="iphone-drawer-tool is-muted"><i data-lucide="chevron-right"></i></span>
                           </span>
                         </header>
                         <div class="iphone-drawer-bar">
                           <span class="iphone-drawer-bar-label" data-i18n="showcase.desktop.projects">Projects</span>
                           <span class="iphone-drawer-bar-tools" aria-hidden="true">
-                            <i data-lucide="message-square"></i><i data-lucide="list-checks"></i><i data-lucide="chevrons-right-left"></i><i data-lucide="crosshair"></i><i data-lucide="plus"></i><i class="is-toggle" data-lucide="search"></i>
+                            <i data-lucide="folder-open"></i><i data-lucide="list-checks"></i><i data-lucide="chevrons-right-left"></i><i data-lucide="crosshair"></i><i data-lucide="plus"></i><i class="is-toggle" data-lucide="search"></i>
                           </span>
                         </div>
                         <div class="iphone-search" data-phone-search hidden>
@@ -1690,40 +1706,59 @@ document.querySelector("#app").innerHTML = `
 
                     <div class="iphone-pane" data-phone-pane="approvals" hidden>
                       <header class="iphone-nav">
-                        <span class="iphone-nav-icon" aria-hidden="true"><i data-lucide="menu"></i></span>
-                        <span class="iphone-nav-brand">
-                          <img src=${vibexMark} alt="" />
-                          <span class="iphone-nav-dot"></span>
+                        <span class="iphone-nav-btn" aria-hidden="true"><i data-lucide="menu"></i></span>
+                        <span class="iphone-nav-btn" aria-hidden="true"><i data-lucide="history"></i></span>
+                        <span class="iphone-nav-title">
                           <strong data-i18n="showcase.desktop.sessionTitle">Refactor agent session timeline</strong>
+                          <span class="iphone-nav-mark is-attention">
+                            <i class="iphone-nav-attention" data-lucide="circle-help"></i>
+                          </span>
                         </span>
-                        <span class="iphone-nav-icon is-dim" aria-hidden="true"><i data-lucide="rotate-cw"></i></span>
+                        <span class="iphone-nav-btn is-trailing" aria-hidden="true"><i data-lucide="search"></i></span>
+                        <span class="iphone-nav-btn is-trailing" aria-hidden="true"><i data-lucide="panel-right"></i></span>
                       </header>
 
                       <div class="iphone-thread" data-phone-thread-approval></div>
 
-                      <div class="iphone-dock">
-                        <div class="iphone-input">
-                          <span class="iphone-input-hint" data-i18n="remote.phone.composer">Message Vibex…</span>
-                          <span class="iphone-send" data-phone-send aria-hidden="true"><i class="is-send" data-lucide="arrow-up"></i><i class="is-stop" data-lucide="square"></i></span>
+                      <div class="iphone-composer">
+                        <span class="iphone-composer-clock" aria-hidden="true"><i data-lucide="clock"></i></span>
+                        <div class="iphone-composer-card">
+                          <div class="iphone-composer-field">
+                            <span class="iphone-composer-hint" data-i18n="remote.phone.composer">Type / for commands, @ for workspace files, $ for skills</span>
+                          </div>
+                          <div class="iphone-composer-row">
+                            <span class="iphone-composer-icon" aria-hidden="true"><i data-lucide="plus"></i></span>
+                            <span class="iphone-composer-chip">
+                              <img src=${openaiLight} alt="" />
+                              <span data-phone-model>gpt-6-astra</span>
+                            </span>
+                            <span class="iphone-composer-icon is-option is-set" aria-hidden="true"><i data-lucide="brain"></i></span>
+                            <span class="iphone-composer-icon is-option" aria-hidden="true"><i data-lucide="shield-alert"></i></span>
+                            <span class="iphone-composer-icon is-option" aria-hidden="true"><i data-lucide="sliders-horizontal"></i></span>
+                            <span class="iphone-composer-usage" aria-hidden="true"><span class="iphone-usage-ring" data-phone-usage></span></span>
+                            <span class="iphone-send" data-phone-send aria-hidden="true"><i class="is-send" data-lucide="arrow-up"></i><i class="is-stop" data-lucide="square"></i></span>
+                          </div>
                         </div>
-                        <div class="iphone-runtime">
-                          <span class="iphone-runtime-name" data-i18n="remote.phone.runtime">Runtime</span>
-                          <span class="iphone-runtime-meta"><strong>gpt-6-astra</strong><small data-i18n="remote.phone.runtimeSub">Agent account</small></span>
-                          <span class="iphone-runtime-more" aria-hidden="true">&gt;</span>
-                        </div>
+                      </div>
+
+                      <div class="iphone-sheet" data-phone-approval-sheet>
+                        <span class="iphone-sheet-grabber" aria-hidden="true"></span>
+                        <header class="iphone-sheet-head">
+                          <strong data-i18n="remote.phone.approval">Approval</strong>
+                          <span class="iphone-sheet-close" aria-hidden="true"><i data-lucide="x"></i></span>
+                        </header>
+                        <div class="iphone-sheet-body" data-phone-approval-body></div>
                       </div>
                     </div>
 
                     <div class="iphone-pane" data-phone-pane="pairing" hidden>
                       <div class="iphone-pairing">
-                        <img class="iphone-pairing-mark" src=${vibexMarkTightLight} alt="" />
-                        <strong class="iphone-pairing-title">Vibex</strong>
-                        <div class="iphone-pairing-card">
+                        <header class="iphone-pairing-nav">
+                          <span class="iphone-pairing-nav-btn" aria-hidden="true"><i data-lucide="settings"></i></span>
+                        </header>
+                        <div class="iphone-pairing-body">
+                          <span class="iphone-pairing-brand"><img src=${vibexStartupMark} alt="" /><span>ibex</span></span>
                           <div class="iphone-pairing-state" data-phone-pair-state></div>
-                          <button class="iphone-pairing-qr" type="button" data-phone-pair-qr>
-                            <i data-lucide="scan-line"></i>
-                            <span data-i18n="remote.phone.pairQr">Use QR Code</span>
-                          </button>
                         </div>
                       </div>
                     </div>
@@ -2035,6 +2070,11 @@ function renderIcons() {
     Search,
     ScanLine,
     Settings,
+    History,
+    SlidersHorizontal,
+    CircleHelp,
+    CircleX,
+    ClipboardPaste,
     ShieldCheck,
     ShieldAlert,
     Signal,
@@ -5371,20 +5411,19 @@ const MOBILE_VIEW_DURATIONS = {
 const MOBILE_COPY = {
   en: {
     user: "Trace the runtime handoff for worktree merges and tighten the timeline rendering.",
-    thinking: "Tracing the worktree merge handoff…",
+    userTime: "14:32",
+    workedFor: "Worked for 1m 1s",
     reasoning: "Checking where merge requests queue on the runtime side and how the timeline consumes the typed event log.",
-    activitySearch: "Searching workspace files…",
-    activityRead: "Reading src/workbench/worktree.rs",
+    actionRun: "Run",
+    actionRead: "Read",
+    actionEdit: "Edit",
     command: "cargo test -p vibex worktree",
-    badgeRunning: "Running",
-    badgeDone: "Completed",
-    activityEdit: "Editing src/workbench/timeline.rs",
-    permission: { title: "Command execution", risk: "Elevated", command: "Command", cwd: "Working directory", cwdValue: "/workspace/vibex", deny: "Deny", always: "Always allow", approve: "Approve", resolving: "Resolving..." },
-    approvedNote: "Approved — resuming the turn",
-    deniedNote: "Deferred — the agent will ask again",
+    activityRead: "src/workbench/worktree.rs",
+    activityEdit: "src/workbench/timeline.rs",
+    approvalTag: "Approval",
+    permission: { risk: "Command", command: "Command", cwd: "Working directory", cwdValue: "/workspace/vibex", deny: "Deny", always: "Always allow", approve: "Approve", resolving: "Resolving...", waiting: "Waiting for confirmation" },
     answer: "The merge handoff now runs through a single WorktreeBridge path, so backfills can't interleave with live turns.",
     changes: "3 files changed",
-    runtimeWhileRunning: "Running · gpt-6-astra",
     drawerSessions: {
       timeline: "Refactor agent session timeline",
       worktreeTest: "Fix flaky worktree merge test",
@@ -5394,43 +5433,43 @@ const MOBILE_COPY = {
       tomlStore: "Migrate settings store to TOML",
       paletteAudit: "Audit command palette shortcuts",
       replayCost: "Profile timeline replay cost",
-      timeNow: "Now",
+      timeNow: "14:32",
       yesterday: "Yesterday",
       days3: "3 days ago",
-      tuesday: "Tuesday",
-      monday: "Monday",
-      lastWeek: "Last week",
+      tuesday: "2 days ago",
+      monday: "5 days ago",
+      lastWeek: "2 weeks ago",
+      waiting: "WAITING",
       detail: "worktree · /workspace/vibex",
       search: "worktree",
     },
     pairing: {
-      label: "Local Network Pairing",
-      cta: "Find Desktops",
-      nearby: "Nearby desktops",
+      scan: "Scan",
+      find: "Find",
+      link: "Link",
       candidate: "MacBook Pro",
-      candidateMeta: "Vibex Remote v2",
+      sameWifi: "Same Wi-Fi",
       pair: "Pair",
       waiting: "Waiting for MacBook Pro",
-      confirm: "Confirm the same code is shown on the desktop.",
+      confirm: "Confirm the same code on the computer",
       expires: "Expires in",
     },
   },
   zh: {
     user: "梳理 worktree 合并的运行时交接，并收紧时间线的渲染路径。",
-    thinking: "正在追踪 worktree 合并交接…",
+    userTime: "14:32",
+    workedFor: "工作了 1m 1s",
     reasoning: "检查合并请求在运行时侧的排队方式，以及时间线如何消费类型化事件日志。",
-    activitySearch: "正在搜索工作区文件…",
-    activityRead: "正在读取 src/workbench/worktree.rs",
+    actionRun: "运行",
+    actionRead: "读取",
+    actionEdit: "编辑",
     command: "cargo test -p vibex worktree",
-    badgeRunning: "运行中",
-    badgeDone: "已完成",
-    activityEdit: "正在编辑 src/workbench/timeline.rs",
-    permission: { title: "命令执行", risk: "提升权限", command: "命令", cwd: "工作目录", cwdValue: "/workspace/vibex", deny: "拒绝", always: "始终允许", approve: "允许", resolving: "处理中..." },
-    approvedNote: "已批准 —— 回合继续进行",
-    deniedNote: "已稍后处理 —— 智能体会再次询问",
+    activityRead: "src/workbench/worktree.rs",
+    activityEdit: "src/workbench/timeline.rs",
+    approvalTag: "待确认",
+    permission: { risk: "命令", command: "命令", cwd: "工作目录", cwdValue: "/workspace/vibex", deny: "拒绝", always: "始终允许", approve: "批准", resolving: "处理中…", waiting: "等待确认" },
     answer: "合并交接现在收敛到单一的 WorktreeBridge 路径，回填不会再与进行中的回合交错。",
-    changes: "3 个文件有改动",
-    runtimeWhileRunning: "运行中 · gpt-6-astra",
+    changes: "3 个文件变更",
     drawerSessions: {
       timeline: "重构智能体会话时间线",
       worktreeTest: "修复 worktree 合并测试的偶发失败",
@@ -5440,25 +5479,26 @@ const MOBILE_COPY = {
       tomlStore: "将设置存储迁移到 TOML",
       paletteAudit: "审查命令面板快捷键",
       replayCost: "分析时间线回放开销",
-      timeNow: "刚刚",
+      timeNow: "14:32",
       yesterday: "昨天",
       days3: "3 天前",
-      tuesday: "周二",
-      monday: "周一",
-      lastWeek: "上周",
+      tuesday: "2 天前",
+      monday: "5 天前",
+      lastWeek: "2 周前",
+      waiting: "等待输入",
       detail: "worktree · /workspace/vibex",
       search: "worktree",
     },
     pairing: {
-      label: "本地网络配对",
-      cta: "查找桌面端",
-      nearby: "附近的桌面端",
+      scan: "扫码",
+      find: "查找",
+      link: "链接",
       candidate: "MacBook Pro",
-      candidateMeta: "Vibex Remote v2",
+      sameWifi: "同一 Wi-Fi",
       pair: "配对",
-      waiting: "正在等待 MacBook Pro",
-      confirm: "请确认桌面端显示了相同的验证码。",
-      expires: "有效期",
+      waiting: "等待 MacBook Pro",
+      confirm: "请在电脑上确认相同的验证码",
+      expires: "将在",
     },
   },
 };
@@ -5473,7 +5513,7 @@ const phoneDrawerList = document.querySelector("[data-phone-drawer-list]");
 const phoneSearch = document.querySelector("[data-phone-search]");
 const phoneSearchText = document.querySelector("[data-phone-search-text]");
 const phonePairState = document.querySelector("[data-phone-pair-state]");
-const phoneDots = [...document.querySelectorAll("[data-phone-dot]")];
+const phoneMarks = [...document.querySelectorAll("[data-phone-mark]")];
 const phoneSends = [...document.querySelectorAll("[data-phone-send]")];
 
 let mobileGeneration = 0;
@@ -5512,72 +5552,62 @@ const mobileAlive = () => {
 
 function mobileSetRunning(running) {
   mobileScript.running = running;
-  phoneDots.forEach((dot) => dot.classList.toggle("is-running", running));
+  phoneMarks.forEach((mark) => mark.classList.toggle("is-running", running));
   phoneSends.forEach((send) => send.classList.toggle("is-running", running));
-  const runtime = document.querySelector('[data-phone-pane="agent"] .iphone-runtime');
-  runtime?.classList.toggle("is-busy", running);
-  const runtimeStrong = runtime?.querySelector("strong");
-  if (runtimeStrong) {
-    runtimeStrong.textContent = running
-      ? mobileCopy().runtimeWhileRunning
-      : "gpt-6-astra";
-  }
 }
 
-// Bubble chrome copied from the app's zinc palette: user rows are
-// right-aligned cards (#18181b on #232326 border), agent answers are plain
-// markdown text on the background.
+// --- Timeline anatomy, copied from the app's timeline.rs --------------------
+// A turn is: the user's own row, the process header ("Worked for …"), the
+// collapsible process rows (reasoning, then one flat activity line per tool
+// call), the agent's answer, and finally the changed-files row. There is no
+// command card and no status badge: a completed activity line says nothing at
+// all, and only a pending permission adds the yellow "Approval" tag.
+
+// The user's own message: a 14px-radius card whose top-right corner is square,
+// on the composer surface, with the timestamp and the copy/share actions on a
+// meta line beneath it.
 function mobileUserBubble(text) {
-  return `<div class="iphone-msg is-user"><p>${text}</p></div>`;
+  return `<div class="iphone-user">
+    <div class="iphone-msg is-user"><p>${text}</p></div>
+    <div class="iphone-msg-meta"><span>${mobileCopy().userTime}</span><i data-lucide="copy"></i><i data-lucide="upload"></i></div>
+  </div>`;
 }
 
-function mobileThinking(text, pending) {
-  return `<div class="iphone-think${pending ? " is-pending" : ""}"><span>${text}</span></div>`;
+// "Worked for 1m 1s" — a chevron, the elapsed time, and the turn's Agent mark.
+function mobileTurnHeader() {
+  return `<div class="iphone-turn">
+    <i data-lucide="chevron-right"></i>
+    <span>${mobileCopy().workedFor}</span>
+    <img src=${openaiLight} alt="" />
+  </div>`;
 }
 
-function mobileActivity(icon, text) {
-  return `<div class="iphone-activity"><i data-lucide="${icon}"></i><span>${text}</span></div>`;
+// The reasoning row: brain glyph, the one-line preview, a disclosure chevron.
+// Collapsed by default; its label shimmers while the thought is still live.
+function mobileReasoning(text, live) {
+  return `<div class="iphone-reason">
+    <i data-lucide="brain"></i>
+    <span class="iphone-reason-label${live ? " is-live" : ""}">${text}</span>
+    <i data-lucide="chevron-right"></i>
+  </div>`;
 }
 
-function mobileCommandCard(badge, expanded) {
-  return `
-    <div class="iphone-cmd${expanded ? " is-open" : ""}" data-phone-cmd>
-      <div class="iphone-cmd-head">
-        <i data-lucide="square-terminal"></i>
-        <code>${mobileCopy().command}</code>
-        <span class="iphone-cmd-badge">${badge}</span>
-      </div>
-      <div class="iphone-cmd-body" ${expanded ? "" : "hidden"}>
-        <span class="is-dim">running 35 tests</span>
-        <span class="is-pass">test worktree::merge_backfill ... ok</span>
-        <span class="is-pass">test worktree::runtime_handoff ... ok</span>
-        <span class="is-dim">test result: ok. 35 passed; 0 failed; 8.42s</span>
-      </div>
-    </div>`;
+// One tool call: [icon] [verb] [target] [Approval?] [chevron]. The target wears
+// a dim chip when it is a path, and shimmers while the call is running.
+function mobileActivity({ icon, action, target, chip = false, live = false, approval = false, failed = false }) {
+  return `<div class="iphone-activity${failed ? " is-failed" : ""}">
+    <i class="iphone-activity-icon" data-lucide="${failed ? "triangle-alert" : icon}"></i>
+    <span class="iphone-activity-action">${action}</span>
+    <span class="iphone-activity-target${chip ? " is-chip" : ""}${live ? " is-live" : ""}">${target}</span>
+    ${approval ? `<span class="iphone-activity-approval">${mobileCopy().approvalTag}</span>` : ""}
+    <i class="iphone-activity-chevron" data-lucide="chevron-right"></i>
+  </div>`;
 }
 
-function mobileApprovalCard({ resolving = false, done = "", denied = false } = {}) {
-  const p = mobileCopy().permission;
-  return `
-    <div class="iphone-approval${resolving ? " is-resolving" : ""}${denied ? " is-denied" : ""}${done ? " is-done" : ""}" data-mapproval>
-      <div class="iphone-approval-top">
-        <span class="iphone-approval-title">${p.title}</span>
-        <span class="iphone-approval-risk">${p.risk}</span>
-      </div>
-      <div class="iphone-approval-row"><span>${p.cwd}</span><code>${p.cwdValue}</code></div>
-      <div class="iphone-approval-row"><span>${p.command}</span><code>${mobileCopy().command}</code></div>
-      ${done ? `<div class="iphone-approval-note"><i data-lucide="${denied ? "clock" : "circle-check"}"></i><span>${done}</span></div>` : ""}
-      ${resolving ? `<div class="iphone-approval-resolving">${p.resolving}</div>` : ""}
-      <div class="iphone-approval-actions" ${done || resolving ? "hidden" : ""}>
-        <button type="button" data-mapproval-deny>${p.deny}</button>
-        <button type="button" data-mapproval-always>${p.always}</button>
-        <button type="button" class="is-primary" data-mapproval-approve>${p.approve}</button>
-      </div>
-    </div>`;
-}
-
+// The agent's own diff summary: a plain 40px row, a blue file-code glyph, and
+// "3 files changed" at the caption step — not a pill and never green.
 function mobileChangesChip(text) {
-  return `<div class="iphone-changes"><i data-lucide="file-diff"></i><span>${text}</span></div>`;
+  return `<div class="iphone-changes"><i data-lucide="file-code"></i><span>${text}</span></div>`;
 }
 
 function renderPhoneTimeline(node, pieces) {
@@ -5587,24 +5617,20 @@ function renderPhoneTimeline(node, pieces) {
   node.scrollTop = node.scrollHeight;
 }
 
+// The app's three decisions live in the sheet's foot; answering one closes the
+// sheet and settles the timeline row to what was decided.
 function bindMobileApprovalActions() {
-  approvalThread?.querySelectorAll("[data-mapproval-approve], [data-mapproval-deny], [data-mapproval-always]").forEach((button) => {
+  const sheet = document.querySelector("[data-phone-approval-sheet]");
+  sheet?.querySelectorAll("[data-mapproval-approve], [data-mapproval-deny], [data-mapproval-always]").forEach((button) => {
     button.addEventListener("click", () => {
       if (!mobileScript.running) return;
-      const card = approvalThread.querySelector("[data-mapproval]");
-      if (!card || card.classList.contains("is-done") || card.classList.contains("is-resolving")) return;
-      const approved = button.matches("[data-mapproval-approve]");
-      const note = approved
-        ? mobileCopy().approvedNote
-        : mobileCopy().deniedNote;
-      card.classList.add("is-done");
-      card.classList.toggle("is-denied", !approved);
-      const actions = card.querySelector(".iphone-approval-actions");
-      if (actions) actions.hidden = true;
-      const resolving = card.querySelector(".iphone-approval-resolving");
-      if (resolving) resolving.hidden = true;
-      card.insertAdjacentHTML("beforeend", `<div class="iphone-approval-note"><i data-lucide="${approved ? "circle-check" : "clock"}"></i><span>${note}</span></div>`);
-      renderIcons();
+      const p = mobileCopy().permission;
+      const resolved = button.matches("[data-mapproval-approve]")
+        ? p.approve
+        : button.matches("[data-mapproval-always]")
+          ? p.always
+          : p.deny;
+      settleMobileApproval(resolved);
       // The user interaction advanced the story; end the scene early so the
       // rotation loop resumes instead of waiting out the full duration.
       mobileScript.timers.forEach((id) => window.clearTimeout(id));
@@ -5616,64 +5642,46 @@ function bindMobileApprovalActions() {
 }
 
 // --- Scene: agent -----------------------------------------------------------
-// A running turn streams into the phone: user brief, shimmering thinking
-// label, reasoning, activity lines, a command card that auto-approves, the
-// agent's answer and the diff chip — matching the app's timeline anatomy.
+// A live turn, drawn with the app's own timeline anatomy: the user's row with
+// its meta line, the process header, a collapsible reasoning row, one flat
+// activity line per tool call (the target shimmers while the call runs), the
+// agent's answer, and the changed-files row.
 async function runMobileAgentDemo(alive) {
   const c = mobileCopy();
   mobileSetRunning(true);
-  renderPhoneTimeline(mobileThread, [mobileUserBubble(c.user), mobileThinking(c.thinking, false)]);
-  await mobileSleep(2000); if (!alive()) return;
+  renderPhoneTimeline(mobileThread, [mobileUserBubble(c.user), mobileTurnHeader(), mobileReasoning(c.reasoning, true)]);
+  await mobileSleep(2200); if (!alive()) return;
   renderPhoneTimeline(mobileThread, [
     mobileUserBubble(c.user),
-    mobileThinking(c.thinking, false),
-    `<div class="iphone-reason"><p>${c.reasoning}</p></div>`,
+    mobileTurnHeader(),
+    mobileReasoning(c.reasoning, true),
+    mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command, live: true }),
   ]);
   await mobileSleep(2400); if (!alive()) return;
   renderPhoneTimeline(mobileThread, [
     mobileUserBubble(c.user),
-    mobileThinking(c.thinking, false),
-    `<div class="iphone-reason"><p>${c.reasoning}</p></div>`,
-    mobileActivity("search", c.activitySearch),
-    mobileActivity("file-code", c.activityRead),
+    mobileTurnHeader(),
+    mobileReasoning(c.reasoning, false),
+    mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command }),
+    mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, chip: true, live: true }),
   ]);
   await mobileSleep(2300); if (!alive()) return;
   renderPhoneTimeline(mobileThread, [
     mobileUserBubble(c.user),
-    mobileThinking(c.thinking, false),
-    `<div class="iphone-reason"><p>${c.reasoning}</p></div>`,
-    mobileActivity("search", c.activitySearch),
-    mobileActivity("file-code", c.activityRead),
-    mobileCommandCard(c.badgeRunning, false),
-  ]);
-  await mobileSleep(1600); if (!alive()) return;
-  // Auto-approval moment: the pending card resolves itself, the badge flips
-  // to "Completed" and the output streams in beneath the command head.
-  renderPhoneTimeline(mobileThread, [
-    mobileUserBubble(c.user),
-    mobileThinking(c.thinking, false),
-    `<div class="iphone-reason"><p>${c.reasoning}</p></div>`,
-    mobileActivity("search", c.activitySearch),
-    mobileActivity("file-code", c.activityRead),
-    mobileCommandCard(c.badgeDone, true),
-  ]);
-  await mobileSleep(2800); if (!alive()) return;
-  renderPhoneTimeline(mobileThread, [
-    mobileUserBubble(c.user),
-    `<div class="iphone-reason"><p>${c.reasoning}</p></div>`,
-    mobileActivity("search", c.activitySearch),
-    mobileActivity("file-code", c.activityRead),
-    mobileCommandCard(c.badgeDone, true),
-    mobileActivity("pencil", c.activityEdit),
+    mobileTurnHeader(),
+    mobileReasoning(c.reasoning, false),
+    mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command }),
+    mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, chip: true }),
+    mobileActivity({ icon: "pencil", action: c.actionEdit, target: c.activityEdit, chip: true, live: true }),
   ]);
   await mobileSleep(2600); if (!alive()) return;
   renderPhoneTimeline(mobileThread, [
     mobileUserBubble(c.user),
-    `<div class="iphone-reason"><p>${c.reasoning}</p></div>`,
-    mobileActivity("search", c.activitySearch),
-    mobileActivity("file-code", c.activityRead),
-    mobileCommandCard(c.badgeDone, true),
-    mobileActivity("pencil", c.activityEdit),
+    mobileTurnHeader(),
+    mobileReasoning(c.reasoning, false),
+    mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command }),
+    mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, chip: true }),
+    mobileActivity({ icon: "pencil", action: c.actionEdit, target: c.activityEdit, chip: true }),
     `<div class="iphone-msg is-agent"><p>${c.answer}</p></div>`,
     mobileChangesChip(c.changes),
   ]);
@@ -5688,31 +5696,40 @@ function renderMobileAgentSettled() {
   mobileSetRunning(false);
   renderPhoneTimeline(mobileThread, [
     mobileUserBubble(c.user),
-    `<div class="iphone-reason"><p>${c.reasoning}</p></div>`,
-    mobileActivity("search", c.activitySearch),
-    mobileActivity("file-code", c.activityRead),
-    mobileCommandCard(c.badgeDone, true),
-    mobileActivity("pencil", c.activityEdit),
+    mobileTurnHeader(),
+    mobileReasoning(c.reasoning, false),
+    mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command }),
+    mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, chip: true }),
+    mobileActivity({ icon: "pencil", action: c.actionEdit, target: c.activityEdit, chip: true }),
     `<div class="iphone-msg is-agent"><p>${c.answer}</p></div>`,
     mobileChangesChip(c.changes),
   ]);
 }
 
 // --- Scene: sessions --------------------------------------------------------
-// The drawer home: search opens, filters the project tree to "worktree"
-// matches, clears, then a fresh "running" session row lands under the vibex
-// project while statuses read exactly like the app (spinner / yellow
-// needs-input triangle / blue unread dot / time labels).
+// The drawer home. The tree is the app's: a project row with its session-count
+// badge and its own "new session" control, then the project's sessions one
+// indent in. The trailing column is one slot, so a row reports exactly one
+// thing — the activity ring while it works, the yellow question mark and its
+// WAITING pill while it is parked on the reader, the unread dot for a
+// completion nobody has opened, or the hour.
 function mobileDrawerRowHtml({ logo, title, meta, state = "", selected = false, indent = false }) {
   const filter = `${title} ${meta ?? ""}`.toLowerCase();
+  const trailing =
+    state === "running"
+      ? '<span class="vx-activity-ring is-success" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>'
+      : state === "needs-input"
+        ? `<i class="iphone-row-attention" data-lucide="circle-help"></i><span class="iphone-row-pill is-attention">${mobileCopy().drawerSessions.waiting}</span>`
+        : state === "unread"
+          ? '<span class="iphone-unread"></span>'
+          : "";
   return `
     <div class="iphone-row${indent ? " is-indent" : ""}${selected ? " is-selected" : ""}${state ? ` has-${state}` : ""}" data-filter="${filter}">
       <span class="iphone-row-logo"><img src=${logo} alt="" /></span>
       <span class="iphone-row-main">
         <span class="iphone-row-title">${title}</span>
-        ${meta ? `<span class="iphone-row-meta">${meta}</span>` : ""}
       </span>
-      <span class="iphone-row-meta-slot">${state === "running" ? '<span class="vx-activity-ring is-success" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : state === "needs-input" ? '<i data-lucide="triangle-alert"></i>' : state === "unread" ? '<span class="iphone-unread"></span>' : ""}</span>
+      <span class="iphone-row-meta-slot"><span class="iphone-row-meta">${meta ?? ""}</span>${trailing}</span>
     </div>`;
 }
 
@@ -5721,9 +5738,9 @@ function renderMobileDrawerIdle({ withNew = false } = {}) {
   const rows = [];
   rows.push(`
     <div class="iphone-row is-project">
-      <span class="iphone-row-logo"><img src=${vibexStartupMark} alt="" /></span>
-      <span class="iphone-row-main"><span class="iphone-row-title is-project">vibex</span></span>
-      <span class="iphone-row-count" data-phone-count>8</span>
+      <span class="iphone-row-logo is-project"><i data-lucide="folder"></i></span>
+      <span class="iphone-row-main"><span class="iphone-row-title is-project">vibex</span><span class="iphone-row-count" data-phone-count>8</span></span>
+      <span class="iphone-row-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
     </div>`);
   rows.push(mobileDrawerRowHtml({ logo: openaiLight, title: s.timeline, meta: s.timeNow, selected: true }));
   rows.push(mobileDrawerRowHtml({ logo: claude, title: s.worktreeTest, meta: s.yesterday, state: "running", indent: true }));
@@ -5773,7 +5790,8 @@ async function runMobileSessionsDemo(alive) {
   renderMobileDrawerIdle();
   await mobileSleep(1300); if (!alive()) return;
   // A new running session lands under the project and the count ticks up.
-  phoneDrawerList?.insertAdjacentHTML("afterbegin", mobileDrawerRowHtml({ logo: openaiLight, title: mobileCopy().user, meta: s.timeNow, state: "running", selected: true }));
+  const projectRow = phoneDrawerList?.querySelector(".iphone-row.is-project");
+  projectRow?.insertAdjacentHTML("afterend", mobileDrawerRowHtml({ logo: openaiLight, title: mobileCopy().user, meta: s.timeNow, state: "running", selected: true, indent: true }));
   renderIcons();
   const count = document.querySelector("[data-phone-count]");
   if (count) count.textContent = "9";
@@ -5787,51 +5805,109 @@ async function runMobileSessionsDemo(alive) {
 }
 
 // --- Scene: approvals -------------------------------------------------------
-// The app's permission card: yellow border, risk tag, detail rows, and the
-// three real actions. Approve/Deny settle the card; untouched, it
-// auto-resolves ("Resolving...") so the rotation can move on.
-function renderMobileApprovalsIdle() {
+// The app's permission card: the request's own title beside its risk pill, the
+// request's detail rows, and the runtime's three decisions in one 44px foot.
+// Approve or Deny settles it in place; untouched, the answer goes in flight
+// ("Resolving...") so the rotation can move on.
+function mobileApprovalSheet() {
+  const p = mobileCopy().permission;
+  return `
+    <div class="iphone-approval">
+      <div class="iphone-approval-top">
+        <span class="iphone-approval-title">${mobileCopy().command}</span>
+        <span class="iphone-approval-risk">${p.risk}</span>
+      </div>
+      <div class="iphone-approval-detail"><span>${p.cwd}</span><code>${p.cwdValue}</code></div>
+      <div class="iphone-approval-actions">
+        <button type="button" data-mapproval-deny>${p.deny}</button>
+        <button type="button" data-mapproval-always>${p.always}</button>
+        <button type="button" class="is-primary" data-mapproval-approve>${p.approve}</button>
+      </div>
+    </div>`;
+}
+
+// The timeline's own line for a question the Agent is still on: a way back to
+// the panel, not a second form. A settled approval keeps the same card chrome
+// and swaps the yellow shield for the resolution's own mark.
+function mobileApprovalRow({ resolved = "" } = {}) {
+  const p = mobileCopy().permission;
+  const settled = Boolean(resolved);
+  return `
+    <div class="iphone-approval-row${settled ? " is-settled" : ""}">
+      <i data-lucide="${settled ? (resolved === p.deny ? "circle-x" : "circle-check") : "shield-alert"}"></i>
+      <span class="iphone-approval-row-title">${mobileCopy().command}</span>
+      <span class="iphone-approval-row-state">${settled ? resolved : p.waiting}</span>
+      <i class="iphone-approval-row-chevron" data-lucide="chevron-right"></i>
+    </div>`;
+}
+
+function renderMobileApprovalsIdle({ resolved = "" } = {}) {
   renderPhoneTimeline(approvalThread, [
     mobileUserBubble(mobileCopy().user),
-    `<div class="iphone-reason"><p>${mobileCopy().reasoning}</p></div>`,
-    mobileCommandCard(mobileCopy().badgeRunning, false),
-    mobileApprovalCard(),
+    mobileTurnHeader(),
+    mobileReasoning(mobileCopy().reasoning, false),
+    mobileActivity({
+      icon: "square-terminal",
+      action: mobileCopy().actionRun,
+      target: mobileCopy().command,
+      approval: !resolved,
+    }),
+    mobileApprovalRow({ resolved }),
   ]);
+  const sheet = document.querySelector("[data-phone-approval-sheet]");
+  if (sheet) {
+    sheet.hidden = Boolean(resolved);
+    sheet.querySelector("[data-phone-approval-body]").innerHTML = mobileApprovalSheet();
+  }
+  renderIcons();
   bindMobileApprovalActions();
+}
+
+function settleMobileApproval(resolved) {
+  const sheet = document.querySelector("[data-phone-approval-sheet]");
+  if (sheet) sheet.hidden = true;
+  renderPhoneTimeline(approvalThread, [
+    mobileUserBubble(mobileCopy().user),
+    mobileTurnHeader(),
+    mobileReasoning(mobileCopy().reasoning, false),
+    mobileActivity({ icon: "square-terminal", action: mobileCopy().actionRun, target: mobileCopy().command }),
+    mobileApprovalRow({ resolved }),
+  ]);
 }
 
 async function runMobileApprovalsDemo(alive) {
   renderMobileApprovalsIdle();
   mobileSetRunning(true);
   await mobileSleep(6000); if (!alive()) return;
-  // Untouched: the app's auto-resolve — actions collapse to "Resolving..."
-  const card = approvalThread?.querySelector("[data-mapproval]");
-  if (card) card.classList.add("is-resolving");
-  await mobileSleep(1400); if (!alive()) return;
-  const card2 = approvalThread?.querySelector("[data-mapproval]");
-  if (card2) {
-    card2.classList.remove("is-resolving");
-    card2.classList.add("is-done");
-    const actions = card2.querySelector(".iphone-approval-actions");
-    if (actions) actions.hidden = true;
-    const resolving = card2.querySelector(".iphone-approval-resolving");
-    if (resolving) resolving.hidden = true;
-    card2.insertAdjacentHTML("beforeend", `<div class="iphone-approval-note"><i data-lucide="circle-check"></i><span>${mobileCopy().approvedNote}</span></div>`);
+  // Untouched: the answer goes in flight — the two secondary decisions leave
+  // and the primary alone wears "Resolving...", dimmed and inert.
+  const sheet = document.querySelector("[data-phone-approval-sheet]");
+  const actions = sheet?.querySelector(".iphone-approval-actions");
+  if (actions) {
+    actions.innerHTML = `<button type="button" class="is-primary" disabled>${mobileCopy().permission.resolving}</button>`;
     renderIcons();
   }
+  await mobileSleep(1400); if (!alive()) return;
+  settleMobileApproval(mobileCopy().permission.approve);
   mobileSetRunning(false);
   await mobileSleep(3000); if (!alive()) return;
 }
 
 // --- Scene: pairing ---------------------------------------------------------
-// Idle → Find Desktops CTA pulse → nearby list → verification code with a
-// live expiry countdown — the exact NearbyPairingState progression.
+// The app's first screen: the product wordmark over the three ways on — Scan
+// (the one primary entry), Find for nearby desktops, and Link for a pasted
+// code. "Find" opens the nearby list, whose rows carry the computer's name,
+// "Same Wi-Fi" and a Pair action; choosing one parks the page on the shared
+// verification code until the reader confirms it on the desktop.
 function mobilePairIdle() {
   const p = mobileCopy().pairing;
   if (phonePairState) {
     phonePairState.innerHTML = `
-      <span class="iphone-pairing-label">${p.label}</span>
-      <button class="iphone-pairing-cta" type="button" data-phone-pair-cta><i data-lucide="rotate-cw"></i><span>${p.cta}</span></button>`;
+      <div class="iphone-pairing-entries">
+        <button class="iphone-pairing-entry is-primary" type="button"><i data-lucide="scan-line"></i><span>${p.scan}</span></button>
+        <button class="iphone-pairing-entry" type="button" data-phone-pair-cta="find"><i data-lucide="wifi"></i><span>${p.find}</span></button>
+        <button class="iphone-pairing-entry" type="button"><i data-lucide="clipboard-paste"></i><span>${p.link}</span></button>
+      </div>`;
     renderIcons();
   }
 }
@@ -5840,10 +5916,12 @@ function mobilePairNearby() {
   const p = mobileCopy().pairing;
   if (phonePairState) {
     phonePairState.innerHTML = `
-      <div class="iphone-pairing-nearby-head"><strong>${p.nearby}</strong><i data-lucide="x"></i></div>
-      <div class="iphone-pairing-candidate">
-        <span class="iphone-pairing-candidate-main"><strong>${p.candidate}</strong><small>${p.candidateMeta}</small></span>
-        <button class="iphone-pairing-pair" type="button">${p.pair}</button>
+      <div class="iphone-pairing-nearby">
+        <div class="iphone-pairing-candidate">
+          <i data-lucide="monitor"></i>
+          <span class="iphone-pairing-candidate-main"><strong>${p.candidate}</strong><small>${p.sameWifi}</small></span>
+          <span class="iphone-pairing-pair">${p.pair}</span>
+        </div>
       </div>`;
     renderIcons();
   }
@@ -5853,10 +5931,12 @@ function mobilePairWaiting() {
   const p = mobileCopy().pairing;
   if (!phonePairState) return;
   phonePairState.innerHTML = `
-    <strong class="iphone-pairing-waiting">${p.waiting}</strong>
-    <small class="iphone-pairing-confirm">${p.confirm}</small>
-    <code class="iphone-pairing-code">482 913</code>
-    <small class="iphone-pairing-expiry">${p.expires} <span data-phone-pair-expiry>60</span>s</small>`;
+    <div class="iphone-pairing-waiting">
+      <strong class="iphone-pairing-waiting-title">${p.waiting}</strong>
+      <small class="iphone-pairing-confirm">${p.confirm}</small>
+      <code class="iphone-pairing-code">482 913</code>
+      <small class="iphone-pairing-expiry">${p.expires} <span data-phone-pair-expiry>60</span>s</small>
+    </div>`;
   const expiry = phonePairState.querySelector("[data-phone-pair-expiry]");
   if (expiry) {
     let remaining = 60;
@@ -5879,7 +5959,7 @@ function renderMobilePairingSettled() {
 
 async function runMobilePairingDemo(alive) {
   mobilePairIdle();
-  const cta = phonePairState?.querySelector("[data-phone-pair-cta]");
+  const cta = phonePairState?.querySelector('[data-phone-pair-cta="find"]');
   cta?.classList.add("is-pulse");
   await mobileSleep(1600); if (!alive()) return;
   mobilePairNearby();

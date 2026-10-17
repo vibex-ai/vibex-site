@@ -9293,7 +9293,7 @@ h3 {
   color: #fafafa;
 }
 
-/* iOS status bar (dark surface) */
+/* iOS status bar over the app's own surface */
 
 .iphone-status {
   position: absolute;
@@ -9306,7 +9306,7 @@ h3 {
   justify-content: space-between;
   height: 46px;
   padding: 14px 30px 0;
-  color: #fafafa;
+  color: #e5e5e5;
 }
 
 .iphone-status-time {
@@ -9334,99 +9334,106 @@ h3 {
   flex-direction: column;
   min-height: 0;
   /* Panes own the status-bar clearance so their surface color runs behind
-     the status bar (the drawer's #18181b reaches the top, like the app). */
+     the status bar (the drawer's #181818 reaches the top, like the app). */
   --iphone-status-h: 46px;
 }
 
-/* App chrome — mirrors the real GPUI mobile app: zinc surfaces (#09090b /
-   #18181b), 40px header, 44px touch rows, 8px card radii. */
+/* App chrome — every value here is one of the mobile app's own tokens
+   (apps/mobile/src/theme.rs) resolved against the vibex-dark palette:
+   48px header with 44px leading and 36px trailing targets, 10px cards, 8px
+   controls, a 14px composer, and #0d0d0d / #181818 / #232323 / #141414
+   surfaces. */
 
 .iphone-nav {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 2px;
-  height: 40px;
+  height: 48px;
   margin-top: var(--iphone-status-h);
-  padding: 0 6px;
-  border-bottom: 1px solid #18181b;
-  background: #09090b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d0d0d;
 }
 
-.iphone-nav-icon {
+/* Menu and recall are full touch targets; the search and rail pair at the
+   trailing edge are narrower, exactly as the header resolves them. */
+.iphone-nav-btn {
   display: grid;
   place-items: center;
   flex: none;
-  width: 40px;
-  height: 40px;
-  color: #d4d4d8;
+  width: 44px;
+  height: 48px;
+  color: rgba(229, 229, 229, 0.78);
 }
 
-.iphone-nav-icon svg {
+.iphone-nav-btn.is-trailing {
+  width: 36px;
+}
+
+.iphone-nav-btn svg {
   width: 18px;
   height: 18px;
 }
 
-.iphone-nav-icon.is-dim {
-  color: #9f9fa9;
-}
-
-.iphone-nav-icon.is-dim svg {
-  width: 16px;
-  height: 16px;
-}
-
-.iphone-nav-brand {
+.iphone-nav-title {
   display: flex;
   flex: 1;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
   min-width: 0;
+  padding: 0 4px;
 }
 
-.iphone-nav-brand img {
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-
-/* Turn-status dot beside the logo: gray idle, green while the turn runs. */
-.iphone-nav-dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #9f9fa9;
-  transition: background-color 200ms ease;
-}
-
-.iphone-nav-dot.is-running {
-  background: #00c950;
-}
-
-/* The approvals scene parks on a pending gate — its dot reads yellow. */
-.iphone-pane[data-phone-pane="approvals"] .iphone-nav-dot {
-  background: #efb000;
-}
-
-.iphone-nav-brand strong {
+.iphone-nav-title strong {
   overflow: hidden;
-  color: #d4d4d8;
-  font-size: 12px;
-  font-weight: 500;
+  color: #e5e5e5;
+  font-size: 18px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* The title's trailing mark is the session row's own status column read at
+   header size: the working pulse, the yellow question mark while the Agent is
+   parked on the reader, and nothing at all once the session settles. */
+.iphone-nav-mark {
+  display: none;
+  place-items: center;
+  flex: none;
+}
+
+.iphone-nav-mark.is-running,
+.iphone-nav-mark.is-attention {
+  display: grid;
+}
+
+.iphone-nav-mark > * {
+  display: none;
+}
+
+.iphone-nav-mark.is-running .vx-activity-ring {
+  display: block;
+}
+
+.iphone-nav-mark.is-attention .iphone-nav-attention {
+  display: block;
+}
+
+.iphone-nav-attention {
+  width: 14px;
+  height: 14px;
+  color: #efb000;
+}
+
 /* Timeline — the transcript scrolls like the app's session view */
+
 .iphone-thread {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 9px;
+  gap: 2px;
   min-height: 0;
-  padding: 14px 12px 10px;
+  padding: 8px 12px 10px;
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -9435,17 +9442,20 @@ h3 {
   display: none;
 }
 
-/* User rows are right-aligned zinc cards; agent replies are plain markdown
-   text on the background, exactly like the app's timeline rows. */
+/* User rows are the app's own message cards: 78% measure, a 14px radius whose
+   top-right corner is square, on the composer surface, with the timestamp and
+   the copy/share actions on a meta line beneath. */
+.iphone-user {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
 .iphone-msg {
-  max-width: 78%;
-  padding: 8px 12px;
-  border: 1px solid #232326;
-  border-radius: 8px;
-  background: #18181b;
-  color: #fafafa;
-  font-size: 13px;
-  line-height: 19px;
+  color: #e5e5e5;
+  font-size: 17px;
+  line-height: 1.45;
 }
 
 .iphone-msg p {
@@ -9453,46 +9463,132 @@ h3 {
 }
 
 .iphone-msg.is-user {
-  align-self: flex-end;
+  max-width: 78%;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px 0 14px 14px;
+  background: #141414;
 }
 
 .iphone-msg.is-agent {
-  max-width: none;
-  align-self: stretch;
-  padding: 0 2px;
-  border: 0;
-  background: none;
+  margin-top: 12px;
 }
 
-/* Shimmering "Thinking…" label — the app's streaming placeholder. */
-.iphone-think span {
-  display: inline-block;
+.iphone-msg-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-right: 2px;
+  color: #a1a1a1;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.iphone-msg-meta svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Every process line is the same 51px disclosure button the app draws, in the
+   muted tone it paints them with. */
+
+.iphone-turn,
+.iphone-reason,
+.iphone-activity {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 51px;
+  color: #a1a1a1;
+  font-size: 15px;
+}
+
+.iphone-turn svg,
+.iphone-reason svg,
+.iphone-activity svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.iphone-turn span,
+.iphone-reason-label {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iphone-turn img {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* The reasoning row leads with the brain, then the one-line preview, then its
+   own disclosure chevron. */
+.iphone-reason > svg:first-child {
+  margin-right: 5px;
+}
+
+/* One tool call: the glyph in a 25px slot, the verb, the target, an optional
+   yellow "Approval" tag, and the chevron against the trailing edge. A path
+   target wears the app's 4px code chip. */
+.iphone-activity-icon {
+  margin-right: 5px;
+}
+
+.iphone-activity-action {
+  flex: none;
+}
+
+.iphone-activity-target {
+  flex: 0 1 auto;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iphone-activity-target.is-chip {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #232323;
+}
+
+.iphone-activity-approval {
+  flex: none;
+  color: #efb000;
+  font-size: 13px;
+}
+
+.iphone-activity-chevron {
+  margin-left: auto;
+}
+
+.iphone-activity.is-failed,
+.iphone-activity.is-failed .iphone-activity-approval {
+  color: #ff6467;
+}
+
+/* A live label shimmers — the app's own streaming treatment. */
+.iphone-activity-target.is-live,
+.iphone-reason-label.is-live {
   background: linear-gradient(
     90deg,
-    rgba(159, 159, 169, 0.78) 0%,
-    rgba(159, 159, 169, 0.78) 38%,
-    #fafafa 50%,
-    rgba(159, 159, 169, 0.78) 62%,
-    rgba(159, 159, 169, 0.78) 100%
+    rgba(161, 161, 161, 0.78) 0%,
+    rgba(161, 161, 161, 0.78) 38%,
+    #e5e5e5 50%,
+    rgba(161, 161, 161, 0.78) 62%,
+    rgba(161, 161, 161, 0.78) 100%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-size: 11px;
   animation: iphone-shimmer 2.2s linear infinite;
-}
-
-.iphone-think.is-pending span {
-  background-image: linear-gradient(
-    90deg,
-    rgba(239, 176, 0, 0.75) 0%,
-    rgba(239, 176, 0, 0.75) 38%,
-    #ffd977 50%,
-    rgba(239, 176, 0, 0.75) 62%,
-    rgba(239, 176, 0, 0.75) 100%
-  );
-  background-size: 220% 100%;
 }
 
 @keyframes iphone-shimmer {
@@ -9505,312 +9601,403 @@ h3 {
   }
 }
 
-.iphone-reason p {
-  margin: 0;
-  color: #d4d4d8;
-  font-size: 12px;
-  line-height: 18px;
-}
-
-.iphone-activity {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #9f9fa9;
-  font-size: 11px;
-}
-
-.iphone-activity svg {
-  flex: none;
-  width: 13px;
-  height: 13px;
-}
-
-.iphone-activity span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Command card — Lilex mono, status badge, test output beneath the head */
-.iphone-cmd {
-  align-self: stretch;
-  overflow: hidden;
-  border: 1px solid #232326;
-  border-radius: 8px;
-  background: #18181b;
-  font-family: "Lilex", monospace;
-}
-
-.iphone-cmd-head {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 9px 11px;
-}
-
-.iphone-cmd-head svg {
-  flex: none;
-  width: 13px;
-  height: 13px;
-  color: #9f9fa9;
-}
-
-.iphone-cmd-head code {
-  flex: 1;
-  overflow: hidden;
-  color: #d4d4d8;
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.iphone-cmd-badge {
-  flex: none;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(239, 176, 0, 0.12);
-  color: #efb000;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.iphone-cmd.is-open .iphone-cmd-badge {
-  background: rgba(0, 201, 80, 0.12);
-  color: #00c950;
-}
-
-.iphone-cmd-body {
-  display: grid;
-  gap: 3px;
-  padding: 8px 11px 10px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.08);
-  font-size: 10.5px;
-}
-
-.iphone-cmd-body[hidden] {
-  display: none;
-}
-
-.iphone-cmd-body span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.iphone-cmd-body .is-dim {
-  color: #71717a;
-}
-
-.iphone-cmd-body .is-pass {
-  color: #00c950;
-}
-
-/* Diff chip — settled turn summary */
+/* The changed-files row: a plain 40px line, the blue file-code glyph, and the
+   count at the caption step. It is not a pill and it is never green. */
 .iphone-changes {
-  display: inline-flex;
-  align-self: flex-start;
-  gap: 7px;
+  display: flex;
   align-items: center;
-  padding: 6px 11px;
-  border: 1px solid rgba(0, 201, 80, 0.25);
-  border-radius: 999px;
-  background: rgba(0, 201, 80, 0.08);
-  color: #00c950;
-  font-family: "Lilex", monospace;
-  font-size: 10.5px;
-  font-weight: 600;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 2px;
+  color: rgba(229, 229, 229, 0.78);
+  font-size: 14px;
 }
 
 .iphone-changes svg {
   flex: none;
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
+  color: #4ca5ff;
 }
 
-/* Permission card — the app's yellow gate with detail rows and the three
-   real actions (Deny / Always allow / Approve). */
-.iphone-approval {
-  align-self: stretch;
+/* The timeline's own line for a question the Agent is still on: a way back to
+   the panel, not a second form. */
+.iphone-approval-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(239, 176, 0, 0.42);
+  border-radius: 10px;
+  background: #181818;
+  font-size: 15px;
+}
+
+.iphone-approval-row.is-settled {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.iphone-approval-row > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #efb000;
+}
+
+.iphone-approval-row.is-settled > svg {
+  color: #00c950;
+}
+
+.iphone-approval-row-title {
+  flex: 1;
   overflow: hidden;
-  border: 1px solid #efb000;
-  border-radius: 8px;
-  background: #18181b;
-  transition: border-color 200ms ease, opacity 200ms ease;
+  min-width: 0;
+  color: #e5e5e5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.iphone-approval.is-resolving {
-  opacity: 0.72;
+.iphone-approval-row-state {
+  flex: none;
+  color: #efb000;
+  font-size: 13px;
 }
 
-.iphone-approval.is-done {
-  border-color: #232326;
+.iphone-approval-row.is-settled .iphone-approval-row-state {
+  color: #00c950;
+}
+
+.iphone-approval-row-chevron {
+  color: #a1a1a1 !important;
+}
+
+/* The permission panel, pulled up from the bottom edge on the sheet's own
+   radius. Its body is the app's approval form: the request's title beside its
+   risk pill, the request's details, and the three decisions in one foot. */
+.iphone-sheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  max-height: 62%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px 22px 0 0;
+  background: #181818;
+  animation: iphone-sheet-in 260ms ease both;
+}
+
+.iphone-sheet[hidden] {
+  display: none;
+}
+
+@keyframes iphone-sheet-in {
+  from {
+    transform: translateY(14%);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.iphone-sheet-grabber {
+  flex: none;
+  width: 36px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 999px;
+  background: rgba(161, 161, 161, 0.55);
+}
+
+.iphone-sheet-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 56px;
+  padding: 0 4px 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.iphone-sheet-head strong {
+  flex: 1;
+  overflow: hidden;
+  color: #e5e5e5;
+  font-size: 18px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iphone-sheet-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: #a1a1a1;
+}
+
+.iphone-sheet-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.iphone-sheet-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.iphone-sheet-body::-webkit-scrollbar {
+  display: none;
+}
+
+.iphone-approval {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .iphone-approval-top {
   display: flex;
   gap: 8px;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 12px 8px;
 }
 
 .iphone-approval-title {
-  color: #fafafa;
-  font-size: 12px;
-  font-weight: 600;
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  color: #e5e5e5;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+/* The request's risk category: the app's yellow pill, radius 999, at the
+   micro step. */
 .iphone-approval-risk {
   flex: none;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(239, 176, 0, 0.12);
+  background: rgba(239, 176, 0, 0.14);
   color: #efb000;
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 13px;
 }
 
-.iphone-approval-row {
+.iphone-approval-detail {
   display: flex;
   gap: 12px;
   align-items: baseline;
   justify-content: space-between;
-  padding: 0 12px;
-  font-size: 11px;
+  font-size: 15px;
 }
 
-.iphone-approval-row + .iphone-approval-row {
-  margin-top: 3px;
-}
-
-.iphone-approval-row span {
+.iphone-approval-detail span {
   flex: none;
-  color: #9f9fa9;
+  color: #a1a1a1;
 }
 
-.iphone-approval-row code {
+.iphone-approval-detail code {
   overflow: hidden;
-  color: #d4d4d8;
+  color: rgba(229, 229, 229, 0.78);
   font-family: "Lilex", monospace;
   text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.iphone-approval-note {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  margin-top: 9px;
-  padding: 0 12px;
-  color: #00c950;
-  font-size: 11px;
-  font-weight: 550;
-}
-
-.iphone-approval-note svg {
-  flex: none;
-  width: 13px;
-  height: 13px;
-}
-
-.iphone-approval.is-denied .iphone-approval-note {
-  color: #9f9fa9;
-}
-
-.iphone-approval-resolving {
-  margin-top: 9px;
-  padding: 0 12px;
-  color: #9f9fa9;
-  font-size: 11px;
-}
-
+/* Deny, Always allow and Approve share one 44px foot; the primary wears the
+   app's solid plate, the two secondaries its dim card fill. */
 .iphone-approval-actions {
   display: flex;
   gap: 8px;
-  margin-top: 11px;
-  padding: 0 12px 12px;
+  margin-top: 4px;
 }
 
-.iphone-approval-actions[hidden] {
-  display: none;
-}
-
-.iphone-approval-actions button {
+.iphone-approval-actions button,
+.iphone-approval-resolved {
   display: inline-flex;
   flex: 1;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   padding: 0 8px;
-  border: 1px solid #232326;
-  border-radius: 6px;
-  background: none;
-  color: #d4d4d8;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 550;
-  cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.iphone-approval-actions button:hover {
-  border-color: #39393d;
-  background: #1c1c1e;
-}
-
-.iphone-approval-actions button.is-primary {
-  border-color: #fafafa;
-  background: #fafafa;
-  color: #09090b;
-}
-
-.iphone-approval-actions button.is-primary:hover {
-  background: #e4e4e7;
-}
-
-/* Composer dock — input row plus the runtime strip beneath it */
-.iphone-dock {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-top: 1px solid #18181b;
-  background: #09090b;
-}
-
-.iphone-input {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 52px;
-  padding: 0 6px 0 12px;
-  border: 1px solid #232326;
-  border-radius: 6px;
-  background: #18181b;
-}
-
-.iphone-input-hint {
-  flex: 1;
   overflow: hidden;
-  color: #9f9fa9;
-  font-size: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #232323;
+  color: #e5e5e5;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.iphone-approval-actions button {
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.iphone-approval-actions button:hover {
+  opacity: 0.82;
+}
+
+.iphone-approval-actions button.is-primary {
+  border-color: #e4e4e7;
+  background: #e4e4e7;
+  color: #060606;
+}
+
+.iphone-approval-actions button[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.iphone-approval-resolved {
+  border-color: rgba(0, 201, 80, 0.32);
+  background: rgba(0, 201, 80, 0.1);
+  color: #00c950;
+}
+
+/* Composer — the app's one message card: the field on top, then a 44px control
+   row. There is no second runtime strip: the model chip reports it on the row
+   the reader is already using. */
+.iphone-composer {
+  position: relative;
+  display: flex;
+  flex: none;
+  padding: 12px;
+  background: #0d0d0d;
+}
+
+.iphone-composer-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* One square corner at the top-right, where the schedule control lives. */
+  border-radius: 14px 0 14px 14px;
+  background: #141414;
+}
+
+.iphone-composer-field {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-right: 44px;
+}
+
+.iphone-composer-hint {
+  overflow: hidden;
+  color: #a1a1a1;
+  font-size: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iphone-composer-row {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  gap: 0;
+}
+
+.iphone-composer-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: -12px;
+  color: rgba(229, 229, 229, 0.78);
+}
+
+.iphone-composer-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.iphone-composer-icon.is-option {
+  width: 36px;
+  margin-left: 0;
+  border-radius: 999px;
+  color: rgba(229, 229, 229, 0.78);
+}
+
+.iphone-composer-icon.is-set {
+  color: #e5e5e5;
+}
+
+/* The model chip: a 32px pill carrying the provider's mark and the model's own
+   label at the caption step. It is the row's one flexible control. */
+.iphone-composer-chip {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 4px;
+  border-radius: 8px;
+}
+
+.iphone-composer-chip img {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.iphone-composer-chip span {
+  overflow: hidden;
+  color: rgba(229, 229, 229, 0.78);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The context-usage ring, drawn at the size of the glyphs beside it. */
+.iphone-composer-usage {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+.iphone-usage-ring {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: conic-gradient(#a1a1a1 0 38%, #232323 38% 100%);
+  -webkit-mask: radial-gradient(circle, transparent 5.5px, #000 5.6px);
+  mask: radial-gradient(circle, transparent 5.5px, #000 5.6px);
+}
+
+/* Send and Stop are the same 36px plate: the app's solid primary commitment,
+   or the red-tinted stop once a turn is running with nothing typed. */
 .iphone-send {
   display: grid;
   place-items: center;
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 6px;
-  color: #d4d4d8;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #e4e4e7;
+  color: #060606;
 }
 
 .iphone-send svg {
@@ -9818,9 +10005,12 @@ h3 {
   height: 18px;
 }
 
-/* While the turn runs the send button becomes the app's red stop control. */
 .iphone-send .is-stop {
   display: none;
+}
+
+.iphone-send.is-running {
+  background: rgba(255, 100, 103, 0.16);
   color: #ff6467;
 }
 
@@ -9830,51 +10020,29 @@ h3 {
 
 .iphone-send.is-running .is-stop {
   display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: currentColor;
 }
 
-.iphone-runtime {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* The schedule control waits in the card's top-right corner, dimmed until
+   there is something to schedule. */
+.iphone-composer-clock {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
   height: 44px;
-  padding: 0 12px;
-  border: 1px solid #18181b;
-  border-radius: 6px;
+  border-radius: 999px;
+  color: #a1a1a1;
 }
 
-.iphone-runtime-name {
-  flex: none;
-  color: #9f9fa9;
-  font-size: 10px;
-}
-
-.iphone-runtime-meta {
-  display: flex;
-  flex: 1;
-  align-items: baseline;
-  gap: 6px;
-  min-width: 0;
-}
-
-.iphone-runtime-meta strong {
-  color: #fafafa;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.iphone-runtime-meta small {
-  overflow: hidden;
-  color: #9f9fa9;
-  font-size: 10px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.iphone-runtime-more {
-  flex: none;
-  color: #9f9fa9;
-  font-size: 12px;
+.iphone-composer-clock svg {
+  width: 18px;
+  height: 18px;
 }
 
 .iphone-home-indicator {
@@ -9900,6 +10068,7 @@ h3 {
 }
 
 .iphone-pane {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -9926,7 +10095,7 @@ h3 {
   }
 }
 
-/* Drawer scene — the app's session sidebar on #18181b */
+/* Drawer scene — the app's sessions page on #181818 */
 
 .iphone-drawer {
   display: flex;
@@ -9934,43 +10103,46 @@ h3 {
   flex-direction: column;
   min-height: 0;
   padding-top: var(--iphone-status-h);
-  background: #18181b;
+  background: #181818;
 }
 
 .iphone-drawer-head {
   display: flex;
   flex: none;
   align-items: center;
-  justify-content: space-between;
-  height: 52px;
-  padding: 0 8px 0 12px;
-  border-bottom: 1px solid #232326;
+  gap: 8px;
+  height: 56px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Same lockup as the site wordmark: tight-cropped V mark seated on the text
-   baseline with a 2px join, so "V" + "ibex" reads as one word. */
+   baseline with a one-pixel join, so "V" + "ibex" reads as one word. */
 .iphone-drawer-brand {
   display: inline-flex;
+  flex: 1;
   align-items: baseline;
-  gap: 2px;
+  gap: 1px;
+  min-width: 0;
   line-height: 1;
 }
 
 .iphone-drawer-brand img {
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
 }
 
 .iphone-drawer-brand span {
-  color: #fafafa;
-  font-size: 15px;
+  color: #e5e5e5;
+  font-size: 22px;
   font-weight: 600;
 }
 
 .iphone-drawer-tools {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 2px;
+  gap: 0;
 }
 
 .iphone-drawer-tool {
@@ -9978,7 +10150,12 @@ h3 {
   place-items: center;
   width: 36px;
   height: 36px;
-  color: #d4d4d8;
+  border-radius: 8px;
+  color: rgba(229, 229, 229, 0.78);
+}
+
+.iphone-drawer-tool.is-muted {
+  color: #a1a1a1;
 }
 
 .iphone-drawer-tool svg {
@@ -9986,49 +10163,54 @@ h3 {
   height: 17px;
 }
 
+/* The Projects strip: the scope's label, then the desktop sessions toolbar's
+   own marks in its own order — hierarchy, select, collapse, locate, new,
+   search. */
 .iphone-drawer-bar {
   display: flex;
   flex: none;
   align-items: center;
-  justify-content: space-between;
   height: 40px;
   padding: 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .iphone-drawer-bar-label {
-  color: #9f9fa9;
-  font-size: 11px;
+  flex: 1;
+  color: #a1a1a1;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .iphone-drawer-bar-tools {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #9f9fa9;
+  gap: 2px;
 }
 
 .iphone-drawer-bar-tools svg {
-  width: 15px;
-  height: 15px;
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: 8px;
+  border-radius: 8px;
+  color: rgba(229, 229, 229, 0.78);
 }
 
 .iphone-drawer-bar-tools .is-toggle {
-  color: #d4d4d8;
+  color: #e5e5e5;
 }
 
-/* Search field — slides in when the drawer's search toggle is used */
+/* Search field — the drawer's own 44px control, 8px under the toolbar's rule */
 .iphone-search {
   display: flex;
   align-items: center;
-  gap: 8px;
   flex: none;
   height: 44px;
-  margin: 2px 12px 6px;
-  padding: 0 12px;
-  border: 1px solid #232326;
-  border-radius: 6px;
-  background: #1c1c1e;
+  margin: 8px 12px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #232323;
 }
 
 .iphone-search[hidden] {
@@ -10039,22 +10221,24 @@ h3 {
   flex: none;
   width: 15px;
   height: 15px;
-  color: #9f9fa9;
+  margin-left: 8px;
+  color: #a1a1a1;
 }
 
 .iphone-search-text {
   flex: 1;
   overflow: hidden;
-  color: #fafafa;
-  font-size: 13px;
+  padding-left: 8px;
+  color: #e5e5e5;
+  font-size: 17px;
   white-space: nowrap;
 }
 
 .iphone-search-caret {
   flex: none;
   width: 1.5px;
-  height: 16px;
-  background: #51a2ff;
+  height: 18px;
+  background: #e4e4e7;
   animation: iphone-caret 1.1s steps(1) infinite;
 }
 
@@ -10082,19 +10266,21 @@ h3 {
 
 .iphone-search-close {
   flex: none;
-  width: 14px;
-  height: 14px;
-  color: #9f9fa9;
+  width: 32px;
+  height: 32px;
+  padding: 9px;
+  margin-right: 2px;
+  color: #a1a1a1;
 }
 
 .iphone-search.is-active {
-  border-color: #39393d;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .iphone-drawer-list {
   flex: 1;
   min-height: 0;
-  padding-bottom: 8px;
+  padding: 2px 0 8px;
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -10103,23 +10289,28 @@ h3 {
   display: none;
 }
 
-/* Rows: 44px touch targets, 14px session logos, status on the right exactly
-   like the app (spinner / yellow triangle / blue unread dot / time label). */
+/* Rows: the app's 48px session row, a 14px Agent mark, and one shared trailing
+   slot — the working ring, the yellow question mark, the unread dot, or the
+   hour. */
 .iphone-row {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 9px;
-  height: 44px;
-  padding: 0 12px;
+  gap: 4px;
+  height: 48px;
+  margin: 0 16px;
+  padding: 0 8px;
+  border-radius: 8px;
 }
 
+/* A project's sessions start one 12px indent in, on top of the row's own
+   8px content inset, exactly as the sidebar lays them out. */
 .iphone-row.is-indent {
-  padding-left: 37px;
+  padding-left: 20px;
 }
 
 .iphone-row.is-selected {
-  background: #303034;
+  background: #232323;
 }
 
 .iphone-row.is-filtered {
@@ -10130,8 +10321,8 @@ h3 {
   display: grid;
   place-items: center;
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 30px;
+  height: 30px;
 }
 
 .iphone-row-logo img {
@@ -10139,7 +10330,11 @@ h3 {
   height: 14px;
 }
 
-.iphone-row.is-project .iphone-row-logo img {
+.iphone-row-logo.is-project {
+  color: #525252;
+}
+
+.iphone-row-logo.is-project svg {
   width: 16px;
   height: 16px;
 }
@@ -10148,35 +10343,38 @@ h3 {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
 }
 
 .iphone-row-title {
   overflow: hidden;
-  color: rgba(250, 250, 250, 0.56);
-  font-size: 13px;
+  color: rgba(229, 229, 229, 0.72);
+  font-size: 17px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .iphone-row.is-selected .iphone-row-title {
-  color: #fafafa;
+  color: #e5e5e5;
   font-weight: 600;
 }
 
+/* The project's name reads at the sidebar title step, one weight heavier. */
 .iphone-row-title.is-project {
-  color: #fafafa;
-  font-size: 15px;
+  flex: none;
+  max-width: 60%;
+  color: rgba(229, 229, 229, 0.78);
+  font-size: 20px;
   font-weight: 600;
 }
 
 .iphone-row-meta {
-  flex: none;
-  margin-left: auto;
-  color: rgba(250, 250, 250, 0.48);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  color: rgba(229, 229, 229, 0.62);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Status indicator replaces the time label, like the app's sidebar rows. */
@@ -10189,43 +10387,83 @@ h3 {
 .iphone-row-meta-slot {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   flex: none;
-  width: 20px;
+  gap: 6px;
+  min-width: 48px;
+  color: rgba(229, 229, 229, 0.62);
+  font-size: 15px;
 }
 
-.iphone-row.has-needs-input .iphone-row-meta-slot svg {
+.iphone-row-attention {
+  flex: none;
   width: 14px;
   height: 14px;
   color: #efb000;
 }
 
+/* The two states a mark cannot carry are written out, in the slot the hour
+   would take: one quiet plate no taller than the metadata line. */
+.iphone-row-pill {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #232323;
+  color: #a1a1a1;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.iphone-row-pill.is-attention {
+  color: #efb000;
+}
+
+/* Unread is the primary accent — the same plate the reader's own selection
+   wears — and never a chart blue. */
 .iphone-unread {
+  flex: none;
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: #51a2ff;
+  background: #e4e4e7;
 }
 
+/* The project's session count sits against its name in a 20px round badge. */
 .iphone-row-count {
   display: grid;
   place-items: center;
   flex: none;
-  min-width: 20px;
+  width: 20px;
   height: 20px;
-  margin-left: auto;
-  padding: 0 6px;
   border-radius: 999px;
-  background: #1c1c1e;
-  color: #d4d4d8;
-  font-size: 11px;
+  background: #232323;
+  color: #a1a1a1;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.iphone-row-plus {
+  display: grid;
+  place-items: center;
+  justify-content: end;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: #a1a1a1;
+}
+
+.iphone-row-plus svg {
+  width: 15px;
+  height: 15px;
 }
 
 .iphone-drawer-foot {
   display: flex;
   flex: none;
   align-items: center;
-  border-top: 1px solid #232326;
+  gap: 8px;
+  padding: 4px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .iphone-host {
@@ -10233,23 +10471,24 @@ h3 {
   flex: 1;
   align-items: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 12px;
+  height: 40px;
+  padding: 0 8px;
   min-width: 0;
+  border-radius: 8px;
 }
 
 .iphone-host-dot {
   flex: none;
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 999px;
   background: #00c950;
 }
 
 .iphone-host span:last-child {
   overflow: hidden;
-  color: #d4d4d8;
-  font-size: 12px;
+  color: rgba(229, 229, 229, 0.78);
+  font-size: 17px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -10260,7 +10499,8 @@ h3 {
   flex: none;
   width: 44px;
   height: 44px;
-  color: #9f9fa9;
+  border-radius: 8px;
+  color: rgba(229, 229, 229, 0.78);
 }
 
 .iphone-drawer-gear svg {
@@ -10268,37 +10508,70 @@ h3 {
   height: 18px;
 }
 
-/* Pairing scene — logo, wordmark, state card, QR fallback */
+/* Pairing scene — the app's first screen: the wordmark, then the three ways
+   on, with the nearby list and the shared verification code behind them. */
 
 .iphone-pairing {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--iphone-status-h);
+  background: #0d0d0d;
+}
+
+.iphone-pairing-nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  height: 44px;
+  padding: 0 8px;
+}
+
+.iphone-pairing-nav-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: rgba(229, 229, 229, 0.78);
+}
+
+.iphone-pairing-nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.iphone-pairing-body {
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 20px;
-  text-align: center;
+  gap: 20px;
+  min-height: 0;
+  padding: 0 20px 40px;
 }
 
-.iphone-pairing-mark {
-  width: 44px;
-  height: 44px;
+/* The product wordmark: the brand mark supplies the capital "V" and the label
+   completes it, on one baseline at the wordmark step. */
+.iphone-pairing-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  line-height: 1;
 }
 
-.iphone-pairing-title {
-  color: #fafafa;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+.iphone-pairing-brand img {
+  width: 33px;
+  height: 33px;
 }
 
-.iphone-pairing-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 300px;
-  max-width: 100%;
+.iphone-pairing-brand span {
+  color: #e5e5e5;
+  font-size: 36px;
+  font-weight: 600;
 }
 
 .iphone-pairing-state {
@@ -10308,38 +10581,54 @@ h3 {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 150px;
 }
 
-.iphone-pairing-label {
-  color: #9f9fa9;
-  font-size: 12px;
-  font-weight: 600;
+.iphone-pairing-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
 }
 
-.iphone-pairing-cta {
-  display: inline-flex;
+/* The three entries share one set of metrics so they read as one control
+   group; only the first is the page's commitment. */
+.iphone-pairing-entry {
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  width: 100%;
   height: 44px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 6px;
-  background: #fafafa;
-  color: #09090b;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #232323;
+  color: rgba(229, 229, 229, 0.78);
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
+  transition: opacity 150ms ease;
 }
 
-.iphone-pairing-cta svg {
-  width: 15px;
-  height: 15px;
+.iphone-pairing-entry:hover {
+  opacity: 0.85;
 }
 
-.iphone-pairing-cta.is-pulse {
+.iphone-pairing-entry svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.iphone-pairing-entry.is-primary {
+  border-color: #e5e5e5;
+  background: #e5e5e5;
+  color: #0d0d0d;
+  font-weight: 600;
+}
+
+.iphone-pairing-entry.is-pulse {
   animation: iphone-pulse 1.6s ease-in-out infinite;
 }
 
@@ -10354,116 +10643,95 @@ h3 {
   }
 }
 
-.iphone-pairing-nearby-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* A discovered desktop: the monitor mark, the name over "Same Wi-Fi", and the
+   Pair action against the trailing edge. */
+.iphone-pairing-nearby {
   width: 100%;
-  padding: 0 2px;
-  color: #fafafa;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.iphone-pairing-nearby-head svg {
-  width: 14px;
-  height: 14px;
-  color: #9f9fa9;
 }
 
 .iphone-pairing-candidate {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   min-height: 58px;
-  padding: 0 2px;
-  border-bottom: 1px solid #18181b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.iphone-pairing-candidate > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #e5e5e5;
 }
 
 .iphone-pairing-candidate-main {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  gap: 2px;
   align-items: flex-start;
-  gap: 3px;
   min-width: 0;
 }
 
 .iphone-pairing-candidate-main strong {
-  color: #fafafa;
-  font-size: 13px;
-  font-weight: 600;
+  overflow: hidden;
+  max-width: 100%;
+  color: #e5e5e5;
+  font-size: 15px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .iphone-pairing-candidate-main small {
-  color: #9f9fa9;
-  font-size: 10px;
+  color: #a1a1a1;
+  font-size: 13px;
 }
 
 .iphone-pairing-pair {
   flex: none;
-  border: 0;
-  background: none;
-  color: #51a2ff;
-  font-family: inherit;
-  font-size: 11px;
+  color: #e5e5e5;
+  font-size: 15px;
   font-weight: 600;
-  cursor: pointer;
 }
 
 .iphone-pairing-waiting {
-  color: #fafafa;
-  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.iphone-pairing-waiting-title {
+  color: #e5e5e5;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .iphone-pairing-confirm {
-  color: #9f9fa9;
-  font-size: 12px;
-  line-height: 1.5;
+  color: #a1a1a1;
+  font-size: 15px;
+  text-align: center;
 }
 
 .iphone-pairing-code {
   display: grid;
   place-items: center;
-  width: 100%;
-  height: 58px;
-  color: #fafafa;
+  height: 56px;
+  color: #e5e5e5;
   font-family: "Lilex", monospace;
   font-size: 30px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
 }
 
 .iphone-pairing-expiry {
-  color: #9f9fa9;
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-}
-
-.iphone-pairing-qr {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 44px;
-  border: 1px solid #232326;
-  border-radius: 6px;
-  background: none;
-  color: #fafafa;
-  font-family: inherit;
+  color: #a1a1a1;
   font-size: 13px;
-  font-weight: 550;
-  cursor: pointer;
-}
-
-.iphone-pairing-qr svg {
-  width: 16px;
-  height: 16px;
-  color: #d4d4d8;
+  font-variant-numeric: tabular-nums;
 }
 
 .faq-section {

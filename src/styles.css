@@ -955,6 +955,72 @@ h3 {
   height: 16px;
 }
 
+/* The pair-mobile button is not a stock glyph: the app draws a 13.33 x 18.33
+   phone (1.67px stroke, radius 2.5) with a 1.8px dot, and swaps the stroke for
+   a four-stop gradient ring that slides round the shape while the pointer is on
+   it (app.rs `mobile_pair_icon`). */
+.vx-pair-glyph {
+  position: relative;
+  display: block;
+  width: 13.33px;
+  height: 18.33px;
+  flex: none;
+  border-radius: 2.5px;
+  box-shadow: inset 0 0 0 1.67px color-mix(in srgb, var(--vx-fg) 75%, transparent);
+}
+
+.vx-pair-glyph::before,
+.vx-pair-glyph::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+}
+
+.vx-pair-glyph::before {
+  inset: 0;
+  border-radius: 2.5px;
+  background: linear-gradient(135deg, #ff464a, #ffc000, #00d55e, #00beff, #ff464a);
+  background-size: 300% 100%;
+  animation: vx-pair-ring 2.4s linear infinite;
+}
+
+.vx-pair-glyph::after {
+  inset: 1.67px;
+  border-radius: 1.2px;
+  background: color-mix(in srgb, var(--vx-muted) 80%, var(--vx-bg));
+}
+
+.vx-pair:hover .vx-pair-glyph {
+  box-shadow: none;
+}
+
+.vx-pair:hover .vx-pair-glyph::before,
+.vx-pair:hover .vx-pair-glyph::after {
+  opacity: 1;
+}
+
+.vx-pair-dot {
+  position: absolute;
+  z-index: 1;
+  bottom: 0.73px;
+  left: 4.09px;
+  width: 1.8px;
+  height: 1.8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--vx-fg) 90%, transparent);
+}
+
+@keyframes vx-pair-ring {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vx-pair-glyph::before {
+    animation: none;
+  }
+}
+
 .vx-chrome-btn:hover {
   background: var(--vx-muted);
 }
@@ -3249,8 +3315,13 @@ h3 {
 
 /* No `overflow: hidden` — the provider picker menu floats above the foot. */
 
+/* The new-session input row: the text column, then the composer's trailing
+   controls column on the right, exactly like the session composer. */
 .vx-home-input {
+  display: flex;
   min-height: 112px;
+  align-items: flex-start;
+  gap: 7px;
   padding: 14px 14px 4px;
 }
 

@@ -346,7 +346,7 @@ document.querySelector("#app").innerHTML = `
                   <div class="vx-titlebar-actions">
                     <button class="vx-chrome-btn is-lg" type="button" aria-label="Command palette"><i data-lucide="search"></i></button>
                     <button class="vx-chrome-btn is-lg" type="button" aria-label="Agent runtimes"><i data-lucide="boxes"></i></button>
-                    <button class="vx-chrome-btn is-lg" type="button" data-desktop-action="pair" aria-label="Pair mobile"><i data-lucide="smartphone"></i></button>
+                    <button class="vx-chrome-btn is-lg vx-pair" type="button" data-desktop-action="pair" aria-label="Pair mobile"><span class="vx-pair-glyph" aria-hidden="true"><span class="vx-pair-dot"></span></span></button>
                     <button class="vx-chrome-btn is-lg" type="button" data-desktop-action="settings" aria-label="Open settings"><i data-lucide="settings"></i></button>
                   </div>
                   <span class="vx-titlebar-hairline" aria-hidden="true"></span>
@@ -470,8 +470,9 @@ document.querySelector("#app").innerHTML = `
                           <div class="vx-composer-input">
                             <span class="vx-composer-placeholder"><span class="vx-hint-overlay"><span class="vx-composer-hint" data-i18n="showcase.desktop.composer.placeholder">Type / for commands, @ for workspace files, $ for skills, ↑/↓ for history</span></span><span data-typed-text></span><span class="vx-caret-blink"></span></span>
                             <span class="vx-composer-side">
-                              <button class="vx-icon-btn is-sm" type="button" data-desktop-action="expand" aria-label="Expand input"><i data-lucide="maximize-2"></i></button>
-                              <button class="vx-icon-btn is-md" type="button" data-desktop-action="terminal" aria-label="Create Composer terminal"><i data-lucide="square-terminal"></i></button>
+                              <button class="vx-icon-btn is-md" type="button" data-desktop-action="expand" aria-label="Expand input"><i data-lucide="maximize"></i></button>
+                              <button class="vx-icon-btn" type="button" aria-label="Schedule message…"><i data-lucide="clock"></i></button>
+                              <button class="vx-icon-btn is-lg" type="button" data-desktop-action="terminal" aria-label="Create Composer terminal"><i data-lucide="square-terminal"></i></button>
                             </span>
                           </div>
                           <div class="vx-composer-foot">
@@ -515,7 +516,12 @@ document.querySelector("#app").innerHTML = `
                           <button class="vx-icon-btn is-sm" type="button" aria-label="Sort agents"><i data-lucide="arrow-down-wide-narrow"></i></button>
                         </div>
                         <div class="vx-home-composer">
-                          <div class="vx-home-input"><span class="vx-composer-placeholder"><span class="vx-hint-overlay"><span class="vx-composer-hint" data-i18n="showcase.desktop.home.placeholder">Describe a task, or type / for commands, @ for files, $ for skills</span></span><span data-typed-text></span><span class="vx-caret-blink"></span></span></div>
+                          <div class="vx-home-input">
+                            <span class="vx-composer-placeholder"><span class="vx-hint-overlay"><span class="vx-composer-hint" data-i18n="showcase.desktop.home.placeholder">Describe a task, or type / for commands, @ for files, $ for skills</span></span><span data-typed-text></span><span class="vx-caret-blink"></span></span>
+                            <span class="vx-composer-side">
+                              <button class="vx-icon-btn" type="button" aria-label="Schedule message…"><i data-lucide="clock"></i></button>
+                            </span>
+                          </div>
                           <div class="vx-home-foot">
                             <div class="vx-composer-left">
                               <button class="vx-icon-btn is-md" type="button" aria-label="Add attachments"><i data-lucide="plus"></i></button>

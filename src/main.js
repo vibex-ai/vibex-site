@@ -123,6 +123,9 @@ import {
   createIcons,
 } from "lucide";
 import "./styles.css";
+import "./tui.css";
+import "./tui-frames.css";
+import { TUI_FRAME_COLUMNS, TUI_FRAME_ROWS, TUI_SCENES } from "./tui-frames.js";
 import {
   getInitialLanguage,
   storeLanguage,
@@ -205,6 +208,7 @@ document.querySelector("#app").innerHTML = `
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#mobile" data-nav="mobile">Mobile</a>
+        <a href="#tui" data-nav="tui">Terminal</a>
         <a href="#product" data-nav="product">Product</a>
         <a href="#agents" data-nav="agents">Agents</a>
         <a href="#faq" data-nav="faq">FAQ</a>
@@ -242,6 +246,7 @@ document.querySelector("#app").innerHTML = `
 
     <div class="mobile-nav" data-mobile-nav>
       <a href="#mobile" data-nav="mobile">Mobile</a>
+      <a href="#tui" data-nav="tui">Terminal</a>
       <a href="#product" data-nav="product">Product</a>
       <a href="#agents" data-nav="agents">Agents</a>
       <a href="#faq" data-nav="faq">FAQ</a>
@@ -1772,6 +1777,60 @@ document.querySelector("#app").innerHTML = `
       </div>
     </section>
 
+    <section class="tui-section" id="tui">
+      <div class="section-shell tui-shell">
+        <div class="tui-head reveal">
+          <h2 data-i18n-html="tui.title">The same workbench<br /><em>in your terminal</em></h2>
+          <p data-i18n="tui.copy">Vibex ships a character-grid client beside the desktop app, from the same package you already installed. It draws the same transcript, the same approvals and the same session list — over SSH, in tmux, on a machine with no display server.</p>
+        </div>
+
+        <div class="tui-layout reveal">
+          <div class="tui-scenes" role="tablist" aria-label="Vibex terminal client" data-tui-tablist>
+            <span class="tui-scenes-thumb" data-tui-thumb aria-hidden="true"><span class="tui-scenes-progress" data-tui-progress></span></span>
+            <button class="tui-scene is-active" type="button" role="tab" aria-selected="true" aria-controls="tui-screen" data-tui-view="session">
+              <span class="tui-scene-title" data-i18n="tui.scene.session.title">One transcript, full width</span>
+              <span class="tui-scene-desc"><span data-i18n="tui.scene.session.desc">There are no boxed side panes: status, transcript, turn line and composer stack in one column, so the rows a border would have taken go to the conversation. Tool calls and reasoning fold into compact disclosure rows.</span></span>
+            </button>
+            <button class="tui-scene" type="button" role="tab" aria-selected="false" aria-controls="tui-screen" data-tui-view="running">
+              <span class="tui-scene-title" data-i18n="tui.scene.running.title">Say what the turn is doing</span>
+              <span class="tui-scene-desc"><span data-i18n="tui.scene.running.desc">The row above the composer never scrolls away: the running mark is the desktop sidebar's own ring in the theme's primary, green while the session continues itself, and it reports the work, the elapsed time and the tool count.</span></span>
+            </button>
+            <button class="tui-scene" type="button" role="tab" aria-selected="false" aria-controls="tui-screen" data-tui-view="sessions">
+              <span class="tui-scene-title" data-i18n="tui.scene.sessions.title">Every session on one page</span>
+              <span class="tui-scene-desc"><span data-i18n="tui.scene.sessions.desc">The desktop's own tree — folders, pins, order — with state as a single mark (▶ running, ✗ failed, ◇ idle, ◆ waiting on you), the Agent's name after the title, auto-continue as ↻, and a coarse age on the right.</span></span>
+            </button>
+            <button class="tui-scene" type="button" role="tab" aria-selected="false" aria-controls="tui-screen" data-tui-view="create">
+              <span class="tui-scene-title" data-i18n="tui.scene.create.title">Start one without leaving the keys</span>
+              <span class="tui-scene-desc"><span data-i18n="tui.scene.create.desc">n opens a page, not a dialog: the mark, the Agent and model, and the workspace the session will run in. The session is created by sending, so the message becomes its title, and Ctrl+G or Ctrl+W change either one in place.</span></span>
+            </button>
+            <button class="tui-scene" type="button" role="tab" aria-selected="false" aria-controls="tui-screen" data-tui-view="settings">
+              <span class="tui-scene-title" data-i18n="tui.scene.settings.title">Settings that fit the grid</span>
+              <span class="tui-scene-desc"><span data-i18n="tui.scene.settings.desc">Theme and mode, language, the icon set, reasoning and motion, the default workspace and the key file — one surface with browse, filter, pick and edit, remembered for the next run. Twenty themes ship; a terminal that cannot hold colour still gets the structure.</span></span>
+            </button>
+            <div class="tui-doc">
+              <a class="inline-doc-link" href="${githubUrl}/blob/main/docs/tui/README.md" target="_blank" rel="noreferrer" data-tui-doc>TUI guide <i data-lucide="arrow-up-right"></i></a>
+            </div>
+          </div>
+
+          <div class="tui-stage" data-tui-stage>
+            <div class="tui-device">
+              <div class="tui-bar">
+                <span class="tui-bar-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tui-bar-title"><i data-lucide="square-terminal"></i><span>vibex</span></span>
+                <span class="tui-bar-meta" data-i18n="tui.meta">104 × 40 · truecolor</span>
+              </div>
+              <div class="tui-viewport" data-tui-viewport>
+                <div class="tui-screen" data-tui-canvas>
+                  <div class="tui-grid" id="tui-screen" role="tabpanel" aria-label="Vibex terminal client" data-tui-grid></div>
+                  <span class="tui-caret" data-tui-caret hidden aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="workbench-section section-shell" id="product">
       <div class="workbench-heading reveal">
         <h2>Direct the work<br /><em>Keep the context</em></h2>
@@ -1970,7 +2029,7 @@ document.querySelector("#app").innerHTML = `
         <p>The local-first AI coding workbench.</p>
       </div>
       <div class="footer-links">
-        <div><span>Product</span><a href="#product">Workbench</a><a href="#mobile">Mobile</a><a href="${githubUrl}/releases" target="_blank" rel="noreferrer">Releases</a></div>
+        <div><span>Product</span><a href="#product">Workbench</a><a href="#mobile">Mobile</a><a href="#tui">Terminal</a><a href="${githubUrl}/releases" target="_blank" rel="noreferrer">Releases</a></div>
         <div><span>Resources</span><a href="${docsUrl()}" data-docs-page="" target="_blank" rel="noreferrer">Documentation</a><a href="${docsUrl("troubleshooting")}" data-docs-page="troubleshooting" target="_blank" rel="noreferrer">Troubleshooting</a><a href="${githubUrl}" target="_blank" rel="noreferrer">GitHub</a><a href="${githubUrl}/issues" target="_blank" rel="noreferrer">Issues</a></div>
         <div><span>Project</span><a href="${githubUrl}/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a><a href="${githubUrl}/commits/main" target="_blank" rel="noreferrer">Changelog</a><a href="${githubUrl}/graphs/contributors" target="_blank" rel="noreferrer">Contributors</a></div>
       </div>
@@ -2118,6 +2177,7 @@ const textBindings = [
   ['[data-nav="product"]', "nav.product"],
   ['[data-nav="agents"]', "nav.agents"],
   ['[data-nav="mobile"]', "nav.mobile"],
+  ['[data-nav="tui"]', "nav.tui"],
   ['[data-nav="faq"]', "nav.faq"],
   ['[data-nav="docs"]', "nav.docs"],
   [".nav-actions .button-light", "nav.get"],
@@ -2150,6 +2210,7 @@ const textBindings = [
   [".agents-foot-mono", "agents.foot"],
   [".mobile-head p", "remote.copy"],
   ["[data-remote-docs]", "remote.docs"],
+  ["[data-tui-doc]", "tui.doc"],
   [".faq-doc-link", "faq.docs"],
   [".faq-list details:nth-child(1) summary span", "faq.editor.q"],
   [".faq-list details:nth-child(1) p", "faq.editor.a"],
@@ -2193,6 +2254,8 @@ const attrBindings = [
   ["[data-desktop-tablist]", "aria-label", "showcase.desktop.aria"],
   [".desktop-app", "aria-label", "showcase.desktop.aria"],
   [".phone-device", "aria-label", "remote.aria"],
+  ["[data-tui-tablist]", "aria-label", "tui.aria"],
+  ["[data-tui-grid]", "aria-label", "tui.aria"],
 ];
 
 function setOwnText(selector, value) {
@@ -2255,6 +2318,12 @@ function applyLanguage(language, { persist = true } = {}) {
   // rebuilds in the new language (static chrome is re-derived by the passes
   // above).
   if (activeMobileView) setMobileView(activeMobileView);
+
+  // The terminal showcase's rail is measured from labels that have just been
+  // re-translated, so its thumb is re-fitted at once and again once the desc
+  // expand transition has settled on the new text.
+  syncTuiThumb();
+  window.setTimeout(syncTuiThumb, 260);
 
   const menuOpen = menuButton?.getAttribute("aria-expanded") === "true";
   menuButton?.setAttribute("aria-label", translate(currentLanguage, menuOpen ? "nav.close" : "nav.open"));
@@ -6074,6 +6143,151 @@ if (mobileTablist && mobileViewButtons.length && phonePanes.length) {
 
   // Kick off the agent scene like the desktop showcase does.
   setMobileView("agent");
+}
+
+// ---------------------------------------------------------------------------
+// Terminal client showcase: the frames are one frame of the real Vibex TUI,
+// painted by crates/vibex-tui through the same view::render the run loop calls
+// (scripts/tui-frames.mjs carries them over). The page only places them — one
+// fixed grid, one scene at a time, on the same rail/progress pattern the two
+// other showcases use.
+// ---------------------------------------------------------------------------
+const tuiStage = document.querySelector("[data-tui-stage]");
+const tuiViewport = document.querySelector("[data-tui-viewport]");
+const tuiCanvas = document.querySelector("[data-tui-canvas]");
+const tuiGrid = document.querySelector("[data-tui-grid]");
+const tuiCaret = document.querySelector("[data-tui-caret]");
+const tuiTablist = document.querySelector("[data-tui-tablist]");
+const tuiViewButtons = [...document.querySelectorAll("[data-tui-view]")];
+
+const TUI_VIEWS = ["session", "running", "sessions", "create", "settings"];
+const TUI_VIEW_DURATIONS = {
+  session: 12000,
+  running: 12000,
+  sessions: 11000,
+  create: 11000,
+  settings: 12000,
+};
+let rotateTuiDuration = TUI_VIEW_DURATIONS.session;
+let rotateTuiElapsed = 0;
+let rotateTuiLastTick = 0;
+
+// The grid is the contract between the generator and the page: the frames were
+// painted 104 cells wide, so the screen lays out exactly that many `ch` and the
+// browser's monospace cell falls where the client's did.
+if (tuiCanvas) {
+  tuiCanvas.style.setProperty("--tui-columns", String(TUI_FRAME_COLUMNS));
+  tuiCanvas.style.setProperty("--tui-rows", String(TUI_FRAME_ROWS));
+}
+
+function renderTuiFrame(viewKey) {
+  if (!tuiGrid) return;
+  const scene = TUI_SCENES[viewKey] ?? TUI_SCENES.session;
+  tuiGrid.replaceChildren(
+    ...scene.rows.map((row) => {
+      const line = document.createElement("div");
+      line.className = "tui-row";
+      line.innerHTML = row;
+      return line;
+    }),
+  );
+  if (!tuiCaret) return;
+  // The client draws the draft's caret with the terminal's own cursor, so the
+  // page places it the same way: reverse video on the cell the next character
+  // lands in, which is the one just past the text that was typed.
+  tuiCaret.hidden = !scene.caret;
+  if (scene.caret) {
+    tuiCaret.style.setProperty("--tui-caret-row", String(scene.caret.row));
+    tuiCaret.style.setProperty("--tui-caret-column", String(scene.caret.column));
+  }
+}
+
+// The screen is painted at its own cell size and scaled to the column it sits
+// in, the way the desktop showcase scales its canvas: text stays crisp at any
+// factor, and the grid never re-wraps because the page got narrower.
+function resizeTuiShowcase() {
+  if (!tuiStage || !tuiViewport || !tuiCanvas) return;
+  const natural = tuiCanvas.offsetWidth;
+  if (!natural) return;
+  const scale = Math.min(1, tuiStage.clientWidth / natural);
+  tuiCanvas.style.setProperty("--tui-scale", String(scale));
+  tuiViewport.style.height = `${Math.ceil(tuiCanvas.offsetHeight * scale)}px`;
+}
+
+function syncTuiThumb() {
+  const thumb = tuiTablist?.querySelector("[data-tui-thumb]");
+  const active = tuiTablist?.querySelector("[data-tui-view].is-active");
+  if (!thumb || !active) return;
+  thumb.style.height = `${active.offsetHeight}px`;
+  thumb.style.transform = `translateY(${active.offsetTop}px)`;
+  thumb.style.opacity = "1";
+}
+
+function resetTuiProgress() {
+  const active = tuiTablist?.querySelector("[data-tui-view].is-active")?.dataset.tuiView;
+  rotateTuiDuration = TUI_VIEW_DURATIONS[active] ?? TUI_VIEW_DURATIONS.session;
+  rotateTuiElapsed = 0;
+  rotateTuiLastTick = performance.now();
+}
+
+function setTuiView(viewKey) {
+  if (!tuiTablist) return;
+  const view = TUI_VIEWS.includes(viewKey) ? viewKey : "session";
+  tuiViewButtons.forEach((button) => {
+    const active = button.dataset.tuiView === view;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+  renderTuiFrame(view);
+  // Re-measure the thumb after the desc expand animation settles.
+  syncTuiThumb();
+  window.setTimeout(syncTuiThumb, 260);
+  resetTuiProgress();
+}
+
+if (tuiTablist && tuiViewButtons.length && tuiGrid) {
+  const canHover = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches ?? false;
+  tuiViewButtons.forEach((button) => {
+    button.addEventListener("click", () => setTuiView(button.dataset.tuiView));
+    if (canHover) {
+      button.addEventListener("mouseenter", () => setTuiView(button.dataset.tuiView));
+    }
+  });
+
+  // The same progress fill the desktop and mobile rails carry: it runs per
+  // frame and advances to the next page when the current one's time is up.
+  const TUI_ROTATE_MAX_TICK = 250;
+  const stepTuiRotation = (now) => {
+    rotateTuiElapsed += Math.min(now - rotateTuiLastTick, TUI_ROTATE_MAX_TICK);
+    rotateTuiLastTick = now;
+    if (rotateTuiElapsed >= rotateTuiDuration) {
+      const active = tuiTablist.querySelector("[data-tui-view].is-active")?.dataset.tuiView;
+      const next = TUI_VIEWS[(TUI_VIEWS.indexOf(active) + 1) % TUI_VIEWS.length];
+      setTuiView(next);
+    }
+    const fill = tuiTablist.querySelector("[data-tui-progress]");
+    if (fill) fill.style.transform = `scaleY(${Math.min(rotateTuiElapsed / rotateTuiDuration, 1)})`;
+    window.requestAnimationFrame(stepTuiRotation);
+  };
+  if (!prefersReducedMotion) {
+    rotateTuiLastTick = performance.now();
+    window.requestAnimationFrame(stepTuiRotation);
+  }
+
+  resizeTuiShowcase();
+  new ResizeObserver(resizeTuiShowcase).observe(tuiStage);
+  // The rail's thumb is a measurement of the row it sits against, and every
+  // description in the rail expands and collapses on a transition — so it is
+  // re-fitted from the rail itself rather than from the gesture that moved it.
+  new ResizeObserver(syncTuiThumb).observe(tuiTablist);
+  // `ch` is the loaded font's cell, so the grid's own width is only final once
+  // Lilex is in: measure again then, and once more as the page settles.
+  if (document.fonts?.ready) document.fonts.ready.then(resizeTuiShowcase);
+  window.addEventListener("resize", resizeTuiShowcase);
+  syncTuiThumb();
+  if (document.fonts?.ready) document.fonts.ready.then(() => syncTuiThumb());
+
+  setTuiView("session");
 }
 
 const languageSwitchers = [...document.querySelectorAll("[data-language-switcher]")];

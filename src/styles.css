@@ -1093,37 +1093,6 @@ h3 {
   width: 112px;
 }
 
-.vx-win-controls {
-  display: flex;
-  height: 100%;
-  flex: none;
-  align-items: stretch;
-}
-
-.vx-win-btn {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  border: 0;
-  background: transparent;
-  color: var(--vx-fg);
-  cursor: pointer;
-}
-
-.vx-win-btn svg {
-  width: 15px;
-  height: 15px;
-}
-
-.vx-win-btn:hover {
-  background: var(--vx-muted);
-}
-
-.vx-win-btn.is-close:hover {
-  background: var(--vx-danger);
-  color: #fff;
-}
-
 /* --- Body grid ----------------------------------------------------------- */
 
 .vx-body {
@@ -1346,94 +1315,6 @@ h3 {
   opacity: 1;
 }
 
-/* Session group row: 32px, radius 8, disclosure chevron + stacked agent
-   avatars + name, with the same 76px status lane as a session row. */
-.vx-group-row {
-  position: relative;
-  display: flex;
-  height: 32px;
-  flex: none;
-  align-items: center;
-  gap: 7px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--vx-fg);
-  cursor: pointer;
-  text-align: left;
-  width: 100%;
-}
-
-.vx-group-chevron {
-  display: grid;
-  place-items: center;
-  width: 12px;
-  flex: none;
-  color: color-mix(in srgb, var(--vx-fg) 60%, transparent);
-}
-
-.vx-group-chevron svg {
-  width: 12px;
-  height: 12px;
-}
-
-.vx-group-avatars {
-  display: flex;
-  flex: none;
-  align-items: center;
-}
-
-.vx-group-avatar {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  flex: none;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--vx-muted);
-}
-
-.vx-group-avatar + .vx-group-avatar {
-  margin-left: -7px;
-}
-
-.vx-group-avatar img {
-  width: 14px;
-  height: 14px;
-}
-
-
-
-.vx-group-name {
-  overflow: hidden;
-  flex: 1;
-  min-width: 0;
-  font-size: 12.25px;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.vx-group-status {
-  display: flex;
-  width: 76px;
-  flex: none;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  font-size: 12.25px;
-  color: color-mix(in srgb, var(--vx-fg) 48%, transparent);
-}
-
-.vx-group-members {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-left: 18px;
-}
-
 .vx-session-list {
   display: flex;
   flex-direction: column;
@@ -1636,176 +1517,6 @@ h3 {
   opacity: 1;
   pointer-events: auto;
   transform: none;
-}
-
-/* --- Session group (multi-tab pane) --------------------------------------- */
-
-.vx-session-group {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  flex-direction: column;
-}
-
-/* Group header: 32px row with the layers glyph, the group name and the
-   merge-panes action, closed by a hairline. */
-.vx-group-head {
-  display: flex;
-  height: 32px;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 7px;
-  padding: 0 10.5px;
-  border-bottom: 1px solid var(--vx-border);
-}
-
-.vx-group-title {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 7px;
-  font-size: 12.25px;
-  font-weight: 500;
-}
-
-.vx-group-title svg {
-  width: 14px;
-  height: 14px;
-  flex: none;
-}
-
-.vx-group-title span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.vx-group-tools {
-  display: flex;
-  flex: none;
-  gap: 4px;
-}
-
-.vx-pane {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--vx-primary) 45%, transparent);
-}
-
-/* Pane tab strip: 36px, muted wash, one tab per session. The strip is the
-   editor panel's strip with session tabs in it — same height, same
-   horizontal scroll, same drag-to-reorder. */
-.vx-pane-tabs {
-  display: flex;
-  height: 36px;
-  flex: none;
-  align-items: stretch;
-  overflow-x: auto;
-  overflow-y: hidden;
-  border-bottom: 1px solid var(--vx-border);
-  background: color-mix(in srgb, var(--vx-muted) 30%, transparent);
-  scrollbar-width: none;
-}
-
-.vx-pane-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.vx-pane-tab {
-  position: relative;
-  display: flex;
-  height: 100%;
-  max-width: 200px;
-  min-width: 0;
-  flex: none;
-  align-items: center;
-  gap: 3.5px;
-  padding: 0 7px;
-  border: 0;
-  border-right: 1px solid var(--vx-border);
-  background: transparent;
-  color: var(--vx-muted-fg);
-  cursor: pointer;
-  font-size: 10.5px;
-}
-
-.vx-pane-tab:hover {
-  background: color-mix(in srgb, var(--vx-muted) 45%, transparent);
-  color: var(--vx-fg);
-}
-
-.vx-pane-tab.is-active {
-  background: var(--vx-bg);
-  color: var(--vx-fg);
-}
-
-.vx-pane-tab.is-active::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 2px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--vx-primary) 80%, transparent);
-}
-
-.vx-pane-tab-logo {
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-
-.vx-pane-tab-logo img {
-  width: 14px;
-  height: 14px;
-}
-
-.vx-pane-tab-name {
-  overflow: hidden;
-  min-width: 0;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.vx-pane-tab-dot {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 999px;
-}
-
-.vx-pane-tab-dot.is-idle {
-  background: color-mix(in srgb, var(--vx-success) 78%, transparent);
-}
-
-.vx-pane-tab-dot.is-running {
-  background: var(--vx-primary);
-  animation: vx-dot-pulse 2.1s ease-in-out infinite;
-}
-
-.vx-pane-body {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  flex-direction: column;
-}
-
-@keyframes vx-dot-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
 }
 
 .vx-timeline {
@@ -3124,6 +2835,11 @@ h3 {
   color: #00a63e;
 }
 
+/* Runtime feature selects are the last chart tone in the palette. */
+.vx-chip svg.is-feature {
+  color: #016630;
+}
+
 .vx-chip-caret {
   width: 12px !important;
   height: 12px !important;
@@ -3326,6 +3042,27 @@ h3 {
   padding: 24px 24px 16px;
 }
 
+/* The app centres one max-w-[768px] column and every child shares its left
+   edge: the wordmark block, the agent capsule, the composer, and the
+   workspace row below them. Only the intro block centres its own text. */
+.vx-home-capsule,
+.vx-home-composer,
+.vx-home-wsrow {
+  width: 100%;
+  max-width: 768px;
+}
+
+.vx-home-mark,
+.vx-home-title,
+.vx-home-sub {
+  max-width: 768px;
+  text-align: center;
+}
+
+.vx-home-mark {
+  justify-content: center;
+}
+
 .vx-home-mark {
   display: flex;
   align-items: flex-end;
@@ -3373,7 +3110,7 @@ h3 {
   height: 49px;
   align-items: center;
   gap: 3.5px;
-  margin-bottom: 17.5px;
+  margin-bottom: 10.5px;
   padding: 6px;
   border: 1px solid color-mix(in srgb, var(--vx-border) 60%, transparent);
   border-radius: 28px;
@@ -3621,14 +3358,24 @@ h3 {
 .vx-mgmt-agent {
   display: flex;
   flex: none;
-  flex-direction: column;
-  gap: 2px;
+  gap: 7px;
   padding: 7px;
   border: 1px solid color-mix(in srgb, var(--vx-border) 65%, transparent);
   border-radius: 8px;
   background: color-mix(in srgb, var(--vx-bg) 70%, transparent);
   cursor: pointer;
   text-align: left;
+}
+
+/* The Agent logo is a leading column of its own rather than the first cell of
+   the title row: the identity block beside it is what grows, so the glyph
+   stays vertically centred against the full card height. */
+.vx-mgmt-agent-col {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .vx-mgmt-agent:hover {
@@ -3659,10 +3406,45 @@ h3 {
   white-space: nowrap;
 }
 
+/* One footer band: the built-in tool glyphs on the left, the profile count
+   (or the status sentence) right-aligned on the same line. A glyph says the
+   same thing as a second text line without costing one per card. */
+.vx-mgmt-agent-foot {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.vx-mgmt-tools {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+
+.vx-mgmt-tools svg {
+  width: 15px;
+  height: 15px;
+  color: var(--vx-muted-fg);
+}
+
+/* The same green the rest of the interface uses for "on": these glyphs are a
+   state, not an action. */
+.vx-mgmt-tools svg.is-on {
+  color: var(--vx-success);
+}
+
 .vx-mgmt-agent small {
-  padding-left: 43px;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
   color: var(--vx-muted-fg);
   font-size: 10.5px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .vx-mgmt-glyph {
@@ -3678,6 +3460,24 @@ h3 {
 .vx-mgmt-glyph img {
   width: 28px;
   height: 28px;
+}
+
+/* A list row draws the brand mark straight on the row; only the detail header
+   keeps the plated tile (42px, bordered, muted fill). */
+.vx-mgmt-agent .vx-mgmt-glyph {
+  background: transparent;
+}
+
+.vx-mgmt-headrow .vx-mgmt-glyph {
+  width: 42px;
+  height: 42px;
+  border: 1px solid color-mix(in srgb, var(--vx-border) 75%, transparent);
+  background: color-mix(in srgb, var(--vx-muted) 25%, transparent);
+}
+
+.vx-mgmt-headrow .vx-mgmt-glyph img {
+  width: 32px;
+  height: 32px;
 }
 
 .vx-mgmt-switch {
@@ -3736,18 +3536,22 @@ h3 {
   color: var(--vx-fg);
 }
 
+/* The trailing card is the same surface as an Agent row: solid border, page
+   background, a 32px circular accent plate and a centred caption. */
 .vx-mgmt-add {
   display: flex;
   height: 76px;
   flex: none;
   align-items: center;
-  gap: 12px;
-  padding: 0 14px;
-  border: 1px dashed rgba(255, 255, 255, 0.16);
-  border-radius: 10px;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid color-mix(in srgb, var(--vx-border) 70%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vx-bg) 70%, transparent);
   color: var(--vx-muted-fg);
   cursor: pointer;
-  font-size: 12.5px;
+  font-size: 10.5px;
+  font-weight: 500;
 }
 
 .vx-mgmt-add:hover {
@@ -3761,14 +3565,14 @@ h3 {
   width: 32px;
   height: 32px;
   flex: none;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--vx-primary) 10%, transparent);
+  color: var(--vx-primary);
 }
 
 .vx-mgmt-add-plus svg {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
 }
 
 .vx-mgmt-handle {
@@ -3914,13 +3718,13 @@ h3 {
   color: var(--vx-success);
 }
 
+/* The update mark the Agent list puts beside a name: a 6px success square. */
 .vx-mgmt-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   flex: none;
-  border-radius: 50%;
+  border-radius: 3px;
   background: var(--vx-success);
-  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
 }
 
 .vx-mgmt-btn-icon[hidden],
@@ -3942,8 +3746,95 @@ h3 {
 
 .vx-mgmt-actions {
   display: flex;
+  justify-content: flex-end;
   gap: 8px;
   padding: 0 14px 14px;
+}
+
+/* Status badge (shadcn's secondary Tag): the install state and the credential
+   state both render as a quiet pill, never as a second headline. */
+.vx-mgmt-tag {
+  display: inline-flex;
+  height: 20px;
+  flex: none;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(228, 228, 231, 0.08);
+  color: var(--vx-muted-fg);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* The install card keeps its state tag and version on one line; the credential
+   card pairs a status column with its icon actions; the provider card pairs the
+   count with its own import/add actions. */
+.vx-mgmt-statusrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+
+.vx-mgmt-statusrow.is-head {
+  align-items: flex-start;
+}
+
+.vx-mgmt-statuscol {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.vx-mgmt-statuscol small {
+  color: var(--vx-muted-fg);
+  font-size: 11px;
+}
+
+.vx-mgmt-countrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 14px 10px;
+}
+
+.vx-mgmt-iconactions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.vx-mgmt-btn.is-icon {
+  width: 42px;
+  justify-content: center;
+  padding: 0;
+}
+
+/* Signed in: the one banner in the card that reports a working state. */
+.vx-mgmt-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 14px 14px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--vx-success) 55%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vx-success) 8%, transparent);
+  color: var(--vx-success);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.vx-mgmt-banner svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
 }
 
 .vx-mgmt-cardhead + .vx-mgmt-status {
@@ -6133,7 +6024,42 @@ h3 {
   background: var(--vx-bg);
   color: var(--vx-fg);
   box-shadow: none;
-  color: var(--vx-fg);
+}
+
+/* The active tab carries a 2px accent bar along its top edge. */
+.vx-preview-tab.is-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vx-primary) 80%, transparent);
+}
+
+/* A file tab names the file first and its parent directory in a quieter tone. */
+.vx-preview-tab-parent {
+  overflow: hidden;
+  max-width: 96px;
+  color: color-mix(in srgb, var(--vx-muted-fg) 60%, transparent);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vx-preview-tab.is-active .vx-preview-tab-parent {
+  color: color-mix(in srgb, var(--vx-muted-fg) 85%, transparent);
+}
+
+/* The dirty dot and the close button share the tab's trailing slot, and the
+   close button only appears while the pointer is on the tab. */
+.vx-preview-tab .vx-tab-close {
+  opacity: 0;
+}
+
+.vx-preview-tab.is-active .vx-tab-close,
+.vx-preview-tab:hover .vx-tab-close {
+  opacity: 1;
 }
 
 .vx-preview-tab > svg {
@@ -6167,13 +6093,19 @@ h3 {
 .vx-preview-add {
   display: grid;
   place-items: center;
-  width: 36px;
+  width: 28px;
   height: 100%;
   flex: none;
+  margin-left: 4px;
   border: 0;
   background: transparent;
   color: var(--vx-muted-fg);
   cursor: pointer;
+}
+
+.vx-preview-add.is-menu {
+  margin-right: 4px;
+  margin-left: 0;
 }
 
 .vx-preview-add:hover {
@@ -6233,8 +6165,68 @@ h3 {
 }
 
 .vx-preview-body.is-file {
-  display: block;
-  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* The file header: name and parent path on the left, the buffer state and the
+   editor's own actions on the right. */
+.vx-file-head {
+  display: flex;
+  height: 38px;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.015);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.vx-file-head-name {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: baseline;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.vx-file-head-name > :first-child {
+  color: var(--vx-fg);
+}
+
+.vx-file-head-parent {
+  overflow: hidden;
+  color: var(--vx-muted-fg);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vx-file-head-status {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--vx-muted-fg);
+  font-size: 11px;
+}
+
+.vx-file-head-tools {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.vx-file-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 0;
 }
 
 .vx-file-code {
@@ -6244,6 +6236,70 @@ h3 {
   font-size: 12px;
   line-height: 1.65;
   white-space: pre;
+}
+
+.vx-file-line {
+  display: flex;
+  min-width: 100%;
+}
+
+/* Gutter numbers mirror the editor: quiet grey, right-aligned, 1-based. */
+.vx-file-ln {
+  width: 46px;
+  flex: none;
+  padding-right: 14px;
+  color: #8f8f8f;
+  text-align: right;
+  user-select: none;
+}
+
+.vx-file-text {
+  padding-right: 14px;
+}
+
+/* Syntax colours read from the vibex-dark highlight token table
+   (crates/vibex-ui/src/generated_tokens.rs). */
+.vx-tok-keyword {
+  color: #87b1f6;
+}
+
+.vx-tok-type {
+  color: #cba6f7;
+}
+
+.vx-tok-string {
+  color: #a3e09f;
+}
+
+.vx-tok-number {
+  color: #cc9e00;
+}
+
+.vx-tok-comment {
+  color: #9d9d9d;
+}
+
+/* The status bar carries the caret position, the buffer size and the file's
+   own encoding metadata, exactly like the workbench editor. */
+.vx-file-status {
+  display: flex;
+  height: 26px;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  border-top: 1px solid var(--vx-border);
+  background: color-mix(in srgb, var(--vx-muted) 16%, transparent);
+  color: var(--vx-muted-fg);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.vx-file-status-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .vx-preview-body.is-commit {
@@ -6269,7 +6325,16 @@ h3 {
 }
 
 .vx-diff-files {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--vx-muted-fg);
+}
+
+/* The app draws the two diffstats as separate mono labels beside the count. */
+.vx-diff-files b {
+  font-family: var(--vx-mono);
+  font-weight: 400;
 }
 
 .vx-diff-scroll {
@@ -7268,10 +7333,6 @@ h3 {
   color: rgba(34, 34, 34, 0.78);
 }
 
-.desktop-app.is-light .vx-pane-tab.is-active {
-  background: var(--vx-bg);
-}
-
 .desktop-app.is-light .vx-mgmt-nav button.is-active {
   background: var(--vx-bg);
 }
@@ -7297,14 +7358,6 @@ h3 {
 
 .desktop-app.is-light .vx-session-title {
   color: rgba(9, 9, 11, 0.92);
-}
-
-.desktop-app.is-light .vx-win-btn {
-  color: rgba(9, 9, 11, 0.66);
-}
-
-.desktop-app.is-light .vx-win-btn:hover {
-  background: rgba(9, 9, 11, 0.07);
 }
 
 .desktop-app.is-light .vx-side-btn {

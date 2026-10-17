@@ -34,12 +34,14 @@ import {
   Database,
   Download,
   Eye,
+  EyeOff,
   ExternalLink,
   File,
   FileCode,
   FileCog,
   FileDiff,
   FileJson,
+  FileKey,
   FilePlus,
   FileText,
   Folder,
@@ -60,6 +62,7 @@ import {
   Maximize2,
   Menu,
   Minus,
+  Monitor,
   Map,
   MessageSquare,
   Network,
@@ -95,6 +98,7 @@ import {
   UserRound,
   Wifi,
   X,
+  Zap,
   Mic,
   ChartPie,
   LayoutDashboard,
@@ -335,11 +339,6 @@ document.querySelector("#app").innerHTML = `
                     <button class="vx-chrome-btn is-lg" type="button" data-desktop-action="pair" aria-label="Pair mobile"><i data-lucide="smartphone"></i></button>
                     <button class="vx-chrome-btn is-lg" type="button" data-desktop-action="settings" aria-label="Open settings"><i data-lucide="settings"></i></button>
                   </div>
-                  <div class="vx-win-controls">
-                    <button class="vx-win-btn" type="button" aria-label="Minimize"><i data-lucide="minus"></i></button>
-                    <button class="vx-win-btn" type="button" aria-label="Maximize"><i data-lucide="square"></i></button>
-                    <button class="vx-win-btn is-close" type="button" aria-label="Close"><i data-lucide="x"></i></button>
-                  </div>
                   <span class="vx-titlebar-hairline" aria-hidden="true"></span>
                 </header>
                 <div class="vx-body" data-desktop-shell>
@@ -367,36 +366,24 @@ document.querySelector("#app").innerHTML = `
                         <span class="vx-project-hover"><i data-lucide="chevron-down"></i><i data-lucide="ellipsis"></i><i data-lucide="plus"></i></span>
                       </button>
                       <div class="vx-session-list">
-                        <button class="vx-group-row" type="button">
-                          <span class="vx-group-chevron"><i data-lucide="chevrons-down-up"></i></span>
-                          <span class="vx-group-avatars">
-                            <span class="vx-group-avatar"><img src=${openaiLight} alt="" /></span>
-                            <span class="vx-group-avatar"><img src=${claude} alt="" /></span>
-                            <span class="vx-group-avatar"><img src=${gemini} alt="" /></span>
-                          </span>
-                          <span class="vx-group-name" data-i18n="showcase.desktop.group.name">Worktree merge</span>
-                          <span class="vx-group-status"><span class="vx-session-state is-running"><i data-lucide="loader-circle"></i></span></span>
+                        <button class="vx-session-row is-selected" type="button" data-desktop-action="agent">
+                          <span class="vx-agent-logo"><img src=${openaiLight} alt="" /></span>
+                          <span class="vx-session-name" data-i18n="showcase.desktop.sessions.timeline">Refactor agent session timeline</span>
+                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
+                          <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
                         </button>
-                        <div class="vx-group-members">
-                          <button class="vx-session-row" type="button" data-desktop-action="agent">
-                            <span class="vx-agent-logo"><img src=${openaiLight} alt="" /></span>
-                            <span class="vx-session-name" data-i18n="showcase.desktop.sessions.timeline">Refactor agent session timeline</span>
-                            <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
-                            <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
-                          </button>
-                          <button class="vx-session-row" type="button" data-desktop-action="agent">
-                            <span class="vx-agent-logo"><img src=${claude} alt="" /></span>
-                            <span class="vx-session-name" data-i18n="showcase.desktop.sessions.worktreeTest">Fix flaky worktree merge test</span>
-                            <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
-                            <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
-                          </button>
-                          <button class="vx-session-row" type="button" data-desktop-action="agent">
-                            <span class="vx-agent-logo"><img src=${gemini} alt="" /></span>
-                            <span class="vx-session-name" data-i18n="showcase.desktop.sessions.composerState">Polish composer empty state</span>
-                            <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.days3">3 days ago</span></span>
-                            <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
-                          </button>
-                        </div>
+                        <button class="vx-session-row" type="button" data-desktop-action="agent">
+                          <span class="vx-agent-logo"><img src=${claude} alt="" /></span>
+                          <span class="vx-session-name" data-i18n="showcase.desktop.sessions.worktreeTest">Fix flaky worktree merge test</span>
+                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
+                          <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
+                        </button>
+                        <button class="vx-session-row" type="button" data-desktop-action="agent">
+                          <span class="vx-agent-logo"><img src=${gemini} alt="" /></span>
+                          <span class="vx-session-name" data-i18n="showcase.desktop.sessions.composerState">Polish composer empty state</span>
+                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.days3">3 days ago</span></span>
+                          <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
+                        </button>
                         <button class="vx-session-row" type="button" data-desktop-action="agent">
                           <span class="vx-agent-logo"><img src=${antigravity} alt="" /></span>
                           <span class="vx-session-name" data-i18n="showcase.desktop.sessions.onboarding">Scaffold onboarding walkthrough</span>
@@ -433,51 +420,25 @@ document.querySelector("#app").innerHTML = `
 
                   <main class="vx-center">
                     <section class="vx-panel is-active" data-desktop-panel="agent">
-                      <div class="vx-session-group">
-                        <div class="vx-group-head">
-                          <div class="vx-group-title"><i data-lucide="layers"></i><span data-i18n="showcase.desktop.group.name">Worktree merge</span></div>
-                          <div class="vx-group-tools">
-                            <button class="vx-icon-btn is-sm" type="button" aria-label="Merge panes"><i data-lucide="columns-2"></i></button>
-                          </div>
-                        </div>
-                        <div class="vx-pane">
-                          <div class="vx-pane-tabs" role="tablist" aria-label="Session tabs" data-pane-tabs>
-                            <button class="vx-pane-tab is-active" type="button" role="tab" aria-selected="true" data-pane-tab="timeline">
-                              <span class="vx-pane-tab-logo"><img src=${openaiLight} alt="" /></span>
-                              <span class="vx-pane-tab-name" data-i18n="showcase.desktop.sessions.timeline">Refactor agent session timeline</span>
-                              <span class="vx-pane-tab-dot is-running" data-pane-dot></span>
-                            </button>
-                            <button class="vx-pane-tab" type="button" role="tab" aria-selected="false" data-pane-tab="worktree">
-                              <span class="vx-pane-tab-logo"><img src=${claude} alt="" /></span>
-                              <span class="vx-pane-tab-name" data-i18n="showcase.desktop.sessions.worktreeTest">Fix flaky worktree merge test</span>
-                              <span class="vx-pane-tab-dot is-idle"></span>
-                            </button>
-                            <button class="vx-pane-tab" type="button" role="tab" aria-selected="false" data-pane-tab="composer">
-                              <span class="vx-pane-tab-logo"><img src=${gemini} alt="" /></span>
-                              <span class="vx-pane-tab-name" data-i18n="showcase.desktop.sessions.composerState">Polish composer empty state</span>
-                              <span class="vx-pane-tab-dot is-idle"></span>
-                            </button>
-                          </div>
-                          <div class="vx-pane-body">
-                        <div class="vx-timeline" data-timeline>
-                          <div class="vx-user-row" data-replay-slot="user"></div>
-                          <div class="vx-turn" data-replay-slot="turn" hidden>
+                      <div class="vx-timeline" data-timeline>
+                        <div class="vx-user-row" data-replay-slot="user"></div>
+                        <div class="vx-turn" data-replay-slot="turn" hidden>
                           <div class="vx-turn-head">
                             <div class="vx-turn-headline">
                               <span class="vx-turn-agent"><img src=${openaiLight} alt="" /></span>
                               <button class="vx-turn-toggle" type="button" data-desktop-toggle="turn"><span data-r="time">Worked for 1m 32s</span><i data-lucide="chevron-down"></i></button>
                             </div>
-                            <span class="vx-turn-runtime">Agent account · gpt-6-astra</span>
+                            <span class="vx-turn-runtime" data-i18n="showcase.desktop.turnAttribution">Agent account · gpt-6-astra</span>
                           </div>
                           <div class="vx-turn-body is-collapsed" data-turn-body data-replay-slot="process"></div>
                           <div data-replay-slot="answer"></div>
                           <div class="vx-changes-card" data-replay-slot="changes" hidden>
-                            <div class="vx-changes-head"><i data-lucide="file"></i><strong><span data-r="files">3</span> files changed</strong><span class="vx-changes-nums"><b class="vx-diff-del" data-r="del">-47</b><b class="vx-diff-add" data-r="add">+128</b></span></div>
+                            <div class="vx-changes-head"><i data-lucide="file"></i><strong><span data-r="files">3</span> <span data-i18n="showcase.desktop.changes.files">files changed</span></strong><span class="vx-changes-nums"><b class="vx-diff-del" data-r="del">-47</b><b class="vx-diff-add" data-r="add">+128</b></span></div>
                             <button class="vx-changes-row" type="button"><i data-lucide="file-text"></i><code>src/workbench/timeline.rs</code><span class="vx-diff-del">-31</span><span class="vx-diff-add">+86</span></button>
                             <button class="vx-changes-row" type="button"><i data-lucide="file-text"></i><code>src/workbench/worktree.rs</code><span class="vx-diff-del">-9</span><span class="vx-diff-add">+31</span></button>
                             <button class="vx-changes-row" type="button"><i data-lucide="file-text"></i><code>src/core/session.rs</code><span class="vx-diff-del">-7</span><span class="vx-diff-add">+11</span></button>
                             <div class="vx-changes-foot">
-                              <button class="vx-review-btn" type="button"><i data-lucide="eye"></i><span>Review</span></button>
+                              <button class="vx-review-btn" type="button"><i data-lucide="eye"></i><span data-i18n="showcase.desktop.changes.review">Review</span></button>
                             </div>
                           </div>
                         </div>
@@ -506,18 +467,18 @@ document.querySelector("#app").innerHTML = `
                           <div class="vx-composer-foot">
                             <div class="vx-composer-left">
                               <button class="vx-icon-btn is-md" type="button" aria-label="Add attachments"><i data-lucide="plus"></i></button>
-                              <button class="vx-chip" type="button" aria-label="Thinking depth: High"><i class="is-effort" data-lucide="brain"></i><span data-i18n="showcase.desktop.chip.effort">High</span></button>
-                              <button class="vx-chip" type="button" aria-label="Conversation mode: Auto"><i class="is-mode" data-lucide="shield-alert"></i><span data-i18n="showcase.desktop.chip.mode">Auto</span></button>
+                              <button class="vx-chip" type="button" aria-label="Thinking depth: Max"><i class="is-effort" data-lucide="brain"></i><span>Max</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
+                              <button class="vx-chip" type="button" aria-label="Conversation mode: Full access"><i class="is-mode" data-lucide="shield-alert"></i><span>Full access</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
+                              <button class="vx-chip" type="button" aria-label="Selected runtime feature: Standard"><i class="is-feature" data-lucide="zap"></i><span>Standard</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
+                              <button class="vx-chip" type="button" aria-label="Selected runtime feature: Default"><i class="is-feature" data-lucide="zap"></i><span>Default</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
                             </div>
                             <div class="vx-composer-mid">
                               <button class="vx-token-btn" type="button" aria-label="Open usage statistics"><span class="vx-token-ring"></span></button>
-                              <button class="vx-chip" type="button" data-runtime-choice="agent"><img class="vx-chip-logo" src=${openaiLight} alt="" /><span data-runtime-label>Agent account / gpt-6-astra</span></button>
+                              <button class="vx-chip" type="button" data-runtime-choice="agent"><img class="vx-chip-logo" src=${openaiLight} alt="" /><span data-runtime-label>Agent account / gpt-6-astra</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
                             </div>
                             <div class="vx-composer-right">
                               <button class="vx-send-btn" type="button" data-desktop-action="send" aria-label="Send message"><i data-lucide="arrow-up"></i></button>
                             </div>
-                          </div>
-                        </div>                      </div>
                           </div>
                         </div>
                       </div>
@@ -548,12 +509,14 @@ document.querySelector("#app").innerHTML = `
                           <div class="vx-home-foot">
                             <div class="vx-composer-left">
                               <button class="vx-icon-btn is-md" type="button" aria-label="Add attachments"><i data-lucide="plus"></i></button>
-                              <button class="vx-chip" type="button" aria-label="Thinking depth: High"><i class="is-effort" data-lucide="brain"></i><span data-i18n="showcase.desktop.chip.effort">High</span></button>
-                              <button class="vx-chip" type="button" aria-label="Conversation mode: Auto"><i class="is-mode" data-lucide="shield-alert"></i><span data-i18n="showcase.desktop.chip.mode">Auto</span></button>
+                              <button class="vx-chip" type="button" aria-label="Thinking depth: Max"><i class="is-effort" data-lucide="brain"></i><span>Max</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
+                              <button class="vx-chip" type="button" aria-label="Conversation mode: Full access"><i class="is-mode" data-lucide="shield-alert"></i><span>Full access</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
+                              <button class="vx-chip" type="button" aria-label="Selected runtime feature: Standard"><i class="is-feature" data-lucide="zap"></i><span>Standard</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
+                              <button class="vx-chip" type="button" aria-label="Selected runtime feature: Default"><i class="is-feature" data-lucide="zap"></i><span>Default</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
                             </div>
                             <div class="vx-composer-right">
                               <div class="vx-picker">
-                                <button class="vx-chip" type="button" data-desktop-action="runtime-picker"><img class="vx-chip-logo" src=${openaiLight} alt="" /><span data-runtime-label>Agent account / gpt-6-astra</span></button>
+                                <button class="vx-chip" type="button" data-desktop-action="runtime-picker"><img class="vx-chip-logo" src=${openaiLight} alt="" /><span data-runtime-label>Agent account / gpt-6-astra</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
                                 <div class="vx-picker-menu" data-picker-menu hidden>
                                   <div class="vx-picker-search"><i data-lucide="search"></i><span data-i18n="showcase.desktop.picker.search">Search providers and models</span></div>
                                   <div class="vx-picker-group"><i data-lucide="user-round"></i><span data-i18n="showcase.desktop.picker.agentAccount">Agent account</span><small>1 model</small></div>
@@ -568,9 +531,8 @@ document.querySelector("#app").innerHTML = `
                           </div>
                         </div>
                         <div class="vx-home-wsrow">
-                          <button class="vx-ws-btn is-project" type="button" aria-label="Project directory"><i class="is-lg" data-lucide="folder"></i><span>vibex</span><i data-lucide="chevron-down"></i></button>
-                          <button class="vx-ws-btn" type="button" aria-label="Workspace location"><i data-lucide="folder"></i><span data-i18n="showcase.desktop.home.local">Local</span><i data-lucide="chevron-down"></i></button>
-                          <button class="vx-ws-btn is-branch" type="button" aria-label="Base branch"><i data-lucide="git-branch"></i><span>main</span><i data-lucide="chevron-down"></i></button>
+                          <button class="vx-ws-btn is-project" type="button" aria-label="Project directory"><i class="is-lg" data-lucide="folder"></i><span>vibex</span><i class="vx-ws-caret" data-lucide="chevron-down"></i></button>
+                          <button class="vx-ws-btn" type="button" aria-label="Workspace location"><i data-lucide="folder"></i><span data-i18n="showcase.desktop.home.local">Local</span><i class="vx-ws-caret" data-lucide="chevron-down"></i></button>
                         </div>
                       </div>
                     </section>
@@ -587,138 +549,220 @@ document.querySelector("#app").innerHTML = `
                           <div class="vx-mgmt-sidebody" data-mgmt-sidebar="agents">
                             <div class="vx-mgmt-search"><i data-lucide="search"></i><span data-i18n="showcase.desktop.mgmt.searchAgents">Search Agent</span></div>
                             <div class="vx-mgmt-agents">
-                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="claude">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${claude} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Claude Code</span>
-                                  <span class="vx-mgmt-switch is-on"><span></span></span>
+                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="deepseek-harness">
+                                <span class="vx-mgmt-glyph"><img src=${deepseekHarness} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">DeepSeek Harness</span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i class="is-on" data-lucide="globe"></i><i class="is-on" data-lucide="monitor"></i></span>
+                                    <small data-mgmt-count="8"></small>
+                                  </span>
                                 </span>
-                                <small>2 configurations</small>
                               </button>
                               <button class="vx-mgmt-agent is-selected" type="button" data-mgmt-agent="codex">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${openaiLight} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Codex</span>
-                                  <span class="vx-mgmt-dot" data-mgmt-codex-dot hidden></span>
-                                  <span class="vx-mgmt-switch is-on"><span></span></span>
+                                <span class="vx-mgmt-glyph"><img src=${openaiLight} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Codex</span>
+                                    <span class="vx-mgmt-dot" data-mgmt-codex-dot hidden></span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i class="is-on" data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+                                    <small data-mgmt-count="3" data-mgmt-codex-subtitle></small>
+                                  </span>
                                 </span>
-                                <small data-mgmt-codex-subtitle>3 configurations</small>
+                              </button>
+                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="claude">
+                                <span class="vx-mgmt-glyph"><img src=${claude} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Claude Code</span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i class="is-on" data-lucide="globe"></i><i class="is-on" data-lucide="monitor"></i></span>
+                                    <small data-mgmt-count="2"></small>
+                                  </span>
+                                </span>
                               </button>
                               <button class="vx-mgmt-agent" type="button" data-mgmt-agent="opencode">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${opencode} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">OpenCode</span>
-                                  <span class="vx-mgmt-switch is-on"><span></span></span>
+                                <span class="vx-mgmt-glyph"><img src=${opencode} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">OpenCode</span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i class="is-on" data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+                                    <small data-i18n="showcase.desktop.mgmt.status.notChecked">Not checked</small>
+                                  </span>
                                 </span>
-                                <small>Not checked</small>
-                              </button>
-                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="antigravity">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${antigravity} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Google Antigravity</span>
-                                  <span class="vx-mgmt-switch is-on"><span></span></span>
-                                </span>
-                                <small>Not checked</small>
-                              </button>
-                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="copilot">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${copilotLight} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">GitHub Copilot</span>
-                                  <span class="vx-mgmt-switch is-on"><span></span></span>
-                                </span>
-                                <small>Not checked</small>
-                              </button>
-                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="gemini">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${gemini} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Gemini CLI</span>
-                                  <span class="vx-mgmt-switch is-on"><span></span></span>
-                                </span>
-                                <small>Not checked</small>
-                              </button>
-                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="grok">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${grokLight} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Grok</span>
-                                  <span class="vx-mgmt-switch is-on"><span></span></span>
-                                </span>
-                                <small>Not checked</small>
                               </button>
                               <button class="vx-mgmt-agent" type="button" data-mgmt-agent="pi">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${piLight} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Pi</span>
-                                  <span class="vx-mgmt-switch is-on"><span></span></span>
+                                <span class="vx-mgmt-glyph"><img src=${piLight} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Pi</span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i class="is-on" data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+                                    <small data-mgmt-count="1"></small>
+                                  </span>
                                 </span>
-                                <small>Not checked</small>
                               </button>
-                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="zcode">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${zcodeLight} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">ZCode</span>
-                                  <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
+                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="copilot">
+                                <span class="vx-mgmt-glyph"><img src=${copilotLight} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">GitHub Copilot</span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+                                    <small data-mgmt-count="0"></small>
+                                  </span>
                                 </span>
-                                <small>Not added</small>
-                              </button>
-                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="cline">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${clineLight} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Cline</span>
-                                  <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
-                                </span>
-                                <small>Not added</small>
-                              </button>
-                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="codebuddy-code">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${codebuddyCode} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Codebuddy Code</span>
-                                  <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
-                                </span>
-                                <small>Not added</small>
                               </button>
                               <button class="vx-mgmt-agent" type="button" data-mgmt-agent="cursor">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${cursorLight} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Cursor</span>
-                                  <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
+                                <span class="vx-mgmt-glyph"><img src=${cursorLight} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Cursor</span>
+                                    <span class="vx-mgmt-dot" aria-hidden="true"></span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i class="is-on" data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+                                    <small data-i18n="showcase.desktop.mgmt.status.updateAvailable">Update available</small>
+                                  </span>
                                 </span>
-                                <small>Not added</small>
                               </button>
-                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="deepseek-harness">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${deepseekHarness} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">DeepSeek Harness</span>
-                                  <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
+                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="gemini">
+                                <span class="vx-mgmt-glyph"><img src=${gemini} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Gemini CLI</span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i data-lucide="globe"></i><i class="is-on" data-lucide="monitor"></i></span>
+                                    <small data-mgmt-count="0"></small>
+                                  </span>
                                 </span>
-                                <small>Not added</small>
+                              </button>
+                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="antigravity">
+                                <span class="vx-mgmt-glyph"><img src=${antigravity} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Google Antigravity</span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i class="is-on" data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+                                    <small data-i18n="showcase.desktop.mgmt.status.notChecked">Not checked</small>
+                                  </span>
+                                </span>
+                              </button>
+                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="grok">
+                                <span class="vx-mgmt-glyph"><img src=${grokLight} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Grok Build</span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+                                    <small data-mgmt-count="0"></small>
+                                  </span>
+                                </span>
+                              </button>
+                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="zcode">
+                                <span class="vx-mgmt-glyph"><img src=${zcodeLight} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">ZCode</span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i class="is-on" data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+                                    <small data-mgmt-count="1"></small>
+                                  </span>
+                                </span>
                               </button>
                               <button class="vx-mgmt-agent" type="button" data-mgmt-agent="devin">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${devinLight} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Devin CLI</span>
-                                  <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
+                                <span class="vx-mgmt-glyph"><img src=${devinLight} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Devin CLI</span>
+                                    <span class="vx-mgmt-dot" aria-hidden="true"></span>
+                                    <span class="vx-mgmt-switch is-on"><span></span></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"><i class="is-on" data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+                                    <small data-i18n="showcase.desktop.mgmt.status.updateAvailable">Update available</small>
+                                  </span>
                                 </span>
-                                <small>Not added</small>
+                              </button>
+                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="cline">
+                                <span class="vx-mgmt-glyph"><img src=${clineLight} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Cline</span>
+                                    <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"></span>
+                                    <small data-i18n="showcase.desktop.mgmt.status.notAdded">Not added</small>
+                                  </span>
+                                </span>
+                              </button>
+                              <button class="vx-mgmt-agent" type="button" data-mgmt-agent="codebuddy-code">
+                                <span class="vx-mgmt-glyph"><img src=${codebuddyCode} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Codebuddy</span>
+                                    <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"></span>
+                                    <small data-i18n="showcase.desktop.mgmt.status.notAdded">Not added</small>
+                                  </span>
+                                </span>
                               </button>
                               <button class="vx-mgmt-agent" type="button" data-mgmt-agent="hermes">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${hermesLight} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Hermes</span>
-                                  <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
+                                <span class="vx-mgmt-glyph"><img src=${hermesLight} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Hermes</span>
+                                    <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"></span>
+                                    <small data-i18n="showcase.desktop.mgmt.status.notAdded">Not added</small>
+                                  </span>
                                 </span>
-                                <small>Not added</small>
                               </button>
                               <button class="vx-mgmt-agent" type="button" data-mgmt-agent="kimi">
-                                <span class="vx-mgmt-agent-top">
-                                  <span class="vx-mgmt-glyph"><img src=${kimi} alt="" /></span>
-                                  <span class="vx-mgmt-agent-name">Kimi Code CLI</span>
-                                  <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
+                                <span class="vx-mgmt-glyph"><img src=${kimi} alt="" /></span>
+                                <span class="vx-mgmt-agent-col">
+                                  <span class="vx-mgmt-agent-top">
+                                    <span class="vx-mgmt-agent-name">Kimi Code CLI</span>
+                                    <span class="vx-mgmt-plus"><i data-lucide="plus"></i></span>
+                                  </span>
+                                  <span class="vx-mgmt-agent-foot">
+                                    <span class="vx-mgmt-tools"></span>
+                                    <small data-i18n="showcase.desktop.mgmt.status.notAdded">Not added</small>
+                                  </span>
                                 </span>
-                                <small>Not added</small>
                               </button>
                               <div class="vx-mgmt-add">
                                 <span class="vx-mgmt-add-plus"><i data-lucide="plus"></i></span>
-                                <span>Add custom ACP Agent</span>
+                                <span data-i18n="showcase.desktop.mgmt.addCustomAgent">Add custom ACP Agent</span>
                               </div>
                             </div>
                           </div>
@@ -762,22 +806,25 @@ document.querySelector("#app").innerHTML = `
                           <div class="vx-mgmt-pane is-active" data-mgmt-pane="agents">
                             <div class="vx-mgmt-headrow">
                               <span class="vx-mgmt-glyph is-lg" data-mgmt-logo><img src=${openaiLight} alt="" /></span>
-                              <div><strong data-mgmt-name>Codex</strong><small data-mgmt-desc>Agent account · gpt-6-astra</small></div>
-                              <span class="vx-mgmt-pill" data-mgmt-pill data-i18n="showcase.desktop.mgmt.installed">Installed</span>
+                              <div><strong data-mgmt-name>Codex</strong><small data-mgmt-desc>Codex connected through ACP</small></div>
+                              <span class="vx-mgmt-pill" data-mgmt-pill data-i18n="showcase.desktop.mgmt.available">Available</span>
                             </div>
                             <div class="vx-mgmt-card">
                               <div class="vx-mgmt-cardhead">
-                                <span class="vx-mgmt-iconbox"><i data-lucide="bot"></i></span>
-                                <div><strong data-i18n="showcase.desktop.mgmt.installation">Agent installation</strong><small>ACP · managed by Vibex</small></div>
+                                <span class="vx-mgmt-iconbox"><i data-lucide="download"></i></span>
+                                <div><strong data-i18n="showcase.desktop.mgmt.installation">Agent installation</strong><small data-i18n="showcase.desktop.mgmt.managedRuntime">Vibex-managed runtime</small></div>
+                              </div>
+                              <div class="vx-mgmt-statusrow">
+                                <span class="vx-mgmt-tag" data-i18n="showcase.desktop.mgmt.installed">Installed</span>
                                 <span class="vx-mgmt-ver-group">
                                   <span class="vx-mgmt-ver" data-mgmt-version>v0.4.2</span>
-                                  <span class="vx-mgmt-ver is-update" data-mgmt-available hidden>Available: v0.4.3</span>
+                                  <span class="vx-mgmt-ver is-update" data-mgmt-available data-i18n="showcase.desktop.mgmt.availableVersion" hidden>Available: v0.4.3</span>
                                 </span>
                               </div>
                               <div class="vx-mgmt-actions">
-                                <button class="vx-mgmt-btn" type="button" data-mgmt-check><i class="vx-mgmt-btn-icon" data-lucide="search"></i><i class="vx-mgmt-btn-loader" data-lucide="loader-circle" hidden></i><span data-i18n="showcase.desktop.mgmt.checkUpdates">Check for updates</span></button>
-                                <button class="vx-mgmt-btn is-primary" type="button" data-mgmt-upgrade hidden><i data-lucide="arrow-up"></i><span data-i18n="showcase.desktop.mgmt.upgrade">Upgrade</span></button>
-                                <button class="vx-mgmt-btn is-danger" type="button"><i data-lucide="trash-2"></i><span data-i18n="showcase.desktop.mgmt.uninstall">Uninstall</span></button>
+                                <button class="vx-mgmt-btn is-icon" type="button" data-mgmt-check aria-label="Check for updates"><i class="vx-mgmt-btn-icon" data-lucide="search"></i><i class="vx-mgmt-btn-loader" data-lucide="loader-circle" hidden></i></button>
+                                <button class="vx-mgmt-btn is-icon is-primary" type="button" data-mgmt-upgrade aria-label="Upgrade" hidden><i data-lucide="arrow-up"></i></button>
+                                <button class="vx-mgmt-btn is-icon is-danger" type="button" aria-label="Uninstall"><i data-lucide="trash-2"></i></button>
                               </div>
                             </div>
                             <div class="vx-mgmt-card">
@@ -785,41 +832,55 @@ document.querySelector("#app").innerHTML = `
                                 <span class="vx-mgmt-iconbox"><i data-lucide="shield-alert"></i></span>
                                 <div><strong data-i18n="showcase.desktop.mgmt.nativeCredentials">Native credentials</strong><small data-i18n="showcase.desktop.mgmt.nativeCredentialsDesc">Sign in with authentication methods reported by this Agent.</small></div>
                               </div>
-                              <div class="vx-mgmt-status" data-i18n="showcase.desktop.mgmt.signedIn">Signed in · codex</div>
+                              <div class="vx-mgmt-statusrow is-head">
+                                <div class="vx-mgmt-statuscol">
+                                  <span class="vx-mgmt-tag" data-i18n="showcase.desktop.mgmt.signedIn">Signed in</span>
+                                  <small data-i18n="showcase.desktop.mgmt.sharedAccount">Agent-native account · shared with the external Agent CLI</small>
+                                </div>
+                                <div class="vx-mgmt-iconactions">
+                                  <button class="vx-mgmt-btn is-icon" type="button" aria-label="Refresh methods"><i data-lucide="rotate-ccw"></i></button>
+                                  <button class="vx-mgmt-btn is-icon" type="button" aria-label="Refresh models"><i data-lucide="brain"></i></button>
+                                  <button class="vx-mgmt-btn is-icon" type="button" aria-label="Re-authenticate"><i data-lucide="pencil"></i></button>
+                                  <button class="vx-mgmt-btn is-icon is-danger" type="button" aria-label="Sign out"><i data-lucide="external-link"></i></button>
+                                </div>
+                              </div>
+                              <div class="vx-mgmt-banner"><i data-lucide="circle-check"></i><span data-i18n="showcase.desktop.mgmt.nativeSignedInBanner">Native credentials are signed in; sign out or re-authenticate to change them</span></div>
                             </div>
                             <div class="vx-mgmt-card" data-mgmt-providers>
                               <div class="vx-mgmt-cardhead">
                                 <span class="vx-mgmt-iconbox"><i data-lucide="database"></i></span>
-                                <div><strong data-i18n="showcase.desktop.mgmt.providerConfig">Model provider configuration</strong><small>Configure credentials and models for external model services.</small></div>
-                                <span class="vx-mgmt-count" data-provider-count>3 configurations</span>
+                                <div><strong data-i18n="showcase.desktop.mgmt.providerConfig">Model provider configuration</strong><small data-i18n="showcase.desktop.mgmt.providerConfigDesc">Configure credentials and models for external model services</small></div>
+                              </div>
+                              <div class="vx-mgmt-countrow">
+                                <span class="vx-mgmt-count" data-provider-count data-mgmt-count="3"></span>
+                                <div class="vx-mgmt-iconactions">
+                                  <button class="vx-mgmt-btn is-icon" type="button" aria-label="Import existing config"><img class="vx-img-icon" src=${importIcon} alt="" /></button>
+                                  <button class="vx-mgmt-btn is-icon is-primary" type="button" data-mgmt-add-config aria-label="Add config"><i data-lucide="plus"></i></button>
+                                </div>
                               </div>
                               <div class="vx-mgmt-provider is-selected">
                                 <span class="vx-mgmt-grip"><i data-lucide="grip-vertical"></i></span>
                                 <span class="vx-mgmt-profile-glyph"><img src=${openaiLight} alt="" /></span>
-                                <div class="vx-mgmt-profile-name"><strong>OpenAI<span class="vx-mgmt-pill is-default" data-i18n="showcase.desktop.mgmt.default">Default</span></strong><small>api.openai.com · 4 models</small></div>
+                                <div class="vx-mgmt-profile-name"><strong>OpenAI<span class="vx-mgmt-pill is-default" data-i18n="showcase.desktop.mgmt.default">Default</span></strong><small>api.openai.com · <span data-mgmt-models="4"></span></small></div>
                                 <span class="vx-mgmt-profile-actions"><i data-lucide="pencil"></i><i data-lucide="copy"></i><i data-lucide="activity"></i></span>
                               </div>
                               <div class="vx-mgmt-provider">
                                 <span class="vx-mgmt-grip"><i data-lucide="grip-vertical"></i></span>
                                 <span class="vx-mgmt-profile-glyph"><i data-lucide="sparkles"></i></span>
-                                <div class="vx-mgmt-profile-name"><strong>Azure OpenAI</strong><small>azure.openai.example · 2 models</small></div>
+                                <div class="vx-mgmt-profile-name"><strong>Azure OpenAI</strong><small>azure.openai.example · <span data-mgmt-models="2"></span></small></div>
                                 <span class="vx-mgmt-profile-actions"><i data-lucide="pencil"></i><i data-lucide="copy"></i><i data-lucide="activity"></i></span>
                               </div>
                               <div class="vx-mgmt-provider">
                                 <span class="vx-mgmt-grip"><i data-lucide="grip-vertical"></i></span>
                                 <span class="vx-mgmt-profile-glyph"><i data-lucide="globe-2"></i></span>
-                                <div class="vx-mgmt-profile-name"><strong>OpenRouter</strong><small>openrouter.ai · 8 models</small></div>
+                                <div class="vx-mgmt-profile-name"><strong>OpenRouter</strong><small>openrouter.ai · <span data-mgmt-models="8"></span></small></div>
                                 <span class="vx-mgmt-profile-actions"><i data-lucide="pencil"></i><i data-lucide="copy"></i><i data-lucide="activity"></i></span>
                               </div>
                               <div class="vx-mgmt-provider" data-provider-row="astra" hidden>
                                 <span class="vx-mgmt-grip"><i data-lucide="grip-vertical"></i></span>
                                 <span class="vx-mgmt-profile-glyph"><i data-lucide="sparkles"></i></span>
-                                <div class="vx-mgmt-profile-name"><strong>Astra</strong><small data-provider-host>astra.example.com · 1 model</small></div>
+                                <div class="vx-mgmt-profile-name"><strong>Astra</strong><small data-provider-host>astra.example.com · <span data-mgmt-models="1"></span></small></div>
                                 <span class="vx-mgmt-profile-actions"><i data-lucide="pencil"></i><i data-lucide="copy"></i><i data-lucide="activity"></i></span>
-                              </div>
-                              <div class="vx-mgmt-actions">
-                                <button class="vx-mgmt-btn" type="button"><img class="vx-img-icon" src=${importIcon} alt="" /><span data-i18n="showcase.desktop.mgmt.importConfig">Import existing config</span></button>
-                                <button class="vx-mgmt-btn is-primary" type="button" data-mgmt-add-config><i data-lucide="plus"></i><span data-i18n="showcase.desktop.mgmt.addConfig">Add config</span></button>
                               </div>
                             </div>
                             <div class="vx-mgmt-upgrading" data-mgmt-upgrading hidden>
@@ -1084,9 +1145,11 @@ document.querySelector("#app").innerHTML = `
                       <span class="vx-preview-tab" data-preview-tab="file" hidden>
                         <i data-lucide="file-code"></i>
                         <span data-preview-file-name>timeline.rs</span>
+                        <span class="vx-preview-tab-parent" data-preview-file-parent hidden></span>
                         <button class="vx-tab-close" type="button" aria-label="Close tab"><i data-lucide="x"></i></button>
                       </span>
                       <button class="vx-preview-add" type="button" aria-label="New preview tab"><i data-lucide="plus"></i></button>
+                      <button class="vx-preview-add is-menu" type="button" aria-label="Tab actions"><i data-lucide="ellipsis"></i></button>
                     </div>
                     <div class="vx-preview-body" data-preview-body="terminal">
                       <div class="vx-term-line"><span class="vx-term-prompt">❯</span><span>pnpm vitest run agent/timeline</span></div>
@@ -1098,12 +1161,39 @@ document.querySelector("#app").innerHTML = `
                       <div class="vx-term-line"><span class="vx-term-prompt">❯</span><span class="vx-term-cursor"></span></div>
                     </div>
                     <div class="vx-preview-body is-file" data-preview-body="file" hidden>
-                      <code class="vx-file-code" data-preview-file-code></code>
+                      <div class="vx-file-head">
+                        <span class="vx-file-head-name">
+                          <span data-preview-file-title>timeline.rs</span>
+                          <span class="vx-file-head-parent" data-preview-file-head-parent hidden></span>
+                        </span>
+                        <span class="vx-file-head-status" data-i18n="showcase.desktop.editor.saved">Saved</span>
+                        <span class="vx-file-head-tools">
+                          <button class="vx-icon-btn is-xs" type="button" aria-label="Toggle soft wrap"><i data-lucide="chevrons-right"></i></button>
+                          <button class="vx-icon-btn is-xs" type="button" aria-label="Show whitespace"><i data-lucide="eye-off"></i></button>
+                          <button class="vx-icon-btn is-xs" type="button" aria-label="Save file"><i data-lucide="check"></i></button>
+                          <button class="vx-icon-btn is-xs" type="button" aria-label="Reveal in Files"><i data-lucide="external-link"></i></button>
+                        </span>
+                      </div>
+                      <div class="vx-file-scroll">
+                        <code class="vx-file-code" data-preview-file-code></code>
+                      </div>
+                      <div class="vx-file-status">
+                        <span class="vx-file-status-group">
+                          <span>Ln 1, Col 1</span>
+                          <span data-preview-file-lines>38 lines</span>
+                        </span>
+                        <span class="vx-file-status-group">
+                          <span data-preview-file-language>rust</span>
+                          <span>UTF-8</span>
+                          <span>LF</span>
+                          <span data-preview-file-size>723 B</span>
+                        </span>
+                      </div>
                     </div>
                     <div class="vx-preview-body is-commit" data-preview-body="commit" hidden>
                       <div class="vx-diff-head">
                         <span class="vx-history-hash" data-diff-hash>b7e42d1</span>
-                        <span class="vx-diff-files" data-diff-files>3 files changed · +128 −47</span>
+                        <span class="vx-diff-files" data-diff-files><span data-i18n="showcase.desktop.commit.fileCount">3 changed files in this commit</span><b class="vx-diff-add">+128</b><b class="vx-diff-del">−47</b></span>
                       </div>
                       <div class="vx-diff-scroll">
                         <div class="vx-diff-file">
@@ -1881,12 +1971,14 @@ function renderIcons() {
     Database,
     Download,
     Eye,
+    EyeOff,
     ExternalLink,
     File,
     FileCode,
     FileCog,
     FileDiff,
     FileJson,
+    FileKey,
     FilePlus,
     FileText,
     Folder,
@@ -1908,6 +2000,7 @@ function renderIcons() {
     Maximize2,
     Menu,
     Minus,
+    Monitor,
     MessageSquare,
     Network,
     PanelLeft,
@@ -1942,6 +2035,7 @@ function renderIcons() {
     UserRound,
     Wifi,
     X,
+    Zap,
     Mic,
     ChartPie,
     LayoutDashboard,
@@ -2142,6 +2236,7 @@ function applyLanguage(language, { persist = true } = {}) {
   syncRuntimeLabels();
   syncUsageAgentLabel();
   syncSessionTitleText();
+  syncMgmtCounts();
 
   const activeDesktopView = desktopShowcase?.querySelector("[data-desktop-view].is-active")?.dataset.desktopView;
   // setDesktopView re-runs the active view's demo so its typed copy rebuilds
@@ -2197,23 +2292,26 @@ const RAIL_LABEL_KEYS = {
 // Catalog snapshot mirrors the desktop app's user-visible Agent list
 // (vibex_core::is_user_visible_agent), grouped enabled-first like the real
 // Config Center, with subtitles showing config counts or check status.
+// The Agent detail header names the Agent and the adapter it is connected
+// through — the same descriptions the built-in catalog and the ACP registry
+// carry (crates/core/src/agent_config.rs, crates/core/src/acp_catalog.rs).
 const MANAGEMENT_AGENT_KEYS = {
-  codex: { logo: openaiLight, name: "Codex", desc: "Agent account · gpt-6-astra" },
-  claude: { logo: claude, name: "Claude Code", desc: "Agent account · claude-sonnet-4.5" },
-  gemini: { logo: gemini, name: "Gemini CLI", desc: "External CLI · gemini-2.5-pro" },
-  opencode: { logo: opencode, name: "OpenCode", desc: "External CLI · External model" },
-  antigravity: { logo: antigravity, name: "Google Antigravity", desc: "External CLI · gemini-3-pro" },
-  copilot: { logo: copilotLight, name: "GitHub Copilot", desc: "External CLI · gpt-6-astra" },
-  grok: { logo: grokLight, name: "Grok", desc: "External CLI · grok-4.1" },
-  pi: { logo: piLight, name: "Pi", desc: "External CLI · glm-5.1" },
-  zcode: { logo: zcodeLight, name: "ZCode", desc: "External CLI · glm-5.1" },
-  cline: { logo: clineLight, name: "Cline", desc: "External CLI · External model" },
-  "codebuddy-code": { logo: codebuddyCode, name: "Codebuddy Code", desc: "External CLI · External model" },
-  cursor: { logo: cursorLight, name: "Cursor", desc: "External CLI · composer-2" },
-  "deepseek-harness": { logo: deepseekHarness, name: "DeepSeek Harness", desc: "External CLI · deepseek-v4" },
-  devin: { logo: devinLight, name: "Devin CLI", desc: "External CLI · External model" },
-  hermes: { logo: hermesLight, name: "Hermes", desc: "External CLI · hermes-4.5" },
-  kimi: { logo: kimi, name: "Kimi Code CLI", desc: "External CLI · kimi-k3" },
+  codex: { logo: openaiLight, name: "Codex", desc: "Codex connected through ACP" },
+  claude: { logo: claude, name: "Claude Code", desc: "Claude Code connected through ACP" },
+  gemini: { logo: gemini, name: "Gemini CLI", desc: "Google's official CLI for Gemini" },
+  opencode: { logo: opencode, name: "OpenCode", desc: "OpenCode agent connected through ACP" },
+  antigravity: { logo: antigravity, name: "Google Antigravity", desc: "Google's AI coding agent connected through its first-party ACP server" },
+  copilot: { logo: copilotLight, name: "GitHub Copilot", desc: "GitHub Copilot CLI agent connected through ACP" },
+  grok: { logo: grokLight, name: "Grok Build", desc: "xAI's Grok Build agentic coding CLI with plan mode and parallel subagents" },
+  pi: { logo: piLight, name: "Pi", desc: "Pi coding agent connected through ACP" },
+  zcode: { logo: zcodeLight, name: "ZCode", desc: "ZCode connected through the managed zcode-acp-server bridge" },
+  cline: { logo: clineLight, name: "Cline", desc: "Autonomous coding agent CLI — creating and editing files, running commands, using the browser" },
+  "codebuddy-code": { logo: codebuddyCode, name: "Codebuddy", desc: "Tencent Cloud's official intelligent coding tool" },
+  cursor: { logo: cursorLight, name: "Cursor", desc: "Cursor's coding agent" },
+  "deepseek-harness": { logo: deepseekHarness, name: "DeepSeek Harness", desc: "DeepSeek Harness coding agent connected through the deepseek-harness-acp bridge." },
+  devin: { logo: devinLight, name: "Devin CLI", desc: "Cognition's Devin for Terminal via Agent Client Protocol" },
+  hermes: { logo: hermesLight, name: "Hermes", desc: "Nous Research self-improving AI agent" },
+  kimi: { logo: kimi, name: "Kimi Code CLI", desc: "Moonshot AI's open-source terminal coding agent" },
 };
 
 function setPreviewOpen(open) {
@@ -2337,7 +2435,13 @@ function setActivePanel(panelKey) {
 }
 
 function syncSessionTitle(visible) {
-  desktopShowcase?.querySelector("[data-desktop-title-main]")?.classList.toggle("is-title-hidden", !visible);
+  // The app only paints the session context — heading plus its actions menu —
+  // for an open session: on the new-session home the centre segment stays
+  // empty even though the agent workbench owns the surface.
+  const homeActive = Boolean(desktopShowcase?.querySelector('[data-desktop-panel="home"].is-active'));
+  desktopShowcase?.querySelector("[data-desktop-title-main]")?.classList.toggle("is-title-hidden", !visible || homeActive);
+  // The heading always names whatever session the workbench has open.
+  syncSessionTitleText();
 }
 
 // The floating chrome's centre segment: a session heading on the agent
@@ -2565,7 +2669,7 @@ desktopShowcase?.querySelectorAll("[data-desktop-action]").forEach((action) => {
     }
     if (kind === "agent") {
       setDesktopView("agent");
-      desktopShowcase.querySelectorAll(".vx-session-row").forEach((row) => row.classList.toggle("is-selected", row === action));
+      selectSessionRow(action);
       return;
     }
     if (kind === "new-session") {
@@ -2810,8 +2914,13 @@ function hidePairingDialog() {
   const dialog = desktopShowcase.querySelector("[data-pairing]");
   if (!dialog || dialog.hidden) return;
   // The pairing demo owns the script runner while the dialog is open; a
-  // manual close hands it back so view demos can run again.
+  // manual close hands it back so view demos can run again. Both demo epochs
+  // advance together: a runner's liveness test compares the script epoch it
+  // was handed with the replay epoch, so stopping only one of them would
+  // strand the next view's demo (the session turn never streams).
   scriptStop();
+  replayStop();
+  replayGeneration += 1;
   dialog.classList.add("is-closing");
   window.setTimeout(() => {
     if (!dialog.classList.contains("is-closing")) return;
@@ -3786,8 +3895,13 @@ function buildFinalState() {
   changesSlot.querySelectorAll(".vx-changes-row").forEach((row) => { row.hidden = false; });
   liveRow.hidden = true;
   liveRow.innerHTML = "";
+  // The settled turn matches the one the animated replay lands on: its header
+  // states the duration in the reader's language, and the timeline rests on
+  // the latest row instead of leaving the changes card half cut off.
+  turnSlot.querySelector('[data-r="time"]').textContent = `${c.workedFor} 1m 32s`;
   renderIcons();
   statusStrip.classList.add("is-idle");
+  scrollTimeline();
 }
 
 // ---------------------------------------------------------------------------
@@ -3833,6 +3947,9 @@ function demoRowHtml(clock, running) {
 
 function clearDemoSessionRow() {
   desktopShowcase?.querySelector("[data-demo-session-row]")?.remove();
+  // Pulling the demo row hands the selection back to the list's own session.
+  const first = desktopShowcase?.querySelector(".vx-session-list .vx-session-row");
+  if (first) selectSessionRow(first);
 }
 
 function resetProjectCount() {
@@ -3970,6 +4087,9 @@ async function runSessionDemo(gen) {
   await scriptSleep(340); if (!alive()) return;
   desktopShowcase?.querySelector(".vx-session-list")?.insertAdjacentHTML("afterbegin", demoRowHtml(clockLabel(), true));
   renderIcons();
+  // The new session takes the selection: the app opens the session it just
+  // created, so the row it lands on is the only one painted as current.
+  selectSessionRow(desktopShowcase?.querySelector("[data-demo-session-row]"));
   const projectCount = desktopShowcase?.querySelector("[data-project-count]");
   if (projectCount) projectCount.textContent = "9";
   if (homeTyped) homeTyped.textContent = "";
@@ -4159,23 +4279,106 @@ function openCommitDrawer() {
 const DEMO_FILE_CONTENT = {
   "apps/src/app.rs": "mod app_state;\nmod workbench;\n\nfn main() {\n    vibex::run(vibex::Config::load().expect(\"valid config\"));\n}",
   "crates/workbench/src/code_workbench.rs": "impl CodeWorkbench {\n    pub fn open_session(&mut self, id: SessionId) {\n        self.session = self.store.load(id);\n        self.timeline.reset(&self.session);\n        self.notify();\n    }\n}",
-  "src/timeline.rs": "pub struct Timeline {\n    rows: Vec<TypedRow>,\n    clock: Clock,\n}\n\nimpl Timeline {\n    pub fn push(&mut self, event: TurnEvent) {\n        self.rows.push(TypedRow::from(event));\n        self.notify();\n    }\n}",
+  "src/timeline.rs": "pub struct Timeline {\n    rows: Vec<TypedRow>,\n    clock: Clock,\n}\n\nimpl Timeline {\n    pub fn push(&mut self, event: TurnEvent) {\n        self.rows.push(TypedRow::from(event));\n        self.notify();\n    }\n}\n",
   "README.md": "# Vibex\n\nA local-first agent workbench.\n\n- Task sessions with a live timeline\n- Integrated tools, git and usage panels",
   "crates/core/tokens.json": "{\n  \"color\": { \"accent\": \"#51a2ff\", \"success\": \"#4cc38a\" },\n  \"radius\": { \"card\": \"10px\", \"chip\": \"6px\" }\n}",
   "Cargo.toml": "[package]\nname = \"vibex\"\nversion = \"0.4.3\"\nedition = \"2024\"\n\n[workspace]\nmembers = [\"crates/core\", \"crates/workbench\"]",
 };
 
+// The editor prints the language the buffer is associated with, not the raw
+// extension (crates/agent-* / language_for_path in the real workbench).
+const FILE_LANGUAGE_BY_EXTENSION = {
+  rs: "rust", ts: "typescript", tsx: "typescript", js: "javascript", jsx: "javascript",
+  json: "json", md: "markdown", toml: "toml", css: "css", html: "html", yml: "yaml", yaml: "yaml",
+};
+
+const CODE_KEYWORDS = [
+  "pub", "fn", "impl", "struct", "enum", "trait", "let", "mut", "self", "use", "mod", "return",
+  "if", "else", "match", "for", "in", "while", "loop", "const", "static", "async", "await",
+  "move", "ref", "type", "dyn", "crate", "super", "as", "break", "continue", "where", "unsafe",
+  "extern", "true", "false", "import", "from", "export", "default", "class", "new", "this",
+];
+
+// One left-to-right pass: a comment or string consumes the rest of its match, so
+// keywords and numbers inside them are never re-coloured.
+const CODE_TOKEN_RE = new RegExp(
+  [
+    "(\\/\\/[^\\n]*)",
+    "(\"(?:[^\"\\\\\\n]|\\\\.)*\")",
+    "('(?:[^'\\\\\\n]|\\\\.)*')",
+    "\\b(\\d+(?:\\.\\d+)?)\\b",
+    `\\b(${CODE_KEYWORDS.join("|")})\\b`,
+    "\\b([A-Z][A-Za-z0-9_]*)\\b",
+  ].join("|"),
+  "g",
+);
+
+function escapeCodeText(text) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function highlightCode(source) {
+  const escaped = escapeCodeText(source);
+  return escaped.replace(CODE_TOKEN_RE, (match, comment, string, char, number, keyword, type) => {
+    if (comment) return `<span class="vx-tok-comment">${comment}</span>`;
+    if (string || char) return `<span class="vx-tok-string">${match}</span>`;
+    if (number) return `<span class="vx-tok-number">${number}</span>`;
+    if (keyword) return `<span class="vx-tok-keyword">${keyword}</span>`;
+    if (type) return `<span class="vx-tok-type">${type}</span>`;
+    return match;
+  });
+}
+
+// The status bar's byte count matches the editor's own short sizes.
+function formatEditorBytes(bytes) {
+  const kib = 1024;
+  const mib = 1024 * kib;
+  if (bytes >= mib) return `${(bytes / mib).toFixed(1)} MB`;
+  if (bytes >= kib) return `${(bytes / kib).toFixed(1)} KB`;
+  return `${bytes} B`;
+}
+
+function renderFilePreview(path, content) {
+  const slash = path.lastIndexOf("/");
+  const name = slash === -1 ? path : path.slice(slash + 1);
+  const parent = slash === -1 ? "" : path.slice(0, slash);
+  const extension = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
+  const language = FILE_LANGUAGE_BY_EXTENSION[extension] ?? "plaintext";
+  const lines = content.replace(/\n$/, "").split("\n");
+  const tabName = desktopShowcase.querySelector("[data-preview-file-name]");
+  if (tabName) tabName.textContent = name;
+  const tabParent = desktopShowcase.querySelector("[data-preview-file-parent]");
+  if (tabParent) {
+    tabParent.textContent = parent;
+    tabParent.hidden = !parent;
+  }
+  const title = desktopShowcase.querySelector("[data-preview-file-title]");
+  if (title) title.textContent = name;
+  const headParent = desktopShowcase.querySelector("[data-preview-file-head-parent]");
+  if (headParent) {
+    headParent.textContent = parent;
+    headParent.hidden = !parent;
+  }
+  const code = desktopShowcase.querySelector("[data-preview-file-code]");
+  if (code) {
+    code.innerHTML = lines
+      .map((line, index) => `<span class="vx-file-line"><span class="vx-file-ln">${index + 1}</span><span class="vx-file-text">${highlightCode(line) || " "}</span></span>`)
+      .join("");
+  }
+  const lineCount = desktopShowcase.querySelector("[data-preview-file-lines]");
+  if (lineCount) lineCount.textContent = `${lines.length} lines`;
+  const languageNode = desktopShowcase.querySelector("[data-preview-file-language]");
+  if (languageNode) languageNode.textContent = language;
+  const sizeNode = desktopShowcase.querySelector("[data-preview-file-size]");
+  if (sizeNode) sizeNode.textContent = formatEditorBytes(new TextEncoder().encode(content).length);
+}
+
 function openFilePreview(path) {
   if (!desktopShowcase) return;
   const content = DEMO_FILE_CONTENT[path];
   if (content == null) return;
-  const name = path.split("/").pop();
-  const tab = desktopShowcase.querySelector('[data-preview-tab="file"]');
-  const tabName = desktopShowcase.querySelector("[data-preview-file-name]");
-  const code = desktopShowcase.querySelector("[data-preview-file-code]");
-  if (tabName) tabName.textContent = name;
-  if (code) code.textContent = content;
-  tab?.removeAttribute("hidden");
+  renderFilePreview(path, content);
+  desktopShowcase.querySelector('[data-preview-tab="file"]')?.removeAttribute("hidden");
   setPreviewOpen(true);
   showPreviewTab("file");
 }
@@ -4349,13 +4552,39 @@ async function runTerminalCommand(gen, alive) {
 // provider profile (Astra) → back on the new-session home, pick the new
 // provider's model from the runtime picker.
 // ---------------------------------------------------------------------------
-const RUNTIME_LABELS = {
-  agent: "Agent account / gpt-6-astra",
-  astra: "Astra / gpt-6-astra",
+// The runtime chip names the account it is bound to; "Agent account" is the
+// product's own concept, so the app names it in the reader's language.
+const RUNTIME_LABEL_KEYS = {
+  agent: "showcase.desktop.runtime.agent",
+  astra: "showcase.desktop.runtime.astra",
 };
 
 function mgmtCountLabel(n) {
   return translate(currentLanguage, "showcase.desktop.mgmt.configCount").replace("{n}", String(n));
+}
+
+function mgmtModelCountLabel(n) {
+  return translate(currentLanguage, "showcase.desktop.mgmt.modelCount").replace("{n}", String(n));
+}
+
+// Profile counts and the "· N models" line on a provider row are built from
+// numbers, so they cannot live in a `data-i18n` binding: the demo rewrites the
+// numbers, and a language switch has to re-render the sentence around them.
+function syncMgmtCounts() {
+  if (!desktopShowcase) return;
+  desktopShowcase.querySelectorAll("[data-mgmt-count]").forEach((node) => {
+    node.textContent = mgmtCountLabel(Number(node.dataset.mgmtCount ?? 0));
+  });
+  desktopShowcase.querySelectorAll("[data-mgmt-models]").forEach((node) => {
+    node.textContent = mgmtModelCountLabel(Number(node.dataset.mgmtModels ?? 0));
+  });
+}
+
+function setMgmtCount(selector, n) {
+  const node = desktopShowcase?.querySelector(selector);
+  if (!node) return;
+  node.dataset.mgmtCount = String(n);
+  syncMgmtCounts();
 }
 
 function selectPickerModel(key) {
@@ -4371,7 +4600,7 @@ function syncRuntimeLabels() {
   // Write the real app only; the light sweep mirror replays the label change.
   const scope = desktopApp ?? desktopShowcase;
   const astra = Boolean(scope.querySelector('[data-picker-model="astra"].is-selected'));
-  const label = RUNTIME_LABELS[astra ? "astra" : "agent"];
+  const label = translate(currentLanguage, RUNTIME_LABEL_KEYS[astra ? "astra" : "agent"]);
   scope.querySelectorAll("[data-runtime-label]").forEach((node) => {
     node.textContent = label;
   });
@@ -4381,9 +4610,21 @@ function syncSessionTitleText() {
   const title = desktopShowcase?.querySelector("[data-desktop-title]");
   if (!title) return;
   const agentActive = Boolean(desktopShowcase?.querySelector('[data-desktop-panel="agent"].is-active'));
+  // The app titles the bar with the session it has open, so the heading reads
+  // the selected row's name rather than a fixed string.
+  const selected = desktopShowcase?.querySelector(".vx-session-row.is-selected .vx-session-name");
   title.textContent = agentActive
-    ? replayCopy().sessionTitle
+    ? (selected?.textContent?.trim() || replayCopy().sessionTitle)
     : translate(currentLanguage, "showcase.desktop.home.newSession");
+}
+
+// Exactly one sidebar row carries the selection, the way the app paints the
+// session it has open. Moving it also retitles the chrome.
+function selectSessionRow(row) {
+  desktopShowcase?.querySelectorAll(".vx-session-row").forEach((other) => {
+    other.classList.toggle("is-selected", other === row);
+  });
+  syncSessionTitleText();
 }
 
 function resetManagementState() {
@@ -4402,14 +4643,10 @@ function resetManagementState() {
   if (checkIcon) checkIcon.hidden = false;
   const checkLoader = check?.querySelector(".vx-mgmt-btn-loader");
   if (checkLoader) checkLoader.hidden = true;
-  const checkLabel = check?.querySelector("span");
-  if (checkLabel) checkLabel.textContent = translate(currentLanguage, "showcase.desktop.mgmt.checkUpdates");
   const dot = desktopShowcase.querySelector("[data-mgmt-codex-dot]");
   if (dot) dot.hidden = true;
-  const subtitle = desktopShowcase.querySelector("[data-mgmt-codex-subtitle]");
-  if (subtitle) subtitle.textContent = mgmtCountLabel(3);
-  const providerCount = desktopShowcase.querySelector("[data-provider-count]");
-  if (providerCount) providerCount.textContent = mgmtCountLabel(3);
+  setMgmtCount("[data-mgmt-codex-subtitle]", 3);
+  setMgmtCount("[data-provider-count]", 3);
   desktopShowcase.querySelector('[data-provider-row="astra"]')?.setAttribute("hidden", "");
   const astraGroup = desktopShowcase.querySelector('[data-picker-group="astra"]');
   if (astraGroup) astraGroup.hidden = true;
@@ -4460,10 +4697,8 @@ function startManagementDemo() {
     const astraModel = desktopShowcase.querySelector('[data-picker-model="astra"]');
     if (astraModel) astraModel.hidden = false;
     selectPickerModel("astra");
-    const providerCount = desktopShowcase.querySelector("[data-provider-count]");
-    if (providerCount) providerCount.textContent = mgmtCountLabel(4);
-    const subtitle = desktopShowcase.querySelector("[data-mgmt-codex-subtitle]");
-    if (subtitle) subtitle.textContent = mgmtCountLabel(4);
+    setMgmtCount("[data-mgmt-codex-subtitle]", 4);
+    setMgmtCount("[data-provider-count]", 4);
     return;
   }
   script.running = true;
@@ -4541,10 +4776,8 @@ async function runManagementDemo(gen) {
   if (astraGroup) astraGroup.hidden = false;
   const astraModel = desktopShowcase.querySelector('[data-picker-model="astra"]');
   if (astraModel) astraModel.hidden = false;
-  const providerCount = desktopShowcase.querySelector("[data-provider-count]");
-  if (providerCount) providerCount.textContent = mgmtCountLabel(4);
-  const subtitle = desktopShowcase.querySelector("[data-mgmt-codex-subtitle]");
-  if (subtitle) subtitle.textContent = mgmtCountLabel(4);
+  setMgmtCount("[data-mgmt-codex-subtitle]", 4);
+  setMgmtCount("[data-provider-count]", 4);
   await scriptSleep(2000); if (!alive()) return;
 
   // 5. Back on the new-session home the provider picker opens and the fresh

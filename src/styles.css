@@ -1452,6 +1452,32 @@ h3 {
   font-weight: 600;
 }
 
+/* Real app: the running cue reaches the title itself — while the Agent
+   generates, the row's label runs the same sweep the timeline's thinking row
+   does, so the light in the status column and the light on the text read as one
+   state in two places (app.rs `ShimmerText`). */
+.vx-session-name.is-shimmering {
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--vx-fg) 62%, transparent) 40%,
+    var(--vx-fg) 50%,
+    color-mix(in srgb, var(--vx-fg) 62%, transparent) 60%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: vx-shimmer 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vx-session-name.is-shimmering {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
+}
+
 /* The 76px trailing lane: status mark then time, right-aligned. It yields to
    the hover action cluster, which paints over exactly this column. */
 .vx-session-status {

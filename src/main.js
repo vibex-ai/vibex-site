@@ -3955,7 +3955,7 @@ function demoRowHtml(clock, running) {
   // activity indicator, and the hover action cluster paints over the lane.
   return `<button class="vx-session-row is-selected is-new" type="button" data-demo-session-row>
     <span class="vx-agent-logo"><img src=${openaiLight} alt="" /></span>
-    <span class="vx-session-name">${replayCopy().message}</span>
+    <span class="vx-session-name${state ? " is-shimmering" : ""}">${replayCopy().message}</span>
     <span class="vx-session-status"><span class="vx-session-state${state}"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time${state}">${clock}</span></span>
     <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
   </button>`;

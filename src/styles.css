@@ -795,6 +795,9 @@ h3 {
 --------------------------------------------------------------------------- */
 
 .desktop-app {
+  /* currentColor inside an <img> SVG resolves against this, so the themed Agent
+     marks (pi, grok, copilot) draw near-white here and ink in the light mirror. */
+  color-scheme: dark;
   --vx-bg: #0d0d0d;  --vx-fg: #e5e5e5;
   --vx-sidebar: #181818;
   --vx-card: #181818;
@@ -1431,25 +1434,85 @@ h3 {
   font-size: 12.25px;
 }
 
-/* Real app: the running session replaces its timestamp with a 12px four-dot
-   activity indicator; the time label is suppressed while it runs. */
+/* Real app: the running session trades its timestamp for the sidebar activity
+   mark — the TUI spinner's six-dot ring with one highlight walking it
+   (apps/desktop/src/activity_indicator.rs). The 20px slot, the 3.2px dots on
+   their 5.2px pitch and the 800ms lap are the mark's own numbers; only the
+   brightness carries the motion. */
 .vx-session-state {
   display: none;
   place-items: center;
-  width: 12px;
-  height: 12px;
+  width: 20px;
+  height: 20px;
   flex: none;
-  color: var(--vx-primary);
 }
 
 .vx-session-state.is-running {
   display: grid;
 }
 
-.vx-session-state svg {
-  width: 12px;
-  height: 12px;
-  animation: vx-spin 0.9s linear infinite;
+.vx-activity-ring {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.vx-activity-ring i {
+  position: absolute;
+  width: 3.2px;
+  height: 3.2px;
+  border-radius: 50%;
+  background: var(--vx-primary);
+  animation: vx-activity-ring 800ms linear infinite;
+}
+
+/* The phone's drawer marks a working session with the same ring, in the
+   accent green a session that continues on its own uses. */
+.vx-activity-ring.is-success i {
+  background: #00c950;
+}
+
+/* Walk order: down the left column, then up the right one. Each dot carries
+   the same brightness ramp, one sixth of a lap behind its neighbour. */
+.vx-activity-ring i:nth-child(1) { top: 3.2px; left: 5.8px; animation-delay: 0ms; }
+.vx-activity-ring i:nth-child(2) { top: 8.4px; left: 5.8px; animation-delay: -133.33ms; }
+.vx-activity-ring i:nth-child(3) { top: 13.6px; left: 5.8px; animation-delay: -266.67ms; }
+.vx-activity-ring i:nth-child(4) { top: 13.6px; left: 11px; animation-delay: -400ms; }
+.vx-activity-ring i:nth-child(5) { top: 8.4px; left: 11px; animation-delay: -533.33ms; }
+.vx-activity-ring i:nth-child(6) { top: 3.2px; left: 11px; animation-delay: -666.67ms; }
+
+/* The head's brightness is the cosine of its distance around the ring, mapped
+   to 0.28 + 0.72 · intensity — the same falloff the timeline sweep uses. */
+@keyframes vx-activity-ring {
+  0% { opacity: 1; }
+  8.33% { opacity: 0.952; }
+  16.67% { opacity: 0.82; }
+  25% { opacity: 0.64; }
+  33.33% { opacity: 0.46; }
+  41.67% { opacity: 0.328; }
+  50% { opacity: 0.28; }
+  58.33% { opacity: 0.328; }
+  66.67% { opacity: 0.46; }
+  75% { opacity: 0.64; }
+  83.33% { opacity: 0.82; }
+  91.67% { opacity: 0.952; }
+  100% { opacity: 1; }
+}
+
+/* Reduced motion parks the head at the lap's start, the pose the app leaves a
+   repeating animation in. */
+@media (prefers-reduced-motion: reduce) {
+  .vx-activity-ring i {
+    animation: none;
+  }
+
+  .vx-activity-ring i:nth-child(1) { opacity: 1; }
+  .vx-activity-ring i:nth-child(2) { opacity: 0.82; }
+  .vx-activity-ring i:nth-child(3) { opacity: 0.46; }
+  .vx-activity-ring i:nth-child(4) { opacity: 0.28; }
+  .vx-activity-ring i:nth-child(5) { opacity: 0.46; }
+  .vx-activity-ring i:nth-child(6) { opacity: 0.82; }
 }
 
 /* Scripted demo: the new session row slides in and shows a spinner instead
@@ -1458,8 +1521,10 @@ h3 {
   animation: vx-session-in 0.35s ease;
 }
 
+/* While the Agent works the column holds the mark alone — the lane's right
+   edge is the mark's, the way the app's own status column renders it. */
 .vx-session-time.is-running {
-  visibility: hidden;
+  display: none;
 }
 
 @keyframes vx-session-in {
@@ -7296,6 +7361,7 @@ h3 {
 
 .desktop-app.is-light {
   position: absolute;
+  color-scheme: light;
   inset: 0;
   /* Above the pairing dialog (z-40) so a dragged-over modal repaints too. */
   z-index: 50;
@@ -7662,8 +7728,16 @@ h3 {
   border-color: transparent;
 }
 
-.desktop-app.is-light .vx-mgmt-glyph {
-  background: rgba(9, 9, 11, 0.06);
+.desktop-app.is-light .vx-mgmt-headrow .vx-mgmt-glyph {
+  border-color: color-mix(in srgb, var(--vx-border) 75%, transparent);
+  background: color-mix(in srgb, var(--vx-muted) 25%, transparent);
+}
+
+/* The status badge (install state, credential state) is the theme's secondary
+   tag: a quiet plate on the light canvas. */
+.desktop-app.is-light .vx-mgmt-tag {
+  background: var(--vx-muted);
+  color: #171717;
 }
 
 .desktop-app.is-light .vx-mgmt-switch {
@@ -7679,16 +7753,12 @@ h3 {
 }
 
 .desktop-app.is-light .vx-mgmt-add {
-  border: 1px dashed rgba(9, 9, 11, 0.16);
+  border-color: color-mix(in srgb, var(--vx-border) 70%, transparent);
+  background: color-mix(in srgb, var(--vx-bg) 70%, transparent);
 }
 
 .desktop-app.is-light .vx-mgmt-add:hover {
   border-color: rgba(9, 9, 11, 0.28);
-}
-
-.desktop-app.is-light .vx-mgmt-add-plus {
-  border: 1px solid rgba(9, 9, 11, 0.16);
-  background: rgba(9, 9, 11, 0.04);
 }
 
 .desktop-app.is-light .vx-mgmt-handle span {
@@ -7709,10 +7779,6 @@ h3 {
 
 .desktop-app.is-light .vx-mgmt-iconbox {
   background: rgba(9, 9, 11, 0.08);
-}
-
-.desktop-app.is-light .vx-mgmt-dot {
-  box-shadow: 0 0 8px rgba(22, 163, 74, 0.45);
 }
 
 .desktop-app.is-light .vx-mgmt-btn {
@@ -8066,6 +8132,16 @@ h3 {
   background: rgba(9, 9, 11, 0.04);
 }
 
+/* The commit graph's lanes are inline strokes from the dark palette; on the
+   light canvas they follow the light theme's border and lane tones. */
+.desktop-app.is-light .vx-history-graph path[stroke="#e4e4e7"] {
+  stroke: rgba(9, 9, 11, 0.16);
+}
+
+.desktop-app.is-light .vx-history-graph path[stroke="#51a2ff"] {
+  stroke: #296cd8;
+}
+
 .desktop-app.is-light .vx-history-node.is-lane {
   background: #296cd8;
 }
@@ -8134,7 +8210,42 @@ h3 {
 }
 
 .desktop-app.is-light .vx-file-code {
-  color: #3f3f46;
+  color: #000000;
+}
+
+.desktop-app.is-light .vx-file-ln {
+  color: #929292;
+}
+
+.desktop-app.is-light .vx-file-head {
+  border-bottom: 1px solid rgba(9, 9, 11, 0.07);
+  background: rgba(9, 9, 11, 0.015);
+}
+
+.desktop-app.is-light .vx-file-status {
+  border-top: 1px solid var(--vx-border);
+  background: rgba(9, 9, 11, 0.03);
+}
+
+/* vibex-light's own syntax colours (crates/vibex-ui generated tokens). */
+.desktop-app.is-light .vx-tok-keyword {
+  color: #0433ff;
+}
+
+.desktop-app.is-light .vx-tok-type {
+  color: #6f42c1;
+}
+
+.desktop-app.is-light .vx-tok-string {
+  color: #036a07;
+}
+
+.desktop-app.is-light .vx-tok-number {
+  color: #0433ff;
+}
+
+.desktop-app.is-light .vx-tok-comment {
+  color: #007fff;
 }
 
 .desktop-app.is-light .vx-diff-head {
@@ -9983,14 +10094,7 @@ h3 {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 16px;
-}
-
-.iphone-row.has-running .iphone-row-meta-slot svg {
-  width: 12px;
-  height: 12px;
-  color: #00c950;
-  animation: vx-spin 1.4s linear infinite;
+  width: 20px;
 }
 
 .iphone-row.has-needs-input .iphone-row-meta-slot svg {

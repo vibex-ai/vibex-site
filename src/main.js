@@ -125,29 +125,39 @@ import {
 } from "./i18n.js";
 import antigravity from "./assets/agents/antigravity.svg";
 import claude from "./assets/agents/claude.svg";
+import cline from "./assets/agents/cline.svg";
 import clineLight from "./assets/agents/cline-light.svg";
 import codebuddyCode from "./assets/agents/codebuddy-code.svg";
-import copilotLight from "./assets/agents/copilot-light.svg";
 import copilot from "./assets/agents/copilot.svg";
+import copilotLight from "./assets/agents/copilot-light.svg";
+import cursor from "./assets/agents/cursor.svg";
 import cursorLight from "./assets/agents/cursor-light.svg";
 import deepseekHarness from "./assets/agents/deepseek-harness.svg";
+import devin from "./assets/agents/devin.svg";
 import devinLight from "./assets/agents/devin-light.svg";
 import gemini from "./assets/agents/gemini.svg";
+import glmAcpAgent from "./assets/agents/glm-acp-agent.svg";
 import glmAcpAgentLight from "./assets/agents/glm-acp-agent-light.svg";
-import grokLight from "./assets/agents/grok-light.svg";
 import grok from "./assets/agents/grok.svg";
+import grokLight from "./assets/agents/grok-light.svg";
+import hermes from "./assets/agents/hermes.svg";
 import hermesLight from "./assets/agents/hermes-light.svg";
 import kimi from "./assets/agents/kimi.svg";
+import openai from "./assets/agents/openai.svg";
 import openaiLight from "./assets/agents/openai-light.svg";
 import opencode from "./assets/agents/opencode.svg";
-import piLight from "./assets/agents/pi-light.svg";
 import pi from "./assets/agents/pi.svg";
+import piLight from "./assets/agents/pi-light.svg";
 import qwen from "./assets/agents/qwen.svg";
+import zcode from "./assets/agents/zcode.svg";
 import zcodeLight from "./assets/agents/zcode-light.svg";
 import importIcon from "./assets/icons/import.svg";
-import vibexMarkTightLight from "./assets/vibex-mark-tight-light.svg";
 import vibexMark from "./assets/vibex-mark.svg";
+import vibexMarkDark from "./assets/vibex-mark-dark.svg";
+import vibexMarkTightDark from "./assets/vibex-mark-tight-dark.svg";
+import vibexMarkTightLight from "./assets/vibex-mark-tight-light.svg";
 import vibexStartupMark from "./assets/vibex-startup-mark.svg";
+import vibexStartupMarkDark from "./assets/vibex-startup-mark-dark.svg";
 
 const githubUrl = "https://github.com/vibex-ai/vibex";
 const docsBaseUrl = "https://vibex.peatboy.com/docs";
@@ -369,49 +379,49 @@ document.querySelector("#app").innerHTML = `
                         <button class="vx-session-row is-selected" type="button" data-desktop-action="agent">
                           <span class="vx-agent-logo"><img src=${openaiLight} alt="" /></span>
                           <span class="vx-session-name" data-i18n="showcase.desktop.sessions.timeline">Refactor agent session timeline</span>
-                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
+                          <span class="vx-session-status"><span class="vx-session-state"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
                           <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
                         </button>
                         <button class="vx-session-row" type="button" data-desktop-action="agent">
                           <span class="vx-agent-logo"><img src=${claude} alt="" /></span>
                           <span class="vx-session-name" data-i18n="showcase.desktop.sessions.worktreeTest">Fix flaky worktree merge test</span>
-                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
+                          <span class="vx-session-status"><span class="vx-session-state"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
                           <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
                         </button>
                         <button class="vx-session-row" type="button" data-desktop-action="agent">
                           <span class="vx-agent-logo"><img src=${gemini} alt="" /></span>
                           <span class="vx-session-name" data-i18n="showcase.desktop.sessions.composerState">Polish composer empty state</span>
-                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.days3">3 days ago</span></span>
+                          <span class="vx-session-status"><span class="vx-session-state"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.days3">3 days ago</span></span>
                           <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
                         </button>
                         <button class="vx-session-row" type="button" data-desktop-action="agent">
                           <span class="vx-agent-logo"><img src=${antigravity} alt="" /></span>
                           <span class="vx-session-name" data-i18n="showcase.desktop.sessions.onboarding">Scaffold onboarding walkthrough</span>
-                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
+                          <span class="vx-session-status"><span class="vx-session-state"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
                           <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
                         </button>
                         <button class="vx-session-row" type="button" data-desktop-action="agent">
                           <span class="vx-agent-logo"><img src=${copilotLight} alt="" /></span>
                           <span class="vx-session-name" data-i18n="showcase.desktop.sessions.releaseNotes">Draft release notes for v0.4</span>
-                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.tuesday">Tuesday</span></span>
+                          <span class="vx-session-status"><span class="vx-session-state"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.tuesday">Tuesday</span></span>
                           <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
                         </button>
                         <button class="vx-session-row" type="button" data-desktop-action="agent">
                           <span class="vx-agent-logo"><img src=${opencode} alt="" /></span>
                           <span class="vx-session-name" data-i18n="showcase.desktop.sessions.tomlStore">Migrate settings store to TOML</span>
-                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.monday">Monday</span></span>
+                          <span class="vx-session-status"><span class="vx-session-state"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.monday">Monday</span></span>
                           <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
                         </button>
                         <button class="vx-session-row" type="button" data-desktop-action="agent">
                           <span class="vx-agent-logo"><img src=${piLight} alt="" /></span>
                           <span class="vx-session-name" data-i18n="showcase.desktop.sessions.paletteAudit">Audit command palette shortcuts</span>
-                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.lastWeek">Last week</span></span>
+                          <span class="vx-session-status"><span class="vx-session-state"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.lastWeek">Last week</span></span>
                           <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
                         </button>
                         <button class="vx-session-row" type="button" data-desktop-action="agent">
                           <span class="vx-agent-logo"><img src=${grokLight} alt="" /></span>
                           <span class="vx-session-name" data-i18n="showcase.desktop.sessions.replayCost">Profile timeline replay cost</span>
-                          <span class="vx-session-status"><span class="vx-session-state"><i data-lucide="loader-circle"></i></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.lastWeek">Last week</span></span>
+                          <span class="vx-session-status"><span class="vx-session-state"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time" data-i18n="showcase.desktop.sessions.lastWeek">Last week</span></span>
                           <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
                         </button>
                       </div>
@@ -3437,9 +3447,9 @@ function replayStop() {
   replay.running = false;
 }
 
-// Mirrors the app's sidebar session state: the active session shows a spinning
-// loader instead of its timestamp while the turn runs, and falls back to a
-// quiet timestamp when idle.
+// Mirrors the app's sidebar session state: the active session trades its
+// timestamp for the sidebar activity mark while the turn runs, and falls back
+// to a quiet timestamp when idle.
 function replaySetSessionState(running) {
   desktopShowcase?.querySelectorAll("[data-demo-session-row]").forEach((row) => {
     row.querySelector(".vx-session-state")?.classList.toggle("is-running", running);
@@ -3940,7 +3950,7 @@ function demoRowHtml(clock, running) {
   return `<button class="vx-session-row is-selected is-new" type="button" data-demo-session-row>
     <span class="vx-agent-logo"><img src=${openaiLight} alt="" /></span>
     <span class="vx-session-name">${replayCopy().message}</span>
-    <span class="vx-session-status"><span class="vx-session-state${state}"><i data-lucide="loader-circle"></i></span><span class="vx-session-time${state}">${clock}</span></span>
+    <span class="vx-session-status"><span class="vx-session-state${state}"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time${state}">${clock}</span></span>
     <span class="vx-session-actions"><i data-lucide="pin"></i><i data-lucide="pencil"></i><i data-lucide="trash-2"></i></span>
   </button>`;
 }
@@ -5059,6 +5069,36 @@ if (desktopApp && desktopCanvas) {
     root.querySelectorAll("[data-lucide]").forEach((el) => el.removeAttribute("data-lucide"));
   };
 
+  // The app paints a themed Agent mark in the theme's own ink — a near-white
+  // glyph on the dark surface, a near-black one on the light one. The mock
+  // carries both artworks and the light mirror swaps to the ink twin, so the
+  // light side of the sweep never shows a white logo on a white surface.
+  // Keyed by the dark-theme asset URL; a plain object because the lucide `Map`
+  // glyph already owns that name in this module.
+  const LIGHT_ASSET_SRC = Object.assign(Object.create(null), {
+    [openaiLight]: openai,
+    [clineLight]: cline,
+    [cursorLight]: cursor,
+    [devinLight]: devin,
+    [hermesLight]: hermes,
+    [piLight]: pi,
+    [grokLight]: grok,
+    [copilotLight]: copilot,
+    [glmAcpAgentLight]: glmAcpAgent,
+    [zcodeLight]: zcode,
+    [vibexMarkTightLight]: vibexMarkTightDark,
+    [vibexStartupMark]: vibexStartupMarkDark,
+    [vibexMark]: vibexMarkDark,
+  });
+  const lightAssetSrc = (src) => (src && LIGHT_ASSET_SRC[src]) || src;
+  const applyLightAssets = (root) => {
+    if (root.nodeType !== 1) return;
+    if (root.tagName === "IMG") root.setAttribute("src", lightAssetSrc(root.getAttribute("src")));
+    root.querySelectorAll("img").forEach((img) => {
+      img.setAttribute("src", lightAssetSrc(img.getAttribute("src")));
+    });
+  };
+
   // Several demo helpers iterate the whole showcase (mirror included) and
   // write text/HTML straight onto mirror nodes. Those writes race the replay
   // and can leave duplicated children behind (e.g. a label set once by
@@ -5080,6 +5120,7 @@ if (desktopApp && desktopCanvas) {
     const copies = Array.from(from).map((child) => {
       const copy = child.cloneNode(true);
       stripIconMarkers(copy);
+      applyLightAssets(copy);
       return copy;
     });
     clone.replaceChildren(...copies);
@@ -5103,6 +5144,7 @@ if (desktopApp && desktopCanvas) {
     desktopLightApp.setAttribute("aria-hidden", "true");
     desktopLightApp.innerHTML = desktopApp.innerHTML;
     stripIconMarkers(desktopLightApp);
+    applyLightAssets(desktopLightApp);
     sweepCloneRefs = new WeakMap();
     desktopCanvas.appendChild(desktopLightApp);
     indexClone(desktopApp, desktopLightApp);
@@ -5119,8 +5161,13 @@ if (desktopApp && desktopCanvas) {
       // The mirror root carries the is-light marker on top of the app
       // classes; never copy the real app root's class attribute over it.
       if (orig === desktopApp && name === "class") return;
-      if (orig.hasAttribute(name)) clone.setAttribute(name, orig.getAttribute(name));
-      else clone.removeAttribute(name);
+      if (orig.hasAttribute(name)) {
+        // An asset the light side repaints (an Agent logo the demo switched)
+        // is replayed through the same swap the clones went through.
+        clone.setAttribute(name, name === "src" ? lightAssetSrc(orig.getAttribute(name)) : orig.getAttribute(name));
+      } else {
+        clone.removeAttribute(name);
+      }
     };
     new MutationObserver((records) => {
       for (const record of records) {
@@ -5140,6 +5187,7 @@ if (desktopApp && desktopCanvas) {
             sweepCloneRefs.get(node)?.remove();
             const clone = node.cloneNode(true);
             stripIconMarkers(clone);
+            applyLightAssets(clone);
             const anchor = record.nextSibling ? sweepCloneRefs.get(record.nextSibling) : null;
             // The anchor can go stale within one record batch (removed by an
             // earlier record); fall back to appending so replay never throws.
@@ -5177,9 +5225,9 @@ if (desktopApp && desktopCanvas) {
         const copy = sweepCloneRefs.get(el);
         if (!copy || copy.nodeType !== 1) return;
         for (const attr of el.attributes) {
-          if (attr.name !== "data-lucide" && copy.getAttribute(attr.name) !== attr.value) {
-            copy.setAttribute(attr.name, attr.value);
-          }
+          if (attr.name === "data-lucide") continue;
+          const value = attr.name === "src" ? lightAssetSrc(attr.value) : attr.value;
+          if (copy.getAttribute(attr.name) !== value) copy.setAttribute(attr.name, value);
         }
         for (const attr of Array.from(copy.attributes)) {
           if (!el.hasAttribute(attr.name) && attr.name !== "data-lucide") copy.removeAttribute(attr.name);
@@ -5658,7 +5706,7 @@ function mobileDrawerRowHtml({ logo, title, meta, state = "", selected = false, 
         <span class="iphone-row-title">${title}</span>
         ${meta ? `<span class="iphone-row-meta">${meta}</span>` : ""}
       </span>
-      <span class="iphone-row-meta-slot">${state === "running" ? '<i data-lucide="loader-circle"></i>' : state === "needs-input" ? '<i data-lucide="triangle-alert"></i>' : state === "unread" ? '<span class="iphone-unread"></span>' : ""}</span>
+      <span class="iphone-row-meta-slot">${state === "running" ? '<span class="vx-activity-ring is-success" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : state === "needs-input" ? '<i data-lucide="triangle-alert"></i>' : state === "unread" ? '<span class="iphone-unread"></span>' : ""}</span>
     </div>`;
 }
 

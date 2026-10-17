@@ -264,6 +264,18 @@
   text-align: center;
 }
 
+/* A wide character — Chinese copy, which the client counts as two columns and
+   wraps with `unicode-width`. The font that draws it has an advance of its own
+   (usually one em, which is not two of Lilex's cells), so the character is
+   given the two columns the client reserved for it and centred inside them;
+   without the box a Chinese row would come out a third of a cell short per
+   character and every column after it would walk left. */
+.tui-screen .vt-wide {
+  display: inline-block;
+  width: 2ch;
+  text-align: center;
+}
+
 .tui-row:empty::before {
   content: "\200b";
 }

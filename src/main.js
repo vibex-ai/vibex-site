@@ -125,7 +125,7 @@ import {
 import "./styles.css";
 import "./tui.css";
 import "./tui-frames.css";
-import { TUI_FRAME_COLUMNS, TUI_FRAME_ROWS, TUI_SCENES } from "./tui-frames.js";
+import { TUI_FRAME_COLUMNS, TUI_FRAME_ROWS, TUI_FRAMES } from "./tui-frames.js";
 import {
   getInitialLanguage,
   storeLanguage,
@@ -2319,9 +2319,12 @@ function applyLanguage(language, { persist = true } = {}) {
   // above).
   if (activeMobileView) setMobileView(activeMobileView);
 
-  // The terminal showcase's rail is measured from labels that have just been
-  // re-translated, so its thumb is re-fitted at once and again once the desc
-  // expand transition has settled on the new text.
+  // The terminal showcase is a frame of the client in the reader's own
+  // language, so the scene on screen is repainted with the copy — a Chinese
+  // label is twice as wide per character, and the frame it wraps into is the
+  // client's, not this page's — and the rail is re-measured at once and again
+  // once the desc expand transition has settled on the new text.
+  renderTuiFrame(activeTuiView());
   syncTuiThumb();
   window.setTimeout(syncTuiThumb, 260);
 
@@ -6182,7 +6185,11 @@ if (tuiCanvas) {
 
 function renderTuiFrame(viewKey) {
   if (!tuiGrid) return;
-  const scene = TUI_SCENES[viewKey] ?? TUI_SCENES.session;
+  // One frame per language: the client's own copy is translated, and a Chinese
+  // label is twice as wide per character, so the wrapping in the frame is the
+  // client's answer to that language rather than a translation of the grid.
+  const frames = TUI_FRAMES[currentLanguage] ?? TUI_FRAMES.en;
+  const scene = frames[viewKey] ?? frames.session;
   tuiGrid.replaceChildren(
     ...scene.rows.map((row) => {
       const line = document.createElement("div");
@@ -6223,9 +6230,12 @@ function syncTuiThumb() {
   thumb.style.opacity = "1";
 }
 
+function activeTuiView() {
+  return tuiTablist?.querySelector("[data-tui-view].is-active")?.dataset.tuiView ?? "session";
+}
+
 function resetTuiProgress() {
-  const active = tuiTablist?.querySelector("[data-tui-view].is-active")?.dataset.tuiView;
-  rotateTuiDuration = TUI_VIEW_DURATIONS[active] ?? TUI_VIEW_DURATIONS.session;
+  rotateTuiDuration = TUI_VIEW_DURATIONS[activeTuiView()] ?? TUI_VIEW_DURATIONS.session;
   rotateTuiElapsed = 0;
   rotateTuiLastTick = performance.now();
 }
@@ -6261,8 +6271,7 @@ if (tuiTablist && tuiViewButtons.length && tuiGrid) {
     rotateTuiElapsed += Math.min(now - rotateTuiLastTick, TUI_ROTATE_MAX_TICK);
     rotateTuiLastTick = now;
     if (rotateTuiElapsed >= rotateTuiDuration) {
-      const active = tuiTablist.querySelector("[data-tui-view].is-active")?.dataset.tuiView;
-      const next = TUI_VIEWS[(TUI_VIEWS.indexOf(active) + 1) % TUI_VIEWS.length];
+      const next = TUI_VIEWS[(TUI_VIEWS.indexOf(activeTuiView()) + 1) % TUI_VIEWS.length];
       setTuiView(next);
     }
     const fill = tuiTablist.querySelector("[data-tui-progress]");

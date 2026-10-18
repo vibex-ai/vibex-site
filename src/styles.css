@@ -8997,40 +8997,53 @@ h3 {
   text-decoration: underline;
 }
 
-/* The built-in catalog, in motion: two rows carry every mark the product
-   exposes, the second one rotated and reversed so the wall never mirrors
-   itself. Each row repeats its set once for the loop and fades at the edges
-   so marks enter and leave the band instead of being cut off. */
+/* The built-in catalog, in motion: three rows carry every mark the product
+   exposes, each opening on a different one and walking it its own way, so the
+   wall never reads as one list repeated. Each row repeats its set once for the
+   loop and fades at the edges, so marks enter and leave the band instead of
+   being cut off. */
 
 .agent-marquee {
+  /* Row speeds are authored per row; the page scales them so the band walks
+     slower once a row is short enough to loop twice on screen. */
+  --agent-row-speed: 1;
+
   display: grid;
-  gap: 24px;
+  gap: 18px;
   margin-top: 30px;
-  padding-block: 6px;
+  padding-block: 4px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
 .agent-marquee-row {
+  /* The outer rows recede and the reversed middle row stays lit, so three rows
+     read as one band with a centre instead of three lists stacked up. */
+  --agent-tile-opacity: 0.55;
+
   overflow: hidden;
+}
+
+.agent-marquee-row.is-lead {
+  --agent-tile-opacity: 0.82;
+}
+
+/* A row answers to the pointer, not the whole wall: the row under the cursor
+   holds still for its tooltip while the others keep walking. */
+.agent-marquee-row:hover .agent-track,
+.agent-marquee-row:focus-within .agent-track {
+  animation-play-state: paused;
 }
 
 .agent-track {
   display: flex;
   width: max-content;
-  animation: agent-marquee 46s linear infinite;
+  animation: agent-marquee calc(var(--agent-row-duration, 46s) * var(--agent-row-speed)) linear infinite;
 }
 
 .agent-marquee-row.is-reverse .agent-track {
   animation-direction: reverse;
-  animation-duration: 58s;
-}
-
-/* A tooltip should not have to be chased across the card. */
-.agent-marquee:hover .agent-track,
-.agent-marquee:focus-within .agent-track {
-  animation-play-state: paused;
 }
 
 .agent-track-set {
@@ -9048,7 +9061,7 @@ h3 {
   width: 44px;
   height: 44px;
   place-items: center;
-  opacity: 0.74;
+  opacity: var(--agent-tile-opacity, 0.74);
   transition: opacity 180ms ease, transform 180ms ease;
 }
 
@@ -9078,12 +9091,16 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 26px 0 0;
+  gap: 12px;
+  margin: 28px 0 0;
   color: var(--muted);
   font-family: "Lilex", monospace;
   font-size: 11px;
   letter-spacing: 0.02em;
+}
+
+.agent-marquee-note [data-acp-chip] {
+  color: var(--muted-strong);
 }
 
 .agent-marquee-sep {
@@ -9096,7 +9113,7 @@ h3 {
     mask-image: none;
   }
 
-  .agent-marquee-row.is-reverse,
+  .agent-marquee-row[aria-hidden="true"],
   .agent-track-set[aria-hidden="true"] {
     display: none;
   }
@@ -9113,6 +9130,10 @@ h3 {
     width: 100%;
     gap: 26px;
     padding-right: 0;
+  }
+
+  .agent-marquee-row {
+    --agent-tile-opacity: 0.74;
   }
 }
 
@@ -11372,22 +11393,16 @@ h3 {
   }
 
   .agent-marquee {
-    gap: 18px;
+    --agent-row-speed: 0.62;
+
+    gap: 14px;
     margin-top: 28px;
   }
 
   .agent-marquee-note {
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 20px;
-  }
-
-  .agent-track {
-    animation-duration: 30s;
-  }
-
-  .agent-marquee-row.is-reverse .agent-track {
-    animation-duration: 38s;
+    margin-top: 22px;
   }
 
   .agent-track-set {

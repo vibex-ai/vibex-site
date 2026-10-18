@@ -217,15 +217,43 @@ const builtInAgents = [
   { name: "DeepSeek Harness", logo: deepseekHarness },
 ];
 
-// One marquee set: every built-in mark once. `offset` rotates the list so the
-// second row never mirrors the first, and `duplicate` marks the copy that only
+// One marquee set: every built-in mark once. `offset` opens it on another mark,
+// `stride` walks it by a step instead of in sequence (5 is coprime with the
+// sixteen marks, so such a row still carries every Agent exactly once),
+// `reversed` walks it backwards, and `duplicate` marks the copy that only
 // exists to make the track loop seamlessly.
-function agentTileSet({ offset = 0, duplicate = false } = {}) {
-  const rotated = [...builtInAgents.slice(offset), ...builtInAgents.slice(0, offset)];
-  const tiles = rotated
+function agentTileSet({ offset = 0, stride = 1, reversed = false, duplicate = false } = {}) {
+  const ordered = builtInAgents.map(
+    (_, index) => builtInAgents[(offset + index * stride) % builtInAgents.length],
+  );
+  const tiles = (reversed ? ordered.reverse() : ordered)
     .map(({ name, logo }) => `<li class="agent-tile" title="${name}"><img src="${logo}" alt="${name}" /></li>`)
     .join("");
   return `<ul class="agent-track-set"${duplicate ? ' aria-hidden="true"' : ""}>${tiles}</ul>`;
+}
+
+// Three rows, each opening on a different mark and each walking the list its
+// own way: three speeds keep them from ever falling into step, the middle row
+// runs the other way and carries the band, and only the first row is what a
+// screen reader hears.
+const agentRows = [
+  { offset: 0, seconds: 44 },
+  { offset: 6, seconds: 58, lead: true, reverse: true, reversed: true },
+  { offset: 11, stride: 5, seconds: 50, reversed: true },
+];
+
+function agentRowsMarkup() {
+  return agentRows
+    .map(({ offset, stride, seconds, lead, reverse, reversed }, index) => {
+      const classes = ["agent-marquee-row", reverse && "is-reverse", lead && "is-lead"]
+        .filter(Boolean)
+        .join(" ");
+      const hidden = index === 0 ? "" : ' aria-hidden="true"';
+      const set = agentTileSet({ offset, stride, reversed });
+      const duplicate = agentTileSet({ offset, stride, reversed, duplicate: true });
+      return `<div class="${classes}" style="--agent-row-duration: ${seconds}s"${hidden}><div class="agent-track">${set}${duplicate}</div></div>`;
+    })
+    .join("");
 }
 
 let currentLanguage = getInitialLanguage();
@@ -1983,12 +2011,7 @@ document.querySelector("#app").innerHTML = `
             <span class="agents-foot-mono">ACP schema 1.6 · provider-neutral</span>
           </div>
           <div class="agent-marquee" role="group" aria-label="Built-in agents" data-agent-marquee>
-            <div class="agent-marquee-row">
-              <div class="agent-track">${agentTileSet()}${agentTileSet({ duplicate: true })}</div>
-            </div>
-            <div class="agent-marquee-row is-reverse" aria-hidden="true">
-              <div class="agent-track">${agentTileSet({ offset: 8 })}${agentTileSet({ offset: 8, duplicate: true })}</div>
-            </div>
+            ${agentRowsMarkup()}
           </div>
           <p class="agent-marquee-note">
             <span data-i18n="agents.builtin">16 built-in presets</span>

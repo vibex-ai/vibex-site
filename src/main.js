@@ -106,6 +106,12 @@ import {
   X,
   Zap,
   Mic,
+  ChartColumn,
+  CalendarClock,
+  Bell,
+  FolderTree,
+  Files,
+  Image as ImageIcon,
   ChartPie,
   LayoutDashboard,
   HardDrive,
@@ -1906,127 +1912,263 @@ document.querySelector("#app").innerHTML = `
       <div class="workbench-heading reveal">
         <h2>Direct the work<br /><em>Keep the context</em></h2>
         <p>
-          Vibex brings the whole coding loop into one native workspace, so agents can work with real context and you can inspect every change without switching tools.
+          Nine surfaces of one native workspace: ask an Agent to change code, watch the turn stream in, run the project, review the diff, and keep the session wherever you are.
         </p>
       </div>
 
       <div class="bento-grid">
         <article class="bento-card reveal">
-          <div class="bento-visual" aria-hidden="true">
-            <div class="bv-row"><span class="bv-file">src/workbench/timeline.rs</span><span class="bv-add">+86</span><span class="bv-del">-31</span></div>
-            <div class="bv-row"><span class="bv-file">src/workbench/worktree.rs</span><span class="bv-add">+12</span><span class="bv-del">-9</span></div>
-            <div class="bv-line bv-line-add">+ let bridge = WorktreeBridge::queue(request);</div>
-            <div class="bv-line bv-line-del">- let merge = merge_handoff(previous);</div>
-            <div class="bv-row bv-row-foot"><span class="bv-branch"><i data-lucide="git-branch"></i>feat/worktree-bridge</span><span class="bv-dim">3 staged</span></div>
-          </div>
-          <div class="bento-head"><span class="bento-number">01</span><i data-lucide="git-branch"></i></div>
-          <h3>Git-native review</h3>
-          <p>Stage, commit, branch, and inspect blame without leaving the session — isolated worktrees with guarded merges keep experiments contained.</p>
-          <div class="bento-foot">Diffs · Blame · Worktrees</div>
-          <a class="bento-doc-link" href="${docsUrl("git")}" data-docs-page="git" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
-        </article>
-
-        <article class="bento-card reveal">
-          <div class="bento-visual" aria-hidden="true">
-            <div class="bv-term">
-              <div><span class="prompt">$</span> cargo test -p vibex worktree</div>
-              <div class="bv-dim">running 35 tests</div>
-              <div><span class="is-pass">test</span> worktree::merge_backfill ... ok</div>
-              <div><span class="is-pass">test</span> worktree::runtime_handoff ... ok</div>
-              <div class="bv-dim">test result: ok. 35 passed · 8.42s</div>
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="panel-left"></i><strong>Task sessions</strong><span class="wb-bar-meta">Yesterday · 2h</span></div>
+            <div class="wb-sessions">
+              <div class="vx-session-row is-selected">
+                <span class="vx-agent-logo"><img src=${openaiLight} alt="" /></span>
+                <span class="vx-session-name">Refactor agent session timeline</span>
+                <span class="vx-session-status"><span class="vx-session-state is-running"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span>
+              </div>
+              <div class="vx-session-row">
+                <span class="vx-agent-logo"><img src=${claude} alt="" /></span>
+                <span class="vx-session-name">Fix flaky worktree merge test</span>
+                <span class="vx-session-status"><span class="vx-session-state is-running"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span>
+              </div>
+              <div class="vx-session-row">
+                <span class="vx-agent-logo"><img src=${gemini} alt="" /></span>
+                <span class="vx-session-name">Polish composer empty state</span>
+                <span class="vx-session-status"><span class="wb-unread" aria-hidden="true"></span><span class="vx-session-time">2h</span></span>
+              </div>
+            </div>
+            <div class="wb-turnline">
+              <span class="wb-turnline-agent"><img src=${openaiLight} alt="" /></span>
+              <strong>Worked for 1m 32s</strong>
+              <span class="wb-dim">Called 4 tools · Changed 3 files</span>
             </div>
           </div>
-          <div class="bento-head"><span class="bento-number">02</span><i data-lucide="square-terminal"></i></div>
-          <h3>Terminal &amp; processes</h3>
-          <p>Native PTYs with ANSI emulation, tabs, scrollback, and search run beside the conversation — not in another window.</p>
-          <div class="bento-foot">PTY · ANSI · Tabs</div>
-          <a class="bento-doc-link" href="${docsUrl("terminal-and-previews")}" data-docs-page="terminal-and-previews" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
-        </article>
-
-        <article class="bento-card reveal">
-          <div class="bento-visual" aria-hidden="true">
-            <div class="bv-row"><i class="bv-shield" data-lucide="shield-alert"></i><span class="bv-file" data-i18n="bento.approvals.command">Command execution</span></div>
-            <div class="bv-term bv-term-indented"><span class="prompt">$</span> cargo test -p vibex worktree</div>
-            <div class="bv-chips">
-              <span class="bv-chip bv-chip-danger"><i data-lucide="x"></i><span data-i18n="bento.approvals.deny">Deny</span></span>
-              <span class="bv-chip"><i data-lucide="undo-2"></i><span data-i18n="bento.approvals.always">Always</span></span>
-              <span class="bv-chip bv-chip-primary"><i data-lucide="check"></i><span data-i18n="bento.approvals.approve">Approve</span></span>
-            </div>
-          </div>
-          <div class="bento-head"><span class="bento-number">03</span><i data-lucide="shield-check"></i></div>
-          <h3>Approvals &amp; elicitation</h3>
-          <p>Privileged actions pause for your decision, and agents can collect structured answers with typed forms mid-turn.</p>
-          <div class="bento-foot">Permissions · Forms</div>
+          <div class="bento-head"><span class="bento-number">01</span><i data-lucide="message-square"></i></div>
+          <h3 data-i18n="bento.sessions.title">Agent sessions</h3>
+          <p data-i18n="bento.sessions.copy">Every turn arrives as structure you can read \u2014 messages, reasoning, plans, tool calls, process detail and changed files \u2014 and sessions stop, fork or resume without losing the thread.</p>
+          <div class="bento-foot" data-i18n="bento.sessions.foot">Timeline · Reasoning · Fork and resume</div>
           <a class="bento-doc-link" href="${docsUrl("sessions")}" data-docs-page="sessions" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
 
         <article class="bento-card reveal">
-          <div class="bento-visual" aria-hidden="true">
-            <div class="bv-row"><i class="bv-icon" data-lucide="plug"></i><span class="bv-file">mcp · filesystem</span><span class="bv-dot"></span></div>
-            <div class="bv-row"><i class="bv-icon" data-lucide="plug"></i><span class="bv-file">mcp · github</span><span class="bv-dot"></span></div>
-            <div class="bv-row"><i class="bv-icon" data-lucide="book-open"></i><span class="bv-file">skill · release-notes</span><span class="bv-dot"></span></div>
-            <div class="bv-row"><i class="bv-icon" data-lucide="braces"></i><span class="bv-file">prompt · review-checklist</span><span class="bv-dot"></span></div>
-          </div>
-          <div class="bento-head"><span class="bento-number">04</span><i data-lucide="plug"></i></div>
-          <h3>MCP, Skills &amp; Prompts</h3>
-          <p>Import, validate, and scope MCP servers and reusable workflow resources without scattering configuration files.</p>
-          <div class="bento-foot">MCP · Skills · Hooks</div>
-          <a class="bento-doc-link" href="${docsUrl("mcp-skills-prompts-hooks")}" data-docs-page="mcp-skills-prompts-hooks" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
-        </article>
-
-        <article class="bento-card reveal">
-          <div class="bento-visual" aria-hidden="true">
-            <div class="bv-row"><i class="bv-icon" data-lucide="clock-3"></i><span class="bv-file">nightly-benchmark</span><span class="bv-cron">0 6 * * *</span></div>
-            <div class="bv-row"><i class="bv-icon" data-lucide="clock-3"></i><span class="bv-file">weekly-report</span><span class="bv-cron">0 9 * * 1</span></div>
-            <div class="bv-row"><i class="bv-icon bv-icon-ok" data-lucide="circle-check"></i><span class="bv-dim">06:00 · exit 0 · 41 runs</span></div>
-          </div>
-          <div class="bento-head"><span class="bento-number">05</span><i data-lucide="clock-3"></i></div>
-          <h3>Scheduled automation</h3>
-          <p>Run one-shot, interval, or daily agent jobs with explicit run state, recovery, and audit history.</p>
-          <div class="bento-foot">Cron · Graphs · Audit</div>
-          <a class="bento-doc-link" href="${docsUrl("scheduled-automation")}" data-docs-page="scheduled-automation" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
-        </article>
-
-        <article class="bento-card reveal">
-          <div class="bento-visual" aria-hidden="true">
-            <div class="bv-bars">
-              <div class="bv-bar"><span>gpt-6-astra</span><span class="bv-bar-track"><span class="bv-bar-fill" style="width:62%"></span></span><span class="bv-bar-val">62%</span></div>
-              <div class="bv-bar"><span>claude-sonnet-4.5</span><span class="bv-bar-track"><span class="bv-bar-fill bv-bar-fill-alt" style="width:31%"></span></span><span class="bv-bar-val">31%</span></div>
-              <div class="bv-bar"><span>glm-5.1</span><span class="bv-bar-track"><span class="bv-bar-fill bv-bar-fill-dim" style="width:7%"></span></span><span class="bv-bar-val">7%</span></div>
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="folder-tree"></i><strong>crates/workbench</strong><span class="wb-bar-meta">Name · Content</span></div>
+            <div class="wb-search"><i data-lucide="search"></i><span>Search workspace files</span></div>
+            <div class="wb-split">
+              <div class="wb-tree">
+                <div class="vx-file-row is-dir" style="--depth:0"><i data-lucide="chevron-down"></i><i data-lucide="folder"></i><span>src</span></div>
+                <div class="vx-file-row" style="--depth:1"><i data-lucide="file-code"></i><span>timeline.rs</span></div>
+                <div class="vx-file-row is-selected" style="--depth:1"><i data-lucide="file-code"></i><span>worktree.rs</span></div>
+                <div class="vx-file-row is-dir" style="--depth:0"><i data-lucide="chevron-down"></i><i data-lucide="folder"></i><span>docs</span></div>
+                <div class="vx-file-row" style="--depth:1"><i data-lucide="file-text"></i><span>merge.md</span></div>
+              </div>
+              <div class="wb-editor">
+                <div class="wb-tab is-active"><i data-lucide="file-code"></i><span>worktree.rs</span><i data-lucide="x"></i></div>
+                <div class="wb-code">
+                  <div class="wb-code-line"><span class="wb-code-no">88</span><code>pub fn queue(request: MergeRequest) {</code></div>
+                  <div class="wb-code-line is-del"><span class="wb-code-no">89</span><code>let merge = merge_handoff(previous);</code></div>
+                  <div class="wb-code-line is-add"><span class="wb-code-no">89</span><code>let merge = WorktreeBridge::handoff(request);</code></div>
+                  <div class="wb-code-line is-add"><span class="wb-code-no">90</span><code>merge.register_backfill();</code></div>
+                </div>
+                <div class="wb-status"><span>Ln 89, Col 9</span><span>rust · UTF-8 · LF</span></div>
+              </div>
             </div>
-            <div class="bv-row bv-row-foot"><span class="bv-dim">12.3k in · 4.5k out</span><span class="bv-dim">38% cache</span></div>
           </div>
-          <div class="bento-head"><span class="bento-number">06</span><i data-lucide="activity"></i></div>
-          <h3>Usage &amp; continuity</h3>
-          <p>Token accounting per session and model, desktop notifications, and timelines that recover across restarts.</p>
-          <div class="bento-foot">Tokens · Alerts · Recovery</div>
-          <a class="bento-doc-link" href="${docsUrl("privacy-and-recovery")}" data-docs-page="privacy-and-recovery" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+          <div class="bento-head"><span class="bento-number">02</span><i data-lucide="files"></i></div>
+          <h3 data-i18n="bento.workspace.title">Workspace and editor</h3>
+          <p data-i18n="bento.workspace.copy">Browse the project tree, search file names or file contents, and read or write with revision checks — encoding, line endings and large-file limits stay explicit.</p>
+          <div class="bento-foot" data-i18n="bento.workspace.foot">File tree · Search · Editor</div>
+          <a class="bento-doc-link" href="${docsUrl("code-workbench")}" data-docs-page="code-workbench" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
-      </div>
-    </section>
 
-    <section class="agents-section" id="agents">
-      <div class="section-shell">
-        <div class="agents-head reveal">
-          <h2>Bring your own agents</h2>
-        </div>
+        <article class="bento-card reveal">
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="git-branch"></i><strong>Git</strong><span class="wb-bar-meta">feat/worktree-bridge</span></div>
+            <div class="wb-git-tabs">
+              <span class="wb-seg"><span class="is-active">Changes</span><span>Commits</span></span>
+              <span class="wb-tools"><i data-lucide="download"></i><i data-lucide="upload"></i><i data-lucide="rotate-ccw"></i><i data-lucide="undo-2"></i></span>
+            </div>
+            <div class="vx-git-row is-dir" style="--depth:0"><span class="vx-checkbox"></span><i data-lucide="folder"></i><span class="vx-git-name">src/workbench</span></div>
+            <div class="vx-git-row" style="--depth:1"><span class="vx-checkbox is-checked"><i data-lucide="check"></i></span><i data-lucide="file-code"></i><span class="vx-git-name">timeline.rs</span><span class="vx-diff-add">+86</span><span class="vx-diff-del">−31</span><span class="vx-git-badge">M</span></div>
+            <div class="vx-git-row is-selected" style="--depth:1"><span class="vx-checkbox is-checked"><i data-lucide="check"></i></span><i data-lucide="file-code"></i><span class="vx-git-name">worktree.rs</span><span class="vx-diff-add">+31</span><span class="vx-diff-del">−9</span><span class="vx-git-badge">M</span></div>
+            <div class="wb-commit">
+              <span class="wb-chip">feat<i data-lucide="chevron-down"></i></span>
+              <span class="wb-amend"><span class="vx-checkbox"></span>amend</span>
+              <span class="wb-commit-field">Commit message</span>
+              <span class="wb-btn is-primary">Commit<b>2</b></span>
+            </div>
+          </div>
+          <div class="bento-head"><span class="bento-number">03</span><i data-lucide="git-branch"></i></div>
+          <h3 data-i18n="bento.git.title">Git-native review</h3>
+          <p data-i18n="bento.git.copy">Status, history, diffs and blame sit beside the conversation, with staging, commits, branches, fetch and push — and isolated worktrees whose merges stay guarded.</p>
+          <div class="bento-foot" data-i18n="bento.git.foot">Diffs · Blame · Worktrees</div>
+          <a class="bento-doc-link" href="${docsUrl("git")}" data-docs-page="git" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+        </article>
 
-        <div class="agent-registry reveal">
-          <div class="agent-marquee" role="group" aria-label="Built-in agents" data-agent-marquee>
-            ${agentRowsMarkup()}
+        <article class="bento-card reveal">
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-tabstrip">
+              <span class="wb-tab is-active"><i data-lucide="square-terminal"></i><span>Vibex Shell</span><i data-lucide="x"></i></span>
+              <span class="wb-tab"><i data-lucide="file-code"></i><span>README.md</span><i data-lucide="x"></i></span>
+              <span class="wb-tab"><i data-lucide="image"></i><span>diagram.png</span><i data-lucide="x"></i></span>
+              <span class="wb-tab-add"><i data-lucide="plus"></i></span>
+            </div>
+            <div class="wb-term">
+              <div class="vx-term-line"><span class="vx-term-prompt">❯</span><span>cargo test -p vibex-workbench</span></div>
+              <div class="vx-term-line is-dim">running 35 tests</div>
+              <div class="vx-term-line"><span class="is-pass">✓</span><span>worktree::merge_backfill</span><span class="wb-dim">1.24s</span></div>
+              <div class="vx-term-line"><span class="is-pass">✓</span><span>worktree::runtime_handoff</span><span class="wb-dim">0.86s</span></div>
+              <div class="vx-term-line is-dim">test result: ok. 35 passed · 8.42s</div>
+              <div class="vx-term-line"><span class="vx-term-prompt">❯</span><span class="vx-term-cursor"></span></div>
+            </div>
           </div>
-          <p class="agent-marquee-note">
-            <span data-i18n="agents.builtin">16 built-in presets</span>
-            <span class="agent-marquee-sep" aria-hidden="true"></span>
-            <span data-acp-chip>Any ACP-compatible agent</span>
-          </p>
-          <div class="agent-registry-foot">
-            <span class="agents-missing">
-              <span>Missing yours?</span>
-              <a href="${githubUrl}/issues" target="_blank" rel="noreferrer">Register it on GitHub <i data-lucide="arrow-up-right"></i></a>
-            </span>
+          <div class="bento-head"><span class="bento-number">04</span><i data-lucide="square-terminal"></i></div>
+          <h3 data-i18n="bento.terminal.title">Terminal and previews</h3>
+          <p data-i18n="bento.terminal.copy">Native PTYs with ANSI emulation, tabs, resize, scrollback and search run next to the session — and Markdown, images, PDFs and Office files open in the same workbench.</p>
+          <div class="bento-foot" data-i18n="bento.terminal.foot">PTY · Tabs · Previews</div>
+          <a class="bento-doc-link" href="${docsUrl("terminal")}" data-docs-page="terminal" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="shield-alert"></i><strong>Command execution</strong><span class="wb-bar-meta">Waiting for you</span></div>
+            <div class="wb-approval">
+              <div class="wb-approval-cmd"><span class="wb-prompt">$</span><code>cargo test -p vibex-workbench</code></div>
+              <div class="wb-approval-meta">
+                <span><b>Working directory</b> ~/code/vibex</span>
+                <span><b>Arguments</b> -p vibex-workbench</span>
+              </div>
+              <div class="wb-approval-actions">
+                <span class="wb-btn is-danger"><i data-lucide="x"></i>Deny</span>
+                <span class="wb-btn"><i data-lucide="check"></i>Approve</span>
+                <span class="wb-btn is-primary">Always allow for session</span>
+              </div>
+            </div>
+            <div class="wb-form">
+              <div class="wb-form-head"><i data-lucide="list-checks"></i><strong>Elicitation</strong><span class="wb-dim">Text · Boolean · Multi-select</span></div>
+              <div class="wb-form-row">
+                <span class="wb-input">Release channel</span>
+                <span class="wb-choice is-on">stable</span>
+                <span class="wb-choice">beta</span>
+                <span class="wb-btn is-sm is-primary">Submit</span>
+              </div>
+            </div>
           </div>
-        </div>
+          <div class="bento-head"><span class="bento-number">05</span><i data-lucide="shield-check"></i></div>
+          <h3 data-i18n="bento.approvals.title">Approvals and elicitation</h3>
+          <p data-i18n="bento.approvals.copy">Privileged actions pause for your decision with the command and its working directory in front of you, and agents can collect structured answers with typed forms mid-turn.</p>
+          <div class="bento-foot" data-i18n="bento.approvals.foot">Permissions · Typed forms</div>
+          <a class="bento-doc-link" href="${docsUrl("sessions")}" data-docs-page="sessions" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="bot"></i><strong>Config Center</strong><span class="wb-bar-meta">Agent</span></div>
+            <div class="wb-navpills">
+              <span class="is-active"><i data-lucide="bot"></i>Agent</span>
+              <span><i data-lucide="network"></i>MCP</span>
+              <span><i data-lucide="book-open"></i>Skills</span>
+              <span><i data-lucide="file-text"></i>Prompt</span>
+            </div>
+            <div class="wb-agent">
+              <span class="wb-glyph"><img src=${deepseekHarness} alt="" /></span>
+              <span class="wb-col"><strong>DeepSeek Harness</strong><small>8 configurations</small></span>
+              <span class="wb-tools"><i data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+              <span class="wb-switch is-on"></span>
+            </div>
+            <div class="wb-agent is-selected">
+              <span class="wb-glyph"><img src=${openaiLight} alt="" /></span>
+              <span class="wb-col"><strong>Codex</strong><small>gpt-6-astra · Reasoning Max</small></span>
+              <span class="wb-tools"><i class="is-on" data-lucide="globe"></i></span>
+              <span class="wb-switch is-on"></span>
+            </div>
+            <div class="wb-agent">
+              <span class="wb-glyph"><img src=${claude} alt="" /></span>
+              <span class="wb-col"><strong>Claude Code</strong><small>Update available</small></span>
+              <span class="wb-btn is-sm">Update</span>
+            </div>
+            <div class="wb-footline"><i data-lucide="key-round"></i><span>Signed in</span><span class="wb-dim">6 Agent runtimes</span></div>
+          </div>
+          <div class="bento-head"><span class="bento-number">06</span><i data-lucide="bot"></i></div>
+          <h3 data-i18n="bento.agents.title">Agents and providers</h3>
+          <p data-i18n="bento.agents.copy">Discover Agent runtimes, enable the ones you want, choose models and reasoning depth, and authenticate providers — provider profiles stay separate from the online route.</p>
+          <div class="bento-foot" data-i18n="bento.agents.foot">Runtimes · Models · Providers</div>
+          <a class="bento-doc-link" href="${docsUrl("agents-and-providers")}" data-docs-page="agents-and-providers" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="plug"></i><strong>Config Center</strong><span class="wb-bar-meta">MCP · Skills · Prompt</span></div>
+            <div class="wb-navpills">
+              <span><i data-lucide="bot"></i>Agent</span>
+              <span class="is-active"><i data-lucide="network"></i>MCP</span>
+              <span><i data-lucide="book-open"></i>Skills</span>
+              <span><i data-lucide="file-text"></i>Prompt</span>
+            </div>
+            <div class="wb-res"><i data-lucide="network"></i><span class="wb-col"><strong>filesystem</strong><small>stdio · @modelcontextprotocol/server-filesystem</small></span><span class="wb-dot"></span></div>
+            <div class="wb-res"><i data-lucide="network"></i><span class="wb-col"><strong>github</strong><small>HTTP · api.githubcopilot.com/mcp</small></span><span class="wb-dot"></span></div>
+            <div class="wb-res"><i data-lucide="book-open"></i><span class="wb-col"><strong>release-notes</strong><small>Workspace · Skill</small></span><span class="wb-dot"></span></div>
+            <div class="wb-actions"><span class="wb-btn">New</span><span class="wb-btn">Import</span><span class="wb-btn is-primary">Detect</span><span class="wb-btn">Health</span></div>
+          </div>
+          <div class="bento-head"><span class="bento-number">07</span><i data-lucide="plug"></i></div>
+          <h3 data-i18n="bento.resources.title">MCP, Skills and Prompts</h3>
+          <p data-i18n="bento.resources.copy">Import, validate and scope MCP servers and reusable Skills and Prompts from one Config Center, so agent context never scatters across unrelated home directories.</p>
+          <div class="bento-foot" data-i18n="bento.resources.foot">MCP · Skills · Prompts</div>
+          <a class="bento-doc-link" href="${docsUrl("mcp-and-skills")}" data-docs-page="mcp-and-skills" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="folder-open"></i><strong>Projects</strong><span class="wb-bar-meta">2 workspaces</span></div>
+            <div class="vx-project-row">
+              <span class="vx-project-logo"><img src=${vibexStartupMark} alt="" /></span>
+              <strong>vibex</strong>
+              <span class="vx-count-badge">8</span>
+            </div>
+            <div class="wb-ws-list">
+              <div class="wb-ws is-selected">
+                <i data-lucide="git-branch"></i>
+                <span class="wb-col"><strong>Local</strong><small>Current checkout</small></span>
+                <span class="wb-check"><i data-lucide="check"></i></span>
+              </div>
+              <div class="wb-ws">
+                <i data-lucide="git-branch"></i>
+                <span class="wb-col"><strong>feat/worktree-bridge</strong><small>Worktree</small></span>
+                <span class="wb-pill">3 sessions</span>
+              </div>
+              <div class="wb-ws is-new">
+                <i data-lucide="plus"></i>
+                <span class="wb-col"><strong>New Worktree</strong><small>Merge · Rebase · Discard</small></span>
+              </div>
+            </div>
+            <div class="wb-footline"><i data-lucide="refresh-cw"></i><span>Auto continue (all sessions)</span><span class="wb-switch is-on"></span></div>
+          </div>
+          <div class="bento-head"><span class="bento-number">08</span><i data-lucide="folder-open"></i></div>
+          <h3 data-i18n="bento.workspaces.title">Projects and workspaces</h3>
+          <p data-i18n="bento.workspaces.copy">A project is a folder you register; a workspace is how you use it. Work in the current checkout or let Vibex create an isolated Git worktree — each with its own sessions, files, Git and terminals.</p>
+          <div class="bento-foot" data-i18n="bento.workspaces.foot">Projects · Local · Worktrees</div>
+          <a class="bento-doc-link" href="${docsUrl("workspaces")}" data-docs-page="workspaces" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="chart-column"></i><strong>Usage Statistics</strong><span class="wb-bar-meta">7 days</span></div>
+            <div class="wb-range"><span>Today</span><span class="is-active">7 days</span><span>30 days</span><span>All</span></div>
+            <div class="wb-metrics">
+              <span class="wb-metric"><span>Total tokens</span><strong>55.26B</strong></span>
+              <span class="wb-metric"><span>Turns</span><strong>38,520</strong></span>
+              <span class="wb-metric"><span>Cache hit rate</span><strong>62%</strong></span>
+            </div>
+            <div class="vx-usage-modelrow"><span class="vx-usage-modelname">gpt-6-astra</span><div class="vx-usage-modelbar"><span style="width:82%"></span></div><b>24.18B</b></div>
+            <div class="vx-usage-modelrow"><span class="vx-usage-modelname">claude-sonnet-4.5</span><div class="vx-usage-modelbar"><span style="width:58%"></span></div><b>16.64B</b></div>
+            <div class="wb-notice"><i data-lucide="bell"></i><span>Codex completed work</span><span class="wb-unread" aria-hidden="true"></span></div>
+          </div>
+          <div class="bento-head"><span class="bento-number">09</span><i data-lucide="activity"></i></div>
+          <h3 data-i18n="bento.usage.title">Usage and continuity</h3>
+          <p data-i18n="bento.usage.copy">Token accounting per session, model and project — requests, input, output, cached reads and hit rate — with desktop notifications and timelines that recover across restarts.</p>
+          <div class="bento-foot" data-i18n="bento.usage.foot">Tokens · Cache · Recovery</div>
+          <a class="bento-doc-link" href="${docsUrl("usage")}" data-docs-page="usage" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+        </article>
       </div>
     </section>
 
@@ -2101,6 +2243,12 @@ function renderIcons() {
     ArrowDown,
     Activity,
     AtSign,
+    Bell,
+    CalendarClock,
+    ChartColumn,
+    Files,
+    FolderTree,
+    Image: ImageIcon,
     ArrowLeft,
     Battery,
     BookOpen,
@@ -2237,18 +2385,6 @@ const textBindings = [
   [".hero-lede", "hero.lede"],
   ["[data-hero-docs]", "hero.docs"],
   [".workbench-heading p", "workbench.copy"],
-  [".bento-card:nth-child(1) h3", "bento.git.title"],
-  [".bento-card:nth-child(1) p", "bento.git.copy"],
-  [".bento-card:nth-child(2) h3", "bento.terminal.title"],
-  [".bento-card:nth-child(2) p", "bento.terminal.copy"],
-  [".bento-card:nth-child(3) h3", "bento.approvals.title"],
-  [".bento-card:nth-child(3) p", "bento.approvals.copy"],
-  [".bento-card:nth-child(4) h3", "bento.mcp.title"],
-  [".bento-card:nth-child(4) p", "bento.mcp.copy"],
-  [".bento-card:nth-child(5) h3", "bento.automation.title"],
-  [".bento-card:nth-child(5) p", "bento.automation.copy"],
-  [".bento-card:nth-child(6) h3", "bento.usage.title"],
-  [".bento-card:nth-child(6) p", "bento.usage.copy"],
   ["[data-acp-chip]", "agents.acp"],
   [".agents-missing span", "agents.missing"],
   [".agents-missing a", "agents.register"],

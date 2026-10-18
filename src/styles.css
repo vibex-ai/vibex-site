@@ -794,7 +794,11 @@ h3 {
    success #00c950, danger #ff6467, warning #efb000.
 --------------------------------------------------------------------------- */
 
-.desktop-app {
+/* The app's own tokens, read from the same place by the desktop showcase and by
+   the workbench grid's panel fragments, so a preview and the product agree on
+   every surface, border and accent. */
+.desktop-app,
+.bento-shot {
   /* currentColor inside an <img> SVG resolves against this, so the themed Agent
      marks (pi, grok, copilot) draw near-white here and ink in the light mirror. */
   color-scheme: dark;
@@ -820,6 +824,9 @@ h3 {
   --vx-activity: 40px;
   --vx-titlebar: 38px;
   --vx-mono: "Lilex", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.desktop-app {
   display: flex;
   width: 100%;
   height: 100%;
@@ -8715,207 +8722,1085 @@ h3 {
   text-decoration: underline;
 }
 
-/* Micro-visuals inside bento cards — tiny product-true fragments */
+/* Panel fragments inside bento cards.
+   Each fragment is drawn with the desktop showcase's own classes and the app's
+   tokens, so a preview and the product share a row, a badge and a bar rather
+   than resembling one another by eye. */
 
-.bento-visual {
-  display: grid;
+.bento-shot {
+  display: flex;
+  height: 240px;
+  flex-direction: column;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 2px;
   margin-bottom: 24px;
-  padding: 14px;
-  border: 1px solid var(--line-soft);
-  border-radius: 5px;
-  background: #0a0c0a;
-  font-family: "Lilex", monospace;
-  font-size: 10.5px;
+  padding: 10px;
   overflow: hidden;
+  border: 1px solid var(--vx-border-soft);
+  border-radius: 8px;
+  background: var(--vx-bg);
+  color: var(--vx-fg);
+  font-family: "InterVariable", Inter, system-ui, sans-serif;
+  font-size: 11.5px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
 }
 
-.bv-row {
+/* Panel head — the app's rail head: mark, title, trailing meta. */
+.wb-bar {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 9px;
-  color: #b9bbb3;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--vx-border-soft);
+  color: var(--vx-muted-fg);
 }
 
-.bv-row-foot {
-  margin-top: 3px;
-  padding-top: 9px;
-  border-top: 1px solid var(--line-soft);
+.wb-bar svg {
+  width: 13px;
+  height: 13px;
+  color: var(--vx-fg);
 }
 
-.bv-file {
+.wb-bar strong {
+  color: var(--vx-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.wb-bar-meta {
+  margin-left: auto;
   overflow: hidden;
+  color: var(--vx-faint);
+  font-family: var(--vx-mono);
+  font-size: 9.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bv-add {
-  margin-left: auto;
-  color: var(--green);
+.wb-dim {
+  color: var(--vx-faint);
 }
 
-.bv-del {
-  color: var(--coral);
-}
-
-.bv-dim {
-  margin-left: auto;
-  color: #6d7068;
-}
-
-.bv-row-foot .bv-dim {
-  margin-left: auto;
-}
-
-.bv-line {
-  padding: 2px 8px;
-  border-radius: 3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.bv-line-add {
-  color: #b8ecc9;
-  background: rgba(88, 201, 135, 0.1);
-}
-
-.bv-line-del {
-  color: #f0b3a2;
-  background: rgba(255, 118, 85, 0.1);
-  text-decoration: line-through;
-  text-decoration-color: rgba(240, 179, 162, 0.55);
-}
-
-.bv-branch {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #b9bbb3;
-}
-
-.bv-branch svg {
-  font-size: 12px;
-  color: var(--green);
-}
-
-.bv-term {
-  display: grid;
-  gap: 4px;
-  color: #b9bbb3;
-  line-height: 1.65;
-  white-space: nowrap;
-}
-
-.bv-term .is-pass {
-  color: var(--green);
-}
-
-.bv-term-indented {
-  padding-left: 24px;
-}
-
-.bv-shield {
-  color: var(--coral);
-  font-size: 14px;
-}
-
-.bv-icon {
-  color: var(--blue);
-  font-size: 14px;
-}
-
-.bv-icon-ok {
-  color: var(--green);
-}
-
-.bv-dot {
-  width: 6px;
-  height: 6px;
-  margin-left: auto;
-  border-radius: 50%;
-  background: var(--green);
-}
-
-.bv-chips {
+.wb-col {
   display: flex;
-  justify-content: flex-end;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wb-col strong {
+  overflow: hidden;
+  color: var(--vx-fg);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-col small {
+  overflow: hidden;
+  color: var(--vx-muted-fg);
+  font-size: 9.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 01 — the sidebar's own session rows, at card scale. */
+
+.wb-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bento-shot .vx-session-row {
+  height: 27px;
   gap: 6px;
-  margin-top: 3px;
-}
-
-.bv-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--panel);
-  color: var(--muted-strong);
-}
-
-.bv-chip svg {
+  padding: 0 6px;
+  border-radius: 6px;
   font-size: 11px;
 }
 
-.bv-chip-primary {
-  border-color: #2c6b46;
-  background: var(--green);
-  color: var(--ink);
+.bento-shot .vx-session-name {
+  font-size: 11.5px;
 }
 
-.bv-chip-danger {
-  border-color: #5b2a1d;
-  background: rgba(255, 118, 85, 0.14);
-  color: var(--coral);
+.bento-shot .vx-session-status {
+  width: auto;
+  gap: 5px;
+  font-size: 10px;
 }
 
-.bv-cron {
-  margin-left: auto;
-  color: var(--blue);
+.bento-shot .vx-session-state {
+  width: 14px;
+  height: 14px;
 }
 
-.bv-bars {
-  display: grid;
-  gap: 9px;
-  font-family: "InterVariable", Inter, sans-serif;
+.bento-shot .vx-activity-ring {
+  transform: scale(0.68);
+}
+
+.wb-unread {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--vx-success);
+}
+
+.wb-turnline {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--vx-border-soft);
+  color: var(--vx-muted-fg);
   font-size: 10.5px;
 }
 
-.bv-bar {
+.wb-turnline-agent {
   display: grid;
-  grid-template-columns: minmax(86px, auto) 1fr auto;
-  align-items: center;
-  gap: 9px;
-  color: #b9bbb3;
+  place-items: center;
+  width: 13px;
+  flex: none;
 }
 
-.bv-bar-track {
-  height: 6px;
+.wb-turnline-agent img {
+  width: 13px;
+  height: 13px;
+}
+
+.wb-turnline strong {
+  color: var(--vx-fg);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.wb-turnline .wb-dim {
   overflow: hidden;
+  margin-left: auto;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 02 — file tree, tab and code gutter. */
+
+.wb-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border: 1px solid var(--vx-border-soft);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vx-muted) 30%, transparent);
+  color: var(--vx-faint);
+  font-size: 10.5px;
+}
+
+.wb-search svg {
+  width: 11px;
+  height: 11px;
+}
+
+.wb-split {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 40% minmax(0, 1fr);
+  gap: 8px;
+}
+
+.wb-tree {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bento-shot .vx-file-row {
+  height: 21px;
+  gap: 5px;
+  padding-left: calc(4px + var(--depth, 0) * 12px);
+  padding-right: 4px;
+  font-size: 10.5px;
+}
+
+.bento-shot .vx-file-row svg {
+  width: 12px;
+  height: 12px;
+}
+
+.bento-shot .vx-file-row[style*="--depth:1"]::before {
+  left: calc(12px + var(--depth, 0) * 12px);
+}
+
+.wb-editor {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wb-code {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+  padding: 6px;
+  border-radius: 6px;
+  background: #0a0a0c;
+  color: #caccca;
+  font-family: var(--vx-mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+.wb-code-line {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.wb-code-no {
+  width: 15px;
+  flex: none;
+  color: #5c5f5c;
+  text-align: right;
+}
+
+.wb-code code {
+  font: inherit;
+}
+
+.wb-code-line.is-add {
+  background: rgba(88, 201, 135, 0.1);
+  color: #b8ecc9;
+}
+
+.wb-code-line.is-del {
+  background: rgba(255, 118, 85, 0.1);
+  color: #f0b3a2;
+}
+
+.wb-status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--vx-faint);
+  font-family: var(--vx-mono);
+  font-size: 9px;
+}
+
+.wb-status span:last-child {
+  margin-left: auto;
+}
+
+/* 03 — Git changes and the commit box. */
+
+.wb-git-tabs {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.wb-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 1px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vx-muted) 45%, transparent);
+}
+
+.wb-seg > span {
+  padding: 2px 8px;
+  border-radius: 5px;
+  color: var(--vx-muted-fg);
+  font-size: 10.5px;
+}
+
+.wb-seg > span.is-active {
+  background: color-mix(in srgb, var(--vx-fg) 12%, transparent);
+  color: var(--vx-fg);
+}
+
+.wb-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  color: var(--vx-muted-fg);
+}
+
+.wb-tools svg {
+  width: 12px;
+  height: 12px;
+}
+
+.wb-tools svg.is-on {
+  color: var(--vx-fg);
+}
+
+.bento-shot .vx-git-row {
+  height: 23px;
+  gap: 5px;
+  padding-left: calc(2px + var(--depth, 0) * 12px);
+  font-size: 10.5px;
+}
+
+.bento-shot .vx-git-row svg {
+  width: 12px;
+  height: 12px;
+}
+
+.bento-shot .vx-checkbox {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.bento-shot .vx-checkbox svg {
+  width: 9px;
+  height: 9px;
+}
+
+.bento-shot .vx-git-badge {
+  height: 15px;
+  min-width: 16px;
+  margin-left: 3px;
+  padding: 0 3px;
+  font-size: 9px;
+}
+
+.bento-shot .vx-diff-add,
+.bento-shot .vx-diff-del {
+  font-size: 9.5px;
+}
+
+.wb-commit {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--vx-border-soft);
+  color: var(--vx-muted-fg);
+  font-size: 10px;
+}
+
+.wb-amend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wb-commit-field {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  padding: 3px 6px;
+  border: 1px solid var(--vx-border-soft);
+  border-radius: 5px;
+  color: var(--vx-faint);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Chips, buttons and pills — the app's own control shapes. */
+
+.wb-chip {
+  display: inline-flex;
+  height: 20px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  border: 1px solid var(--vx-border);
+  border-radius: 5px;
+  color: var(--vx-fg);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.wb-chip svg {
+  width: 10px;
+  height: 10px;
+  color: var(--vx-faint);
+}
+
+.wb-btn {
+  display: inline-flex;
+  height: 20px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--vx-border);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--vx-muted) 40%, transparent);
+  color: var(--vx-fg);
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.wb-btn svg {
+  width: 11px;
+  height: 11px;
+}
+
+.wb-btn.is-sm {
+  height: 18px;
+  padding: 0 6px;
+  font-size: 9.5px;
+}
+
+.wb-btn.is-primary {
+  border-color: transparent;
+  background: var(--vx-primary);
+  color: var(--vx-primary-fg);
+}
+
+.wb-btn.is-danger {
+  border-color: color-mix(in srgb, var(--vx-danger) 40%, transparent);
+  background: color-mix(in srgb, var(--vx-danger) 12%, transparent);
+  color: var(--vx-danger);
+}
+
+.wb-btn b {
+  font-family: var(--vx-mono);
+  font-size: 9px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.wb-pill {
+  display: inline-flex;
+  height: 18px;
+  align-items: center;
+  padding: 0 7px;
   border-radius: 999px;
-  background: #191c19;
+  font-size: 9.5px;
+  font-weight: 500;
 }
 
-.bv-bar-fill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--green);
+.wb-pill.is-run {
+  background: color-mix(in srgb, var(--vx-warning) 16%, transparent);
+  color: var(--vx-warning);
 }
 
-.bv-bar-fill-alt {
-  background: var(--blue);
+.wb-pill.is-ok {
+  background: color-mix(in srgb, var(--vx-success) 16%, transparent);
+  color: var(--vx-success);
 }
 
-.bv-bar-fill-dim {
-  background: #4b4f47;
+/* 04 — preview tabs and the terminal body. */
+
+.wb-tabstrip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
 }
 
-.bv-bar-val {
-  color: #6d7068;
+.wb-tab {
+  display: inline-flex;
+  height: 24px;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--vx-muted-fg);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.wb-tab svg {
+  width: 11px;
+  height: 11px;
+}
+
+.wb-tab .lucide-x {
+  opacity: 0.5;
+}
+
+.wb-tab.is-active {
+  border-color: var(--vx-border);
+  background: color-mix(in srgb, var(--vx-muted) 45%, transparent);
+  color: var(--vx-fg);
+}
+
+.wb-tab-add {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-left: 2px;
+  border-radius: 6px;
+  color: var(--vx-muted-fg);
+}
+
+.wb-tab-add svg {
+  width: 12px;
+  height: 12px;
+}
+
+.wb-term {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+  padding: 8px;
+  border-radius: 6px;
+  background: #0a0a0c;
+  color: #caccca;
+  font-family: var(--vx-mono);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.bento-shot .vx-term-line {
+  gap: 6px;
+}
+
+.bento-shot .vx-term-line .wb-dim {
+  margin-left: auto;
+}
+
+.bento-shot .vx-term-cursor {
+  width: 6px;
+  height: 11px;
+}
+
+/* 05 — the permission card and a typed form. */
+
+.wb-approval {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--vx-border);
+  border-radius: 7px;
+  background: var(--vx-card);
+}
+
+.wb-approval-cmd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vx-fg);
+  font-family: var(--vx-mono);
+  font-size: 10px;
+}
+
+.wb-prompt {
+  color: var(--vx-success);
+}
+
+.wb-approval-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--vx-muted-fg);
+  font-size: 9.5px;
+}
+
+.wb-approval-meta b {
+  margin-right: 4px;
+  color: var(--vx-faint);
+  font-weight: 500;
+}
+
+.wb-approval-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.wb-form {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--vx-border-soft);
+}
+
+.wb-form-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vx-fg);
+  font-size: 10px;
+}
+
+.wb-form-head svg {
+  width: 12px;
+  height: 12px;
+  color: var(--vx-muted-fg);
+}
+
+.wb-form-head .wb-dim {
+  margin-left: auto;
+  font-size: 9px;
+}
+
+.wb-form-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wb-input {
+  display: flex;
+  height: 20px;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  padding: 0 7px;
+  border: 1px solid var(--vx-input);
+  border-radius: 5px;
+  color: var(--vx-muted-fg);
+  font-size: 10px;
+}
+
+.wb-choice {
+  display: inline-flex;
+  height: 20px;
+  flex: none;
+  align-items: center;
+  padding: 0 7px;
+  border: 1px solid var(--vx-border);
+  border-radius: 5px;
+  color: var(--vx-muted-fg);
+  font-size: 10px;
+}
+
+.wb-choice.is-on {
+  border-color: color-mix(in srgb, var(--vx-success) 45%, transparent);
+  background: color-mix(in srgb, var(--vx-success) 12%, transparent);
+  color: var(--vx-success);
+}
+
+/* 06/07 — Config Center sections: nav pills, Agent rows, resources. */
+
+.wb-navpills {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--vx-muted) 40%, transparent);
+}
+
+.wb-navpills > span {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 4px;
+  border-radius: 5px;
+  color: var(--vx-muted-fg);
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+
+.wb-navpills > span svg {
+  width: 11px;
+  height: 11px;
+}
+
+.wb-navpills > span.is-active {
+  background: color-mix(in srgb, var(--vx-fg) 12%, transparent);
+  color: var(--vx-fg);
+}
+
+.wb-agent {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+}
+
+.wb-agent.is-selected {
+  border-color: var(--vx-border);
+  background: color-mix(in srgb, var(--vx-muted) 45%, transparent);
+}
+
+.wb-glyph {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vx-muted) 60%, transparent);
+}
+
+.wb-glyph img {
+  width: 13px;
+  height: 13px;
+}
+
+.wb-switch {
+  position: relative;
+  width: 24px;
+  height: 14px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--vx-muted);
+}
+
+.wb-switch::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--vx-muted-fg);
+  content: "";
+}
+
+.wb-switch.is-on {
+  background: var(--vx-primary);
+}
+
+.wb-switch.is-on::after {
+  right: 2px;
+  left: auto;
+  background: var(--vx-primary-fg);
+}
+
+.wb-res {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 6px;
+  border-radius: 7px;
+}
+
+.wb-res > svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--vx-muted-fg);
+}
+
+.wb-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--vx-success);
+}
+
+.wb-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--vx-border-soft);
+}
+
+.wb-footline {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--vx-border-soft);
+  color: var(--vx-muted-fg);
+  font-size: 10px;
+}
+
+.wb-footline svg {
+  width: 12px;
+  height: 12px;
+}
+
+.wb-footline .wb-dim {
+  margin-left: auto;
+}
+
+.wb-footline .wb-switch {
+  margin-left: auto;
+}
+
+/* 08 — the Projects tree: a registered project and its workspaces. */
+
+.bento-shot .vx-project-row {
+  height: 26px;
+  gap: 6px;
+  margin-left: 0;
+  width: 100%;
+  padding: 0 6px;
+  border-radius: 6px;
+}
+
+.bento-shot .vx-project-logo {
+  width: 20px;
+  height: 20px;
+}
+
+.bento-shot .vx-project-logo img {
+  width: 14px;
+  height: 14px;
+}
+
+.bento-shot .vx-project-row strong {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bento-shot .vx-count-badge {
+  width: 17px;
+  height: 17px;
+  font-size: 9.5px;
+}
+
+.wb-ws-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wb-ws {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 6px 3px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.wb-ws > svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--vx-muted-fg);
+}
+
+.wb-ws.is-selected {
+  border-color: var(--vx-border);
+  background: color-mix(in srgb, var(--vx-muted) 45%, transparent);
+}
+
+.wb-ws.is-new .wb-col strong {
+  color: var(--vx-muted-fg);
+}
+
+.wb-ws .wb-pill {
+  flex: none;
+  background: color-mix(in srgb, var(--vx-muted) 50%, transparent);
+  color: var(--vx-muted-fg);
+}
+
+.wb-check {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--vx-primary);
+  color: var(--vx-primary-fg);
+}
+
+.wb-check svg {
+  width: 9px;
+  height: 9px;
+}
+
+.wb-footline .wb-switch {
+  margin-left: auto;
+}
+
+/* 09 — usage statistics and the completion notice. */
+
+.wb-range {
+  display: inline-flex;
+  flex: none;
+  align-self: flex-start;
+  align-items: center;
+  gap: 1px;
+  padding: 1px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vx-muted) 40%, transparent);
+}
+
+.wb-range > span {
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: var(--vx-muted-fg);
+  font-size: 9.5px;
+}
+
+.wb-range > span.is-active {
+  background: color-mix(in srgb, var(--vx-fg) 12%, transparent);
+  color: var(--vx-fg);
+}
+
+.wb-metrics {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.wb-metric {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 7px;
+  border: 1px solid var(--vx-border-soft);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vx-card) 70%, transparent);
+  color: var(--vx-muted-fg);
+  font-size: 9px;
+}
+
+.wb-metric strong {
+  color: var(--vx-fg);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bento-shot .vx-usage-modelrow {
+  gap: 8px;
+}
+
+.bento-shot .vx-usage-modelname {
+  width: auto;
+  min-width: 96px;
+  flex: none;
+  font-size: 10px;
+}
+
+.bento-shot .vx-usage-modelbar {
+  height: 9px;
+}
+
+.bento-shot .vx-usage-modelrow b {
+  width: 42px;
+  font-size: 9.5px;
+}
+
+.wb-notice {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--vx-border-soft);
+  color: var(--vx-muted-fg);
+  font-size: 10px;
+}
+
+.wb-notice svg {
+  width: 12px;
+  height: 12px;
+}
+
+.wb-notice .wb-unread {
+  margin-left: auto;
+}
+
+/* One column means a narrower shot: the fragments keep every row they carry and
+   shed a step of type instead, so the permission card still shows all three
+   decisions and the usage tiles still stand side by side. */
+
+@media (max-width: 640px) {
+  .bento-shot {
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .wb-btn,
+  .wb-chip,
+  .wb-choice {
+    height: 18px;
+    padding: 0 6px;
+    font-size: 9px;
+  }
+
+  .wb-btn.is-sm {
+    height: 17px;
+    font-size: 9px;
+  }
+
+  .wb-input {
+    height: 18px;
+    font-size: 9px;
+  }
+
+  .wb-approval-actions,
+  .wb-form-row,
+  .wb-actions {
+    gap: 4px;
+  }
+
+  .wb-approval-meta,
+  .bento-shot .vx-usage-modelrow b {
+    font-size: 9px;
+  }
+
+  .wb-metric strong {
+    font-size: 12px;
+  }
+
+  .bento-shot .vx-usage-modelname {
+    min-width: 78px;
+  }
+
+  .bento-shot .vx-session-name,
+  .wb-col strong {
+    font-size: 11px;
+  }
+}
+
+/* Two columns of cards before the grid collapses to one. */
+
+@media (max-width: 1160px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Bring your own agents — ACP registry */
@@ -11229,13 +12114,13 @@ h3 {
   opacity: 1;
 }
 
-.bento-card:nth-child(2).reveal,
-.bento-card:nth-child(3).reveal,
-.bento-card:nth-child(5).reveal {
+/* The stagger walks the grid by column, so a row lights left to right whatever
+   the row count is. */
+.bento-card:nth-child(3n + 2).reveal {
   transition-delay: 80ms;
 }
 
-.bento-card:nth-child(6).reveal {
+.bento-card:nth-child(3n).reveal {
   transition-delay: 160ms;
 }
 

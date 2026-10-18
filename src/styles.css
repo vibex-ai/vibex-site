@@ -9297,9 +9297,20 @@ h3 {
   margin-top: 0;
 }
 
+/* The device is authored at the app's own 384 × 800 metrics, so the stage
+   reserves that footprint at --phone-scale and the device is scaled into it:
+   the chrome, the rows and the type grow together instead of the frame
+   outgrowing its screen. Small screens step the scale down, which keeps the
+   preview a faithful miniature rather than a re-laid-out approximation. */
 .phone-stage {
+  --phone-scale: 1.17;
+
   display: flex;
+  align-items: flex-start;
   justify-content: center;
+  justify-self: center;
+  width: calc(384px * var(--phone-scale));
+  height: calc(800px * var(--phone-scale));
 }
 
 .phone-device {
@@ -9307,6 +9318,8 @@ h3 {
   width: 384px;
   height: 800px;
   padding: 11px;
+  transform: scale(var(--phone-scale));
+  transform-origin: top center;
   border: 1px solid #555a50;
   border-radius: 58px;
   background: linear-gradient(160deg, #3d413a 0%, #171a15 42%, #0d0f0c 74%, #24271f 100%);
@@ -11412,67 +11425,8 @@ h3 {
     margin-top: 14px;
   }
 
-  .phone-device {
-    width: 306px;
-    height: 640px;
-    padding: 9px;
-    border-radius: 50px;
-  }
-
-  .phone-device::after {
-    top: 174px;
-    height: 76px;
-  }
-
-  .phone-device-screen {
-    border-radius: 41px;
-  }
-
-  .iphone-status {
-    height: 40px;
-    padding: 10px 24px 0;
-  }
-
-  .iphone-status-time {
-    font-size: 12.5px;
-  }
-
-  .iphone-status-icons svg {
-    width: 13px;
-    height: 13px;
-  }
-
-  .iphone-app {
-    --iphone-status-h: 40px;
-  }
-
-  .iphone-msg {
-    font-size: 12px;
-    line-height: 17px;
-  }
-
-  .iphone-cmd-body {
-    font-size: 9.5px;
-  }
-
-  .iphone-dock {
-    padding: 10px;
-  }
-
-  .iphone-input {
-    min-height: 46px;
-  }
-
-  .iphone-home-indicator {
-    width: 94px;
-  }
-
-  .iphone-pairing-card {
-    width: 258px;
-  }
-
-  .iphone-pairing-code {
-    font-size: 26px;
+  .phone-stage {
+    --phone-scale: 0.85;
   }
 
   .faq-section {
@@ -11538,9 +11492,8 @@ h3 {
     gap: 14px;
   }
 
-  .phone-device {
-    width: 272px;
-    height: 576px;
+  .phone-stage {
+    --phone-scale: 0.72;
   }
 
   .footer-links {

@@ -52,12 +52,16 @@ const CANVAS = "13;13;13";
  * The pages the showcase steps through, in the order the rail lists them.
  *
  * Every argument here is a flag the preview example already documents, so a
- * scene cannot drift from a state the client can actually reach: `session` is
- * the fixture session standing on its transcript, `running` holds the clock on
- * a live turn, and the rest are the pages the client opens on their own keys.
+ * scene cannot drift from a state the client can actually reach: `session` is a
+ * finished turn standing on its transcript, `running` holds the clock on a live
+ * one, and the rest are the pages the client opens on their own keys. All of
+ * them are drawn with `--showcase`, which is the state a reader's own client is
+ * in — attached to a runtime, with the desktop's session list behind it and the
+ * Agent, account, model and run options the composer's line names — rather than
+ * the empty one a preview builds on its own.
  */
 const SCENES = [
-  { key: "session", args: [] },
+  { key: "session", args: ["--settled"] },
   { key: "running", args: ["--thinking", "--phase", "4"] },
   { key: "sessions", args: ["--welcome"] },
   { key: "create", args: ["--new"] },
@@ -210,6 +214,16 @@ const GLYPH_WIDTHS = new Map([
   ].map((glyph) => [glyph, "box"]),
 ]);
 
+/**
+ * Runs of characters that are one cell each without being listed one by one.
+ *
+ * The Braille block is the client's own spinner: the running mark steps around
+ * the ring of a Braille cell, one dot at a time, so every cell of the block is
+ * a frame it can draw. Measured at one cell in Lilex's cell, like the box
+ * drawing beside it.
+ */
+const CELL_RANGES = [[0x2800, 0x28ff]];
+
 /** Draw the glyphs a font would size wrong inside a one-cell box. */
 function escapeCells(text) {
   let markup = "";
@@ -221,6 +235,11 @@ function escapeCells(text) {
   };
   for (const glyph of text) {
     if (glyph.codePointAt(0) < 0x80) {
+      plain += glyph;
+      continue;
+    }
+    const code = glyph.codePointAt(0);
+    if (CELL_RANGES.some(([start, end]) => code >= start && code <= end)) {
       plain += glyph;
       continue;
     }
@@ -369,35 +388,19 @@ function renderScene(name, lines, styles) {
 }
 
 /**
- * Where the terminal's own cursor sits: on the draft, at the end of the text
- * the reader has typed. The client draws it with the terminal's cursor rather
- * than with a glyph, so the page has to place it the same way — one cell of
- * reverse video after the draft, on the composer's first row.
+ * Where the terminal's own cursor sits, as the client reported it.
+ *
+ * The client draws the caret with the terminal's cursor rather than with a
+ * glyph, so it is the one thing in a frame that is not a cell — the preview
+ * prints the cell it asked for (`--cursor`), and the page places one cell of
+ * reverse video there. Reading it back beats deriving it: an empty composer
+ * puts the caret after the prompt arrow while the vocabulary hint is on the
+ * line, and only the client knows that.
  */
-function caretFor(rows) {
-  const marker = "┃ ❯ ";
-  for (let index = rows.length - 1; index >= 0; index -= 1) {
-    const text = stripMarkup(rows[index]).trimEnd();
-    const start = text.indexOf(marker);
-    if (start === -1) continue;
-    if (text.length <= start + marker.length) continue;
-    // The caret is a cell, so the draft is measured in cells: a Chinese frame
-    // draws the same English fixture, but the client's own clock and labels
-    // around it are wider, and a row is only ever counted one way.
-    let column = 0;
-    for (const glyph of text) column += cellWidth(glyph);
-    return { row: index, column };
-  }
-  return null;
-}
-
-/** The characters a row of markup draws, with its spans taken off. */
-function stripMarkup(row) {
-  return row
-    .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
+function caretFrom(line) {
+  const answer = /^#cursor (\d+) (\d+)$/.exec(line ?? "");
+  if (!answer) return null;
+  return { column: Number(answer[1]), row: Number(answer[2]) };
 }
 
 function cssFor(styles) {
@@ -468,7 +471,16 @@ for (const locale of LOCALES) {
   for (const scene of SCENES) {
     const raw = execFileSync(
       binary,
-      [String(COLUMNS), String(ROWS), "--ansi", "--locale", locale.tag, ...scene.args],
+      [
+        String(COLUMNS),
+        String(ROWS),
+        "--ansi",
+        "--cursor",
+        "--showcase",
+        "--locale",
+        locale.tag,
+        ...scene.args,
+      ],
       // The client's status band names the workspace the session runs in, and
       // it reads that from the directory it was started in — so the example is
       // run from the repository the frames are supposed to show, not from the
@@ -476,8 +488,10 @@ for (const locale of LOCALES) {
       { encoding: "utf8", maxBuffer: 8 * 1024 * 1024, cwd: repo },
     );
     // The example prints one line per row of the grid, each closed by a
-    // newline: the split leaves one empty string past the last row.
+    // newline, and then the cursor it asked the terminal for: the split leaves
+    // one empty string past the last row.
     const lines = raw.split("\n").slice(0, ROWS);
+    const cursor = raw.split("\n").find((line) => line.startsWith("#cursor"));
     // Every row of the grid is printed whole, so a row carries exactly as many
     // symbols as the buffer has columns — a wide character and the blank column
     // beside it counted as the two cells they are. This is the client's own
@@ -493,7 +507,7 @@ for (const locale of LOCALES) {
       }
     }
     const rows = renderScene(`${locale.key}/${scene.key}`, lines, styles);
-    frames[locale.key][scene.key] = { rows, caret: caretFor(rows) };
+    frames[locale.key][scene.key] = { rows, caret: caretFrom(cursor) };
   }
 }
 

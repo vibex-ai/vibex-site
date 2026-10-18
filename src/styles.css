@@ -9044,6 +9044,36 @@ h3 {
   transform: translateY(-2px);
 }
 
+/* The caption is set in the page's own face, not the mono one: the line mixes
+   Chinese and Latin, and Chinese falls out of Lilex anyway, so the two halves
+   only ever met on a mismatch of x-height and baseline. */
+.agent-marquee-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.agent-marquee-note [data-acp-chip] {
+  color: var(--muted-strong);
+}
+
+/* A drawn dot holds the two claims apart without the middle-dot glyph, which
+   sits at a different height in every font the line can fall into. */
+.agent-marquee-sep {
+  flex: 0 0 auto;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #4a4e45;
+}
+
 @keyframes agent-marquee {
   from {
     transform: translateX(0);
@@ -11336,6 +11366,14 @@ h3 {
 
     gap: 14px;
     margin-top: 28px;
+  }
+
+  .agent-marquee-note {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+    font-size: 12.5px;
+    text-align: center;
   }
 
   .agent-track-set {

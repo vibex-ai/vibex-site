@@ -2006,6 +2006,11 @@ document.querySelector("#app").innerHTML = `
           <div class="agent-marquee" role="group" aria-label="Built-in agents" data-agent-marquee>
             ${agentRowsMarkup()}
           </div>
+          <p class="agent-marquee-note">
+            <span data-i18n="agents.builtin">16 built-in presets</span>
+            <span class="agent-marquee-sep" aria-hidden="true"></span>
+            <span data-acp-chip>Any ACP-compatible agent</span>
+          </p>
           <div class="agent-registry-foot">
             <span class="agents-missing">
               <span>Missing yours?</span>
@@ -2239,6 +2244,7 @@ const textBindings = [
   [".bento-card:nth-child(5) p", "bento.automation.copy"],
   [".bento-card:nth-child(6) h3", "bento.usage.title"],
   [".bento-card:nth-child(6) p", "bento.usage.copy"],
+  ["[data-acp-chip]", "agents.acp"],
   [".agents-missing span", "agents.missing"],
   [".agents-missing a", "agents.register"],
   [".mobile-head p", "remote.copy"],

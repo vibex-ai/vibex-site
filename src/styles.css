@@ -9297,26 +9297,34 @@ h3 {
   margin-top: 0;
 }
 
-/* The device is authored at the app's own 384 × 800 metrics, so the stage
-   reserves that footprint at --phone-scale and the device is scaled into it:
-   the chrome, the rows and the type grow together instead of the frame
-   outgrowing its screen. Small screens step the scale down, which keeps the
-   preview a faithful miniature rather than a re-laid-out approximation. */
+/* The screen is the viewport the app is drawn for — the 390 × 844 logical
+   phone its own layout tests use — so a 48px row, a 17px label and a 16px
+   inset take the same share of the screen they take on the device. Any other
+   width makes the same ladder read as a bigger, tighter interface.
+
+   The stage reserves that footprint at --phone-scale and the device is scaled
+   into it, so the chrome, the rows and the type grow together instead of the
+   frame outgrowing its screen. Small screens step the scale down, which keeps
+   the preview a faithful miniature rather than a re-laid-out approximation. */
 .phone-stage {
-  --phone-scale: 1.17;
+  --phone-scale: 1.08;
 
   display: flex;
   align-items: flex-start;
   justify-content: center;
   justify-self: center;
-  width: calc(384px * var(--phone-scale));
-  height: calc(800px * var(--phone-scale));
+  width: calc(414px * var(--phone-scale));
+  height: calc(868px * var(--phone-scale));
 }
 
 .phone-device {
   position: relative;
-  width: 384px;
-  height: 800px;
+  /* The stage already reserves the scaled footprint: the device must never
+     shrink to it, or a narrow pane bends the screen its own layout is drawn
+     in — the pairing screen used to render at two thirds of the scale. */
+  flex: none;
+  width: 414px;
+  height: 868px;
   padding: 11px;
   transform: scale(var(--phone-scale));
   transform-origin: top center;
@@ -11426,7 +11434,7 @@ h3 {
   }
 
   .phone-stage {
-    --phone-scale: 0.85;
+    --phone-scale: 0.78;
   }
 
   .faq-section {
@@ -11493,7 +11501,7 @@ h3 {
   }
 
   .phone-stage {
-    --phone-scale: 0.72;
+    --phone-scale: 0.67;
   }
 
   .footer-links {

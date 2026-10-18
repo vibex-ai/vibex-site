@@ -5573,6 +5573,7 @@ const MOBILE_COPY = {
       findTitle: "Find on this network",
       linkTitle: "Paste a code or link",
       searching: "Searching...",
+      checking: "Checking",
       noNearby: "No nearby desktops found",
       candidate: "MacBook Pro",
       sameWifi: "Same Wi-Fi",
@@ -5632,6 +5633,7 @@ const MOBILE_COPY = {
       findTitle: "在同一网络查找",
       linkTitle: "粘贴配对码或链接",
       searching: "搜索中…",
+      checking: "检查",
       noNearby: "未找到附近的桌面端",
       candidate: "MacBook Pro",
       sameWifi: "同一 Wi-Fi",
@@ -6133,6 +6135,19 @@ function mobilePairDrawNearby(state) {
   bindMobilePairEntries();
 }
 
+// What the panel says between a chosen desktop and the code: the app's
+// "Checking <name>…" while the two sides exchange the request.
+function mobilePairValidating() {
+  const p = mobileCopy().pairing;
+  mobilePairPanel.state = "validating";
+  mobilePairOpenSheet("nearby");
+  if (phonePairTitle) phonePairTitle.textContent = p.findTitle;
+  if (phonePairRetry) phonePairRetry.hidden = true;
+  if (phonePairBody) {
+    phonePairBody.innerHTML = `<div class="iphone-pairing-nearby"><span class="iphone-pairing-message">${p.checking} ${p.candidate}…</span></div>`;
+  }
+}
+
 // The same sheet once a desktop is chosen: the code both sides show, and the
 // window it is good for.
 function mobilePairWaiting() {
@@ -6211,17 +6226,21 @@ function mobilePairTakeOver() {
 // A search the reader started runs on even though the scripted run has stopped,
 // so tapping Find is not a sheet that never answers. Its own token keeps a late
 // answer from landing on a state the reader has already left.
-let mobilePairSearchToken = 0;
+let mobilePairStepToken = 0;
+
+function mobilePairStep(from, to, delay) {
+  const token = (mobilePairStepToken += 1);
+  window.setTimeout(() => {
+    if (token !== mobilePairStepToken) return;
+    if (!phonePairSheet || phonePairSheet.hidden) return;
+    if (mobilePairPanel.name !== "nearby" || mobilePairPanel.state !== from) return;
+    to();
+  }, delay);
+}
 
 function mobilePairSearch(delay) {
   mobilePairDrawNearby("searching");
-  const token = (mobilePairSearchToken += 1);
-  window.setTimeout(() => {
-    if (token !== mobilePairSearchToken) return;
-    if (!phonePairSheet || phonePairSheet.hidden) return;
-    if (mobilePairPanel.name !== "nearby" || mobilePairPanel.state !== "searching") return;
-    mobilePairDrawNearby("candidate");
-  }, delay);
+  mobilePairStep("searching", () => mobilePairDrawNearby("candidate"), delay);
 }
 
 // Both the entries and the rows inside the sheet carry a tap, and the sheet is
@@ -6254,7 +6273,8 @@ function bindMobilePairEntries() {
     mobilePairBind(button, () => {
       if (button.dataset.phonePairCta !== "candidate") return;
       mobilePairTakeOver();
-      mobilePairWaiting();
+      mobilePairValidating();
+      mobilePairStep("validating", mobilePairWaiting, 700);
     });
   });
 }
@@ -6289,8 +6309,11 @@ async function runMobilePairingDemo(alive) {
   await mobileSleep(1500); if (!alive()) return;
   mobilePairDrawNearby("candidate");
   // The reader's own tap is what chooses a desktop, so the run waits a beat on
-  // the list before it takes the row.
+  // the list before it takes the row, checks the desktop it named, and then
+  // parks on the code both sides show.
   await mobileSleep(2600); if (!alive()) return;
+  mobilePairValidating();
+  await mobileSleep(800); if (!alive()) return;
   mobilePairWaiting();
   // The countdown runs on its own interval; hold the scene long enough to
   // read the code and watch a few ticks.

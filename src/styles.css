@@ -10898,6 +10898,16 @@ h3 {
   color: #ff6467;
 }
 
+/* The one-line answer between the list and the code: the app's message row,
+   which is a line rather than the list's fixed row. */
+.iphone-pairing-message {
+  display: grid;
+  place-items: center;
+  padding-bottom: 4px;
+  color: #a1a1a1;
+  font-size: 15px;
+}
+
 .iphone-pairing-candidate {
   display: flex;
   align-items: center;

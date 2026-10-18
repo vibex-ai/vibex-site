@@ -10589,9 +10589,10 @@ h3 {
   height: 18px;
 }
 
-/* Pairing scene — the app's first screen: the wordmark, then the three ways
-   on, with the nearby list and the shared verification code behind them. */
-
+/* The pairing page is the app's first screen: the product wordmark 88px under
+   the status bar, then the three ways on centred in what is left, and the
+   settings control floating in the top corner. The fallbacks are bottom
+   sheets over the page — nothing here moves when one opens. */
 .iphone-pairing {
   position: relative;
   display: flex;
@@ -10602,16 +10603,10 @@ h3 {
   background: #0d0d0d;
 }
 
-.iphone-pairing-nav {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: flex-end;
-  height: 44px;
-  padding: 0 8px;
-}
-
-.iphone-pairing-nav-btn {
+.iphone-pairing-settings {
+  position: absolute;
+  top: 0;
+  right: 8px;
   display: grid;
   place-items: center;
   width: 44px;
@@ -10619,7 +10614,7 @@ h3 {
   color: rgba(229, 229, 229, 0.78);
 }
 
-.iphone-pairing-nav-btn svg {
+.iphone-pairing-settings svg {
   width: 18px;
   height: 18px;
 }
@@ -10629,10 +10624,8 @@ h3 {
   flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
   min-height: 0;
-  padding: 0 20px 40px;
+  padding: 88px 20px 0;
 }
 
 /* The product wordmark: the brand mark supplies the capital "V" and the label
@@ -10641,12 +10634,14 @@ h3 {
   display: inline-flex;
   align-items: baseline;
   gap: 1px;
+  margin-bottom: 20px;
   line-height: 1;
 }
 
+/* The mark is authored for the 42pt lockup: 46×45 at this page's 36pt word. */
 .iphone-pairing-brand img {
-  width: 33px;
-  height: 33px;
+  width: 39.4px;
+  height: 38.6px;
 }
 
 .iphone-pairing-brand span {
@@ -10655,13 +10650,18 @@ h3 {
   font-weight: 600;
 }
 
+/* The app's card width: the entries are one control group of 300px, centred
+   under the wordmark and centred again in the room below it. */
 .iphone-pairing-state {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: 100%;
+  max-width: 300px;
+  min-height: 0;
 }
 
 .iphone-pairing-entries {
@@ -10709,6 +10709,12 @@ h3 {
   font-weight: 600;
 }
 
+/* The one entry that is working while the phone is elsewhere: the app dims it
+   to 0.6 and lets the spinner stand in for its glyph. */
+.iphone-pairing-entry.is-busy {
+  opacity: 0.6;
+}
+
 .iphone-pairing-entry.is-pulse {
   animation: iphone-pulse 1.6s ease-in-out infinite;
 }
@@ -10724,10 +10730,172 @@ h3 {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   The pairing fallbacks. The app lays them over the page rather than into it:
+   a scrim at 55% and a panel that rises from the bottom edge, whose header
+   names the fallback and whose body carries its states. All the metrics below
+   come from the app's bottom_sheet_shell and the two panels it holds.
+--------------------------------------------------------------------------- */
+
+.iphone-pairing-sheet {
+  position: absolute;
+  top: var(--iphone-status-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.iphone-pairing-sheet[hidden] {
+  display: none;
+}
+
+.iphone-pairing-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.iphone-pairing-sheet.is-open .iphone-pairing-scrim {
+  opacity: 1;
+}
+
+.iphone-pairing-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* What a sheet may cover before its body scrolls: the app's
+     SHEET_HEIGHT_RATIO of the 844px page. */
+  max-height: 523px;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px 22px 0 0;
+  background: #181818;
+  transform: translateY(100%);
+  transition: transform 200ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.iphone-pairing-sheet.is-open .iphone-pairing-panel {
+  transform: none;
+}
+
+.iphone-pairing-grabber {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  padding: 8px 0 4px;
+}
+
+.iphone-pairing-grabber::after {
+  content: "";
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(161, 161, 161, 0.55);
+}
+
+.iphone-pairing-panel-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding-left: 12px;
+  padding-right: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.iphone-pairing-panel-head strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #e5e5e5;
+  font-size: 18px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The sheet's own actions, on the header line: the retry a search that came
+   back empty offers, and the one control that closes the panel. */
+.iphone-pairing-retry {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: #e5e5e5;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.iphone-pairing-retry svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.iphone-pairing-retry[hidden] {
+  display: none;
+}
+
+.iphone-pairing-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a1a1a1;
+  cursor: pointer;
+}
+
+.iphone-pairing-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.iphone-pairing-panel-body {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.iphone-pairing-panel-body::-webkit-scrollbar {
+  display: none;
+}
+
 /* A discovered desktop: the monitor mark, the name over "Same Wi-Fi", and the
    Pair action against the trailing edge. */
 .iphone-pairing-nearby {
   width: 100%;
+  padding: 0 12px 8px;
+}
+
+/* What the list says while it has nothing to list: the search in flight, or
+   the search that came back empty. */
+.iphone-pairing-searching {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  color: #a1a1a1;
+  font-size: 15px;
+}
+
+.iphone-pairing-searching.is-error {
+  color: #ff6467;
 }
 
 .iphone-pairing-candidate {
@@ -10736,7 +10904,21 @@ h3 {
   gap: 12px;
   width: 100%;
   min-height: 58px;
+  padding: 0;
+  border: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.iphone-pairing-candidate:last-child {
+  border-bottom: 0;
+}
+
+.iphone-pairing-candidate:hover {
+  background: rgba(235, 235, 235, 0.11);
 }
 
 .iphone-pairing-candidate > svg {
@@ -10777,12 +10959,15 @@ h3 {
   font-weight: 600;
 }
 
+/* The shared verification code: the panel's own centre, with the page's title
+   over it and the window it is good for under it. */
 .iphone-pairing-waiting {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   width: 100%;
+  padding: 0 12px 12px;
 }
 
 .iphone-pairing-waiting-title {
@@ -10802,10 +10987,11 @@ h3 {
   place-items: center;
   height: 56px;
   color: #e5e5e5;
-  font-family: "Lilex", monospace;
+  /* The code is set in the interface's own face at the display step, not in a
+     code face: it is read aloud between two devices, not parsed. */
+  font-family: inherit;
   font-size: 30px;
   font-weight: 800;
-  letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -10813,6 +10999,100 @@ h3 {
   color: #a1a1a1;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
+}
+
+/* "Link": the pasted entry, its own Paste action, the prefix hint, and the one
+   button that claims it. */
+.iphone-pairing-manual {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 20px;
+}
+
+.iphone-pairing-field-label {
+  margin-bottom: -4px;
+  color: #a1a1a1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.iphone-pairing-field {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.iphone-pairing-field-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-left: 12px;
+  color: #a1a1a1;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iphone-pairing-paste {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 12px;
+  color: #e5e5e5;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.iphone-pairing-paste svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.iphone-pairing-hint {
+  color: #a1a1a1;
+  font-size: 14px;
+}
+
+.iphone-pairing-connect {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border-radius: 8px;
+  background: #e5e5e5;
+  color: #0d0d0d;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.iphone-pairing-connect svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* The entry that hands the phone to the camera keeps its metrics while it
+   waits for the scanned link, so only its glyph changes. */
+.iphone-pairing-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentcolor;
+  border-top-color: transparent;
+  border-radius: 999px;
+  animation: iphone-spin 800ms linear infinite;
+}
+
+@keyframes iphone-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .faq-section {

@@ -79,6 +79,7 @@ import {
   Pencil,
   Play,
   Plug,
+  PlugZap,
   Plus,
   Redo2,
   RefreshCw,
@@ -1820,12 +1821,22 @@ document.querySelector("#app").innerHTML = `
 
                     <div class="iphone-pane" data-phone-pane="pairing" hidden>
                       <div class="iphone-pairing">
-                        <header class="iphone-pairing-nav">
-                          <span class="iphone-pairing-nav-btn" aria-hidden="true"><i data-lucide="settings"></i></span>
-                        </header>
+                        <span class="iphone-pairing-settings" aria-hidden="true"><i data-lucide="settings"></i></span>
                         <div class="iphone-pairing-body">
                           <span class="iphone-pairing-brand"><img src=${vibexStartupMark} alt="" /><span>ibex</span></span>
                           <div class="iphone-pairing-state" data-phone-pair-state></div>
+                        </div>
+                        <div class="iphone-pairing-sheet" data-phone-pair-sheet hidden>
+                          <div class="iphone-pairing-scrim" data-phone-pair-scrim></div>
+                          <div class="iphone-pairing-panel" role="dialog" aria-modal="true">
+                            <span class="iphone-pairing-grabber" aria-hidden="true"></span>
+                            <header class="iphone-pairing-panel-head">
+                              <strong data-phone-pair-title></strong>
+                              <button class="iphone-pairing-retry" type="button" data-phone-pair-retry hidden><i data-lucide="rotate-ccw"></i><span data-phone-pair-retry-label></span></button>
+                              <button class="iphone-pairing-close" type="button" data-phone-pair-close aria-label="Close"><i data-lucide="x"></i></button>
+                            </header>
+                            <div class="iphone-pairing-panel-body" data-phone-pair-body></div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -2163,6 +2174,7 @@ function renderIcons() {
     Pencil,
     Play,
     Plug,
+    PlugZap,
     Plus,
     RefreshCw,
     Radio,
@@ -5558,12 +5570,25 @@ const MOBILE_COPY = {
       scan: "Scan",
       find: "Find",
       link: "Link",
+      findTitle: "Find on this network",
+      linkTitle: "Paste a code or link",
+      searching: "Searching...",
+      noNearby: "No nearby desktops found",
       candidate: "MacBook Pro",
       sameWifi: "Same Wi-Fi",
       pair: "Pair",
       waiting: "Waiting for MacBook Pro",
       confirm: "Confirm the same code on the computer",
       expires: "Expires in",
+      expired: "The nearby pairing window expired",
+      tryAgain: "Try Again",
+      busy: "Pairing...",
+      linkLabel: "Paste a code or link",
+      linkPlaceholder: "vibex://pair?code=…",
+      paste: "Paste",
+      linkHint: "Paste the whole line, including the vibex:// prefix",
+      connect: "Connect",
+      close: "Close",
     },
   },
   zh: {
@@ -5604,12 +5629,25 @@ const MOBILE_COPY = {
       scan: "扫码",
       find: "查找",
       link: "链接",
+      findTitle: "在同一网络查找",
+      linkTitle: "粘贴配对码或链接",
+      searching: "搜索中…",
+      noNearby: "未找到附近的桌面端",
       candidate: "MacBook Pro",
       sameWifi: "同一 Wi-Fi",
       pair: "配对",
       waiting: "等待 MacBook Pro",
       confirm: "请在电脑上确认相同的验证码",
       expires: "将在",
+      expired: "附近配对窗口已过期",
+      tryAgain: "重试",
+      busy: "配对中…",
+      linkLabel: "粘贴配对码或链接",
+      linkPlaceholder: "vibex://pair?code=…",
+      paste: "粘贴",
+      linkHint: "请粘贴完整的一行，包含 vibex:// 前缀",
+      connect: "连接",
+      close: "关闭",
     },
   },
 };
@@ -6005,63 +6043,237 @@ async function runMobileApprovalsDemo(alive) {
 }
 
 // --- Scene: pairing ---------------------------------------------------------
-// The app's first screen: the product wordmark over the three ways on — Scan
-// (the one primary entry), Find for nearby desktops, and Link for a pasted
-// code. "Find" opens the nearby list, whose rows carry the computer's name,
-// "Same Wi-Fi" and a Pair action; choosing one parks the page on the shared
-// verification code until the reader confirms it on the desktop.
+// The app's pairing page: the product wordmark over the three ways on — Scan
+// (the one primary entry, which hands the phone to the platform camera), Find
+// for desktops on this network, and Link for a pasted code. Find and Link open
+// a bottom sheet over the page, so the entries never move: the sheet searches,
+// lists what answered with its name, "Same Wi-Fi" and a Pair action, and
+// choosing one parks the panel on the shared verification code until the
+// reader confirms it on the computer.
+const phonePairSheet = document.querySelector("[data-phone-pair-sheet]");
+const phonePairTitle = document.querySelector("[data-phone-pair-title]");
+const phonePairBody = document.querySelector("[data-phone-pair-body]");
+const phonePairRetry = document.querySelector("[data-phone-pair-retry]");
+const phonePairRetryLabel = document.querySelector("[data-phone-pair-retry-label]");
+const phonePairClose = document.querySelector("[data-phone-pair-close]");
+
+// The app's own pairing window: DEFAULT_PAIRING_OFFER_TTL_MS, 90s.
+const PAIRING_OFFER_SECONDS = 90;
+
+const mobilePairPanel = { name: null, state: "idle" };
+
 function mobilePairIdle() {
   const p = mobileCopy().pairing;
+  mobilePairCloseSheet();
   if (phonePairState) {
     phonePairState.innerHTML = `
       <div class="iphone-pairing-entries">
-        <button class="iphone-pairing-entry is-primary" type="button"><i data-lucide="scan-line"></i><span>${p.scan}</span></button>
+        <button class="iphone-pairing-entry is-primary" type="button" data-phone-pair-cta="scan"><i data-lucide="scan-line"></i><span>${p.scan}</span></button>
         <button class="iphone-pairing-entry" type="button" data-phone-pair-cta="find"><i data-lucide="wifi"></i><span>${p.find}</span></button>
-        <button class="iphone-pairing-entry" type="button"><i data-lucide="clipboard-paste"></i><span>${p.link}</span></button>
+        <button class="iphone-pairing-entry" type="button" data-phone-pair-cta="link"><i data-lucide="clipboard-paste"></i><span>${p.link}</span></button>
       </div>`;
     renderIcons();
   }
+  bindMobilePairEntries();
 }
 
-function mobilePairNearby() {
+// The sheet is the app's `bottom_sheet_shell`: a scrim over the page, a
+// grabber, the header that names the fallback, and the body under it. A sheet
+// that is already up only has its body redrawn — the panel rises once.
+function mobilePairOpenSheet(panel) {
+  if (!phonePairSheet) return;
+  const settled = !phonePairSheet.hidden && mobilePairPanel.name === panel;
+  mobilePairPanel.name = panel;
+  phonePairSheet.hidden = false;
+  if (settled) return;
+  phonePairSheet.classList.remove("is-open");
+  void phonePairSheet.offsetWidth;
+  phonePairSheet.classList.add("is-open");
+  if (phonePairRetry) phonePairRetry.hidden = true;
+}
+
+function mobilePairCloseSheet() {
+  if (!phonePairSheet || phonePairSheet.hidden) return;
+  phonePairSheet.hidden = true;
+  phonePairSheet.classList.remove("is-open");
+  mobilePairPanel.name = null;
+  mobilePairPanel.state = "idle";
+  if (mobilePairCountdown) {
+    window.clearInterval(mobilePairCountdown);
+    mobilePairCountdown = null;
+  }
+}
+
+// "Find on this network": searching, then whatever answered.
+function mobilePairDrawNearby(state) {
   const p = mobileCopy().pairing;
-  if (phonePairState) {
-    phonePairState.innerHTML = `
+  mobilePairPanel.state = state;
+  mobilePairOpenSheet("nearby");
+  if (phonePairTitle) phonePairTitle.textContent = p.findTitle;
+  if (!phonePairBody) return;
+  if (state === "searching") {
+    phonePairBody.innerHTML = `<div class="iphone-pairing-nearby"><span class="iphone-pairing-searching">${p.searching}</span></div>`;
+  } else if (state === "empty") {
+    phonePairBody.innerHTML = `<div class="iphone-pairing-nearby"><span class="iphone-pairing-searching">${p.noNearby}</span></div>`;
+    if (phonePairRetry && phonePairRetryLabel) {
+      phonePairRetryLabel.textContent = p.tryAgain;
+      phonePairRetry.hidden = false;
+    }
+  } else {
+    phonePairBody.innerHTML = `
       <div class="iphone-pairing-nearby">
-        <div class="iphone-pairing-candidate">
+        <button class="iphone-pairing-candidate" type="button" data-phone-pair-cta="candidate">
           <i data-lucide="monitor"></i>
           <span class="iphone-pairing-candidate-main"><strong>${p.candidate}</strong><small>${p.sameWifi}</small></span>
           <span class="iphone-pairing-pair">${p.pair}</span>
-        </div>
+        </button>
       </div>`;
-    renderIcons();
   }
+  renderIcons();
+  bindMobilePairEntries();
 }
 
+// The same sheet once a desktop is chosen: the code both sides show, and the
+// window it is good for.
 function mobilePairWaiting() {
   const p = mobileCopy().pairing;
-  if (!phonePairState) return;
-  phonePairState.innerHTML = `
+  mobilePairPanel.state = "waiting";
+  mobilePairOpenSheet("nearby");
+  if (phonePairTitle) phonePairTitle.textContent = p.findTitle;
+  if (phonePairRetry) phonePairRetry.hidden = true;
+  if (!phonePairBody) return;
+  phonePairBody.innerHTML = `
     <div class="iphone-pairing-waiting">
       <strong class="iphone-pairing-waiting-title">${p.waiting}</strong>
       <small class="iphone-pairing-confirm">${p.confirm}</small>
       <code class="iphone-pairing-code">482 913</code>
-      <small class="iphone-pairing-expiry">${p.expires} <span data-phone-pair-expiry>60</span>s</small>
+      <small class="iphone-pairing-expiry">${p.expires} <span data-phone-pair-expiry>${PAIRING_OFFER_SECONDS}</span>s</small>
     </div>`;
-  const expiry = phonePairState.querySelector("[data-phone-pair-expiry]");
-  if (expiry) {
-    let remaining = 60;
-    mobilePairCountdown = window.setInterval(() => {
-      remaining -= 1;
-      if (remaining <= 0) {
-        window.clearInterval(mobilePairCountdown);
-        mobilePairCountdown = null;
-        expiry.textContent = "0";
+  const expiry = phonePairBody.querySelector("[data-phone-pair-expiry]");
+  if (mobilePairCountdown) window.clearInterval(mobilePairCountdown);
+  let remaining = PAIRING_OFFER_SECONDS;
+  mobilePairCountdown = window.setInterval(() => {
+    remaining -= 1;
+    if (remaining <= 0) {
+      window.clearInterval(mobilePairCountdown);
+      mobilePairCountdown = null;
+      expiry.textContent = "0";
+      // The window closing is a state of its own, and the one place the sheet
+      // offers the retry its header keeps room for.
+      mobilePairExpired();
+      return;
+    }
+    expiry.textContent = String(remaining);
+  }, 1000);
+}
+
+function mobilePairExpired() {
+  const p = mobileCopy().pairing;
+  mobilePairPanel.state = "expired";
+  if (phonePairTitle) phonePairTitle.textContent = p.findTitle;
+  if (phonePairBody) phonePairBody.innerHTML = `<div class="iphone-pairing-nearby"><span class="iphone-pairing-searching is-error">${p.expired}</span></div>`;
+  if (phonePairRetry && phonePairRetryLabel) {
+    phonePairRetryLabel.textContent = p.tryAgain;
+    phonePairRetry.hidden = false;
+  }
+}
+
+// "Paste a code or link": the field, its Paste action, the prefix hint and the
+// one button that claims the entry.
+function mobilePairDrawManual() {
+  const p = mobileCopy().pairing;
+  mobilePairOpenSheet("manual");
+  if (phonePairTitle) phonePairTitle.textContent = p.linkTitle;
+  if (phonePairRetry) phonePairRetry.hidden = true;
+  if (!phonePairBody) return;
+  phonePairBody.innerHTML = `
+    <div class="iphone-pairing-manual">
+      <span class="iphone-pairing-field-label">${p.linkLabel}</span>
+      <span class="iphone-pairing-field">
+        <span class="iphone-pairing-field-text">${p.linkPlaceholder}</span>
+        <span class="iphone-pairing-paste"><i data-lucide="clipboard-paste"></i><span>${p.paste}</span></span>
+      </span>
+      <span class="iphone-pairing-hint">${p.linkHint}</span>
+      <span class="iphone-pairing-connect"><i data-lucide="plug-zap"></i><span>${p.connect}</span></span>
+    </div>`;
+  renderIcons();
+}
+
+// The three entries and the rows inside the sheet answer the reader the way
+// the page does: they stop the scripted run and leave what was asked for.
+function mobilePairTakeOver() {
+  mobileScript.timers.forEach((id) => window.clearTimeout(id));
+  mobileScript.timers = [];
+  mobileScript.running = false;
+  rotateMobileElapsed = 0;
+}
+
+// A search the reader started runs on even though the scripted run has stopped,
+// so tapping Find is not a sheet that never answers. Its own token keeps a late
+// answer from landing on a state the reader has already left.
+let mobilePairSearchToken = 0;
+
+function mobilePairSearch(delay) {
+  mobilePairDrawNearby("searching");
+  const token = (mobilePairSearchToken += 1);
+  window.setTimeout(() => {
+    if (token !== mobilePairSearchToken) return;
+    if (!phonePairSheet || phonePairSheet.hidden) return;
+    if (mobilePairPanel.name !== "nearby" || mobilePairPanel.state !== "searching") return;
+    mobilePairDrawNearby("candidate");
+  }, delay);
+}
+
+// Both the entries and the rows inside the sheet carry a tap, and the sheet is
+// redrawn beside the entries the whole time it is open — so a control is bound
+// once, whatever else re-renders around it.
+function mobilePairBind(button, handler) {
+  if (button.dataset.pairBound) return;
+  button.dataset.pairBound = "1";
+  button.addEventListener("click", handler);
+}
+
+function bindMobilePairEntries() {
+  phonePairState?.querySelectorAll("[data-phone-pair-cta]").forEach((button) => {
+    mobilePairBind(button, () => {
+      const cta = button.dataset.phonePairCta;
+      if (cta === "scan") {
+        // The scan entry hands the phone to the platform camera, so the page
+        // itself only ever shows the claim that follows a scanned code.
+        mobilePairTakeOver();
+        mobilePairScanBusy(button);
         return;
       }
-      expiry.textContent = String(remaining);
-    }, 1000);
-  }
+      if (!phonePairSheet || !phonePairSheet.hidden) return;
+      mobilePairTakeOver();
+      if (cta === "find") mobilePairSearch(1400);
+      else if (cta === "link") mobilePairDrawManual();
+    });
+  });
+  phonePairSheet?.querySelectorAll("[data-phone-pair-cta]").forEach((button) => {
+    mobilePairBind(button, () => {
+      if (button.dataset.phonePairCta !== "candidate") return;
+      mobilePairTakeOver();
+      mobilePairWaiting();
+    });
+  });
+}
+
+// Tapping Scan leaves the phone in the app's claiming state: a spinner in the
+// entry and its own label, while the scanned link is exchanged.
+function mobilePairScanBusy(button) {
+  const p = mobileCopy().pairing;
+  const original = button.innerHTML;
+  button.classList.add("is-busy");
+  button.disabled = true;
+  button.innerHTML = `<span class="iphone-pairing-spinner" aria-hidden="true"></span><span>${p.busy}</span>`;
+  const done = () => {
+    button.classList.remove("is-busy");
+    button.disabled = false;
+    button.innerHTML = original;
+    renderIcons();
+  };
+  mobileScript.timers.push(window.setTimeout(done, 1600));
 }
 
 function renderMobilePairingSettled() {
@@ -6072,13 +6284,34 @@ async function runMobilePairingDemo(alive) {
   mobilePairIdle();
   const cta = phonePairState?.querySelector('[data-phone-pair-cta="find"]');
   cta?.classList.add("is-pulse");
-  await mobileSleep(1600); if (!alive()) return;
-  mobilePairNearby();
-  await mobileSleep(2400); if (!alive()) return;
+  await mobileSleep(1500); if (!alive()) return;
+  mobilePairDrawNearby("searching");
+  await mobileSleep(1500); if (!alive()) return;
+  mobilePairDrawNearby("candidate");
+  // The reader's own tap is what chooses a desktop, so the run waits a beat on
+  // the list before it takes the row.
+  await mobileSleep(2600); if (!alive()) return;
   mobilePairWaiting();
   // The countdown runs on its own interval; hold the scene long enough to
   // read the code and watch a few ticks.
-  await mobileSleep(6500); if (!alive()) return;
+  await mobileSleep(6200); if (!alive()) return;
+}
+
+// The reader can take the page from the script at any point, so the two ways
+// out of a sheet are theirs as well: the scrim behind it and its close button.
+function bindMobilePairSheet() {
+  phonePairSheet?.querySelector("[data-phone-pair-scrim]")?.addEventListener("click", () => {
+    mobilePairTakeOver();
+    mobilePairCloseSheet();
+  });
+  phonePairClose?.addEventListener("click", () => {
+    mobilePairTakeOver();
+    mobilePairCloseSheet();
+  });
+  phonePairRetry?.addEventListener("click", () => {
+    mobilePairTakeOver();
+    mobilePairSearch(1200);
+  });
 }
 
 function startMobileDemo(viewKey) {
@@ -6185,6 +6418,10 @@ if (mobileTablist && mobileViewButtons.length && phonePanes.length) {
 
   // Kick off the agent scene like the desktop showcase does.
   setMobileView("agent");
+
+  // The pairing sheet answers from the page it covers, so its two ways out are
+  // bound once rather than with every state it draws.
+  bindMobilePairSheet();
 }
 
 // ---------------------------------------------------------------------------

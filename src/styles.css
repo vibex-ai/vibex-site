@@ -8930,46 +8930,13 @@ h3 {
   max-width: 780px;
 }
 
-.agents-head > p {
-  max-width: 650px;
-  margin-top: 25px;
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.65;
-}
-
-/* The registry is not a card: the label, the moving wall and the invitation
-   sit straight on the page, the way the logo band they follow does. */
+/* The band and the invitation sit straight on the page, under the heading. */
 
 .agent-registry {
-  margin-top: 56px;
-}
-
-.agent-registry-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.agent-registry-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.agent-registry-title svg {
-  color: var(--green);
+  margin-top: 48px;
 }
 
 .agent-registry-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
   margin-top: 30px;
 }
 
@@ -9087,26 +9054,6 @@ h3 {
   }
 }
 
-.agent-marquee-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 28px 0 0;
-  color: var(--muted);
-  font-family: "Lilex", monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-}
-
-.agent-marquee-note [data-acp-chip] {
-  color: var(--muted-strong);
-}
-
-.agent-marquee-sep {
-  color: #4a4e45;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .agent-marquee {
     -webkit-mask-image: none;
@@ -9135,13 +9082,6 @@ h3 {
   .agent-marquee-row {
     --agent-tile-opacity: 0.74;
   }
-}
-
-.agents-foot-mono {
-  color: #6d7068;
-  font-family: "Lilex", monospace;
-  font-size: 10px;
-  letter-spacing: 0.04em;
 }
 
 /* Text links into the docs site — remote (dark bg) and FAQ (page bg) */
@@ -11218,7 +11158,6 @@ h3 {
     font-size: 34px;
   }
 
-  .agents-head p,
   .workbench-heading p,
   .mobile-head p {
     max-width: 650px;
@@ -11397,12 +11336,6 @@ h3 {
 
     gap: 14px;
     margin-top: 28px;
-  }
-
-  .agent-marquee-note {
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 22px;
   }
 
   .agent-track-set {

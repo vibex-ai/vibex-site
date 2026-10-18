@@ -2000,24 +2000,12 @@ document.querySelector("#app").innerHTML = `
       <div class="section-shell">
         <div class="agents-head reveal">
           <h2>Bring your own agents</h2>
-          <p>
-            Vibex speaks the Agent Client Protocol (ACP) — a neutral contract between workbench and agent. Built-in presets are ready to go, and any ACP-compatible agent runs in the same workbench.
-          </p>
         </div>
 
         <div class="agent-registry reveal">
-          <div class="agent-registry-head">
-            <span class="agent-registry-title"><i data-lucide="plug"></i><span data-agent-registry>ACP registry</span></span>
-            <span class="agents-foot-mono">ACP schema 1.6 · provider-neutral</span>
-          </div>
           <div class="agent-marquee" role="group" aria-label="Built-in agents" data-agent-marquee>
             ${agentRowsMarkup()}
           </div>
-          <p class="agent-marquee-note">
-            <span data-i18n="agents.builtin">16 built-in presets</span>
-            <span class="agent-marquee-sep" aria-hidden="true">·</span>
-            <span data-acp-chip>Any ACP-compatible agent</span>
-          </p>
           <div class="agent-registry-foot">
             <span class="agents-missing">
               <span>Missing yours?</span>
@@ -2251,12 +2239,8 @@ const textBindings = [
   [".bento-card:nth-child(5) p", "bento.automation.copy"],
   [".bento-card:nth-child(6) h3", "bento.usage.title"],
   [".bento-card:nth-child(6) p", "bento.usage.copy"],
-  [".agents-head p", "agents.copy"],
-  ["[data-acp-chip]", "agents.acp"],
-  ["[data-agent-registry]", "agents.registry"],
   [".agents-missing span", "agents.missing"],
   [".agents-missing a", "agents.register"],
-  [".agents-foot-mono", "agents.foot"],
   [".mobile-head p", "remote.copy"],
   ["[data-remote-docs]", "remote.docs"],
   ["[data-tui-doc]", "tui.doc"],

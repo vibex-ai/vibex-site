@@ -274,7 +274,6 @@ document.querySelector("#app").innerHTML = `
         <a href="#tui" data-nav="tui">Terminal</a>
         <a href="#product" data-nav="product">Product</a>
         <a href="#agents" data-nav="agents">Agents</a>
-        <a href="#faq" data-nav="faq">FAQ</a>
         <a href="${docsUrl()}" data-nav="docs" data-docs-page="" target="_blank" rel="noreferrer">Docs</a>
       </nav>
 
@@ -312,7 +311,6 @@ document.querySelector("#app").innerHTML = `
       <a href="#tui" data-nav="tui">Terminal</a>
       <a href="#product" data-nav="product">Product</a>
       <a href="#agents" data-nav="agents">Agents</a>
-      <a href="#faq" data-nav="faq">FAQ</a>
       <a href="${docsUrl()}" data-nav="docs" data-docs-page="" target="_blank" rel="noreferrer">Docs</a>
       <a href="${githubUrl}" target="_blank" rel="noreferrer">GitHub <i data-lucide="arrow-up-right"></i></a>
       <div class="mobile-language">
@@ -2032,32 +2030,28 @@ document.querySelector("#app").innerHTML = `
       </div>
     </section>
 
-    <section class="faq-section section-shell" id="faq">
-      <div class="faq-heading reveal">
-        <h2>The important details</h2>
-      </div>
-      <div class="faq-list reveal">
-        <details>
-          <summary><span>Is Vibex another code editor?</span><i data-lucide="chevron-down"></i></summary>
-          <p>Vibex is an AI coding workbench. It coordinates agent sessions with your files, Git, terminal, previews, and permissions, while still letting you open the project in your preferred editor.</p>
-        </details>
-        <details>
-          <summary><span>Does my code live in Vibex's cloud?</span><i data-lucide="chevron-down"></i></summary>
-          <p>No. The native desktop runtime remains the authority for workspace data and execution. Agents still contact the providers you configure, under their own policies.</p>
-        </details>
-        <details>
-          <summary><span>Which agents can I use?</span><i data-lucide="chevron-down"></i></summary>
-          <p>Vibex includes integrations for Codex and Claude Code, plus support for agents that speak the Agent Client Protocol (ACP). Provider and model profiles stay configurable.</p>
-        </details>
-        <details>
-          <summary><span>How does mobile access work?</span><i data-lucide="chevron-down"></i></summary>
-          <p>The native mobile client pairs with your desktop and renders the same typed session timeline. It can connect directly or through an optional end-to-end encrypted relay.</p>
-        </details>
-        <details>
-          <summary><span>Which platforms are supported?</span><i data-lucide="chevron-down"></i></summary>
-          <p>The project includes a native desktop application plus native Android and iOS clients. Check the latest release notes for current packaged builds and platform requirements.</p>
-        </details>
-        <a class="inline-doc-link faq-doc-link" href="${docsUrl("troubleshooting")}" data-docs-page="troubleshooting" target="_blank" rel="noreferrer">Troubleshooting guide <i data-lucide="arrow-up-right"></i></a>
+    <section class="agents-section" id="agents">
+      <div class="section-shell">
+        <div class="agents-head reveal">
+          <h2>Bring your own agents</h2>
+        </div>
+
+        <div class="agent-registry reveal">
+          <div class="agent-marquee" role="group" aria-label="Built-in agents" data-agent-marquee>
+            ${agentRowsMarkup()}
+          </div>
+          <p class="agent-marquee-note">
+            <span data-i18n="agents.builtin">16 built-in presets</span>
+            <span class="agent-marquee-sep" aria-hidden="true"></span>
+            <span data-acp-chip>Any ACP-compatible agent</span>
+          </p>
+          <div class="agent-registry-foot">
+            <span class="agents-missing">
+              <span>Missing yours?</span>
+              <a href="${githubUrl}/issues" target="_blank" rel="noreferrer">Register it on GitHub <i data-lucide="arrow-up-right"></i></a>
+            </span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2232,7 +2226,6 @@ const textBindings = [
   ['[data-nav="agents"]', "nav.agents"],
   ['[data-nav="mobile"]', "nav.mobile"],
   ['[data-nav="tui"]', "nav.tui"],
-  ['[data-nav="faq"]', "nav.faq"],
   ['[data-nav="docs"]', "nav.docs"],
   [".nav-actions .button-light", "nav.get"],
   [".final-actions .button-primary", "nav.get"],
@@ -2262,17 +2255,6 @@ const textBindings = [
   [".mobile-head p", "remote.copy"],
   ["[data-remote-docs]", "remote.docs"],
   ["[data-tui-doc]", "tui.doc"],
-  [".faq-doc-link", "faq.docs"],
-  [".faq-list details:nth-child(1) summary span", "faq.editor.q"],
-  [".faq-list details:nth-child(1) p", "faq.editor.a"],
-  [".faq-list details:nth-child(2) summary span", "faq.cloud.q"],
-  [".faq-list details:nth-child(2) p", "faq.cloud.a"],
-  [".faq-list details:nth-child(3) summary span", "faq.agents.q"],
-  [".faq-list details:nth-child(3) p", "faq.agents.a"],
-  [".faq-list details:nth-child(4) summary span", "faq.mobile.q"],
-  [".faq-list details:nth-child(4) p", "faq.mobile.a"],
-  [".faq-list details:nth-child(5) summary span", "faq.platforms.q"],
-  [".faq-list details:nth-child(5) p", "faq.platforms.a"],
   [".final-actions .text-link", "cta.star"],
   [".footer-brand p", "footer.tagline"],
   [".footer-links > div:nth-child(1) > span", "footer.product"],
@@ -2294,7 +2276,6 @@ const htmlBindings = [
   [".hero h1", "hero.title"],
   [".workbench-heading h2", "workbench.title"],
   [".agents-head h2", "agents.title"],
-  [".faq-heading h2", "faq.title"],
   [".final-inner h2", "cta.title"],
 ];
 

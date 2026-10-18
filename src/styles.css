@@ -8617,8 +8617,7 @@ h3 {
 
 .workbench-heading h2,
 .agents-head h2,
-.mobile-head h2,
-.faq-heading h2 {
+.mobile-head h2 {
   font-size: 62px;
   line-height: 1.02;
 }
@@ -9114,7 +9113,7 @@ h3 {
   }
 }
 
-/* Text links into the docs site — remote (dark bg) and FAQ (page bg) */
+/* Text links into the docs site — remote (dark bg) and TUI scenes */
 .inline-doc-link {
   display: inline-flex;
   align-items: center;
@@ -9127,12 +9126,6 @@ h3 {
 
 .inline-doc-link:hover {
   text-decoration: underline;
-}
-
-.faq-doc-link {
-  margin-top: 0;
-  padding: 20px 0 18px;
-  border-bottom: 1px solid var(--line);
 }
 
 /* Native mobile — x.ai-style centered phone mockup */
@@ -11105,61 +11098,6 @@ h3 {
   }
 }
 
-.faq-section {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 90px;
-  padding-block: 130px;
-}
-
-.faq-heading h2 {
-  max-width: 460px;
-}
-
-.faq-list {
-  border-top: 1px solid var(--line);
-}
-
-.faq-list details {
-  border-bottom: 1px solid var(--line);
-}
-
-.faq-list summary {
-  display: flex;
-  min-height: 82px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--muted-strong);
-  cursor: pointer;
-  font-size: 18px;
-  list-style: none;
-}
-
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-list summary svg {
-  color: var(--muted);
-  transition: transform 180ms ease;
-}
-
-.faq-list details[open] summary {
-  color: var(--text);
-}
-
-.faq-list details[open] summary svg {
-  transform: rotate(180deg);
-}
-
-.faq-list details p {
-  max-width: 680px;
-  padding: 0 48px 25px 0;
-  color: var(--muted);
-  line-height: 1.65;
-}
-
 .final-cta {
   position: relative;
   overflow: hidden;
@@ -11490,8 +11428,7 @@ h3 {
 
   .workbench-heading h2,
   .agents-head h2,
-  .mobile-head h2,
-  .faq-heading h2 {
+  .mobile-head h2 {
     font-size: 50px;
   }
 
@@ -11527,11 +11464,6 @@ h3 {
 
   .mobile-scenes {
     max-width: 640px;
-  }
-
-  .faq-section {
-    grid-template-columns: 1fr;
-    gap: 60px;
   }
 
   .footer-main {
@@ -11640,8 +11572,7 @@ h3 {
 
   .workbench-heading h2,
   .agents-head h2,
-  .mobile-head h2,
-  .faq-heading h2 {
+  .mobile-head h2 {
     font-size: 38px;
     line-height: 1.06;
   }
@@ -11725,21 +11656,6 @@ h3 {
 
   .phone-stage {
     --phone-scale: 0.78;
-  }
-
-  .faq-section {
-    gap: 45px;
-    padding-block: 88px;
-  }
-
-  .faq-list summary {
-    min-height: 72px;
-    font-size: 16px;
-  }
-
-  .faq-list details p {
-    padding-right: 24px;
-    font-size: 14px;
   }
 
   .final-cta {

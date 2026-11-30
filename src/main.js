@@ -18,9 +18,11 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   ChevronsDownUp,
   ChevronsRight,
   ChevronsRightLeft,
+  CircleAlert,
   CircleDot,
   CircleCheck,
   CircleUser,
@@ -51,6 +53,7 @@ import {
   FileText,
   Folder,
   FolderOpen,
+  Gauge,
   GitBranch,
   GitCommitHorizontal,
   Github,
@@ -61,15 +64,18 @@ import {
   Globe2,
   Layers3,
   ListChecks,
+  ListFilter,
   LoaderCircle,
   Laptop,
   LockKeyhole,
   Maximize2,
+  Minimize2,
   Menu,
   Minus,
   Monitor,
   Map,
   MessageSquare,
+  MessageSquarePlus,
   Network,
   Pause,
   PanelLeft,
@@ -85,9 +91,12 @@ import {
   RefreshCw,
   Radio,
   RotateCcw,
+  Route,
   Search,
   ScanLine,
+  Server,
   Settings,
+  Share,
   ShieldCheck,
   ShieldAlert,
   Signal,
@@ -543,31 +552,74 @@ document.querySelector("#app").innerHTML = `
                           <span class="vx-strip-seg" data-seg="cache"><span class="vx-strip-dot">·</span><span data-strip-cache>12%</span></span>
                           <span class="vx-strip-seg" data-seg="rate"><span class="vx-strip-dot">·</span><span data-strip-rate>60.0 t/s</span></span>
                         </div>
-                        <div class="vx-composer">
+                        <div class="vx-composer is-slim" data-session-composer>
+                          <button class="vx-icon-btn is-md vx-composer-plus" type="button" aria-label="Add attachments"><i data-lucide="plus"></i></button>
                           <div class="vx-composer-input">
                             <span class="vx-composer-placeholder"><span class="vx-hint-overlay"><span class="vx-composer-hint" data-i18n="showcase.desktop.composer.placeholder">Type / for commands, @ for workspace files, $ for skills, ↑/↓ for history</span></span><span data-typed-text></span><span class="vx-caret-blink"></span></span>
-                            <span class="vx-composer-side">
-                              <button class="vx-icon-btn is-md" type="button" data-desktop-action="expand" aria-label="Expand input"><i data-lucide="maximize"></i></button>
-                              <button class="vx-icon-btn" type="button" aria-label="Schedule message…"><i data-lucide="clock"></i></button>
-                              <button class="vx-icon-btn is-lg" type="button" data-desktop-action="terminal" aria-label="Create Composer terminal"><i data-lucide="square-terminal"></i></button>
+                          </div>
+                          <div class="vx-composer-controls">
+                            <button class="vx-icon-btn is-sm vx-composer-expand" type="button" data-desktop-action="expand" aria-label="Expand input"><i class="is-expand" data-lucide="maximize-2"></i><i class="is-collapse" data-lucide="minimize-2"></i></button>
+                            <button class="vx-chip is-unified" type="button" data-runtime-choice="agent">
+                              <img class="vx-chip-logo" src=${openaiLight} alt="" />
+                              <span data-runtime-label>Agent account / gpt-6-astra</span>
+                              <span class="vx-chip-effort" data-i18n="showcase.desktop.composer.effortMax">Max</span>
+                              <i class="vx-chip-caret" data-lucide="chevron-down"></i>
+                            </button>
+                            <button class="vx-send-btn" type="button" data-desktop-action="send" aria-label="Send message"><i data-lucide="arrow-up"></i></button>
+                          </div>
+                        </div>
+                        <div class="vx-composer-meta">
+                          <span class="vx-composer-proj">
+                            <img src=${openaiLight} alt="" />
+                            <span>vibex</span>
+                          </span>
+                          <span class="vx-composer-meta-right">
+                            <button class="vx-icon-btn is-xs" type="button" aria-label="Schedule message…"><i data-lucide="clock"></i></button>
+                            <button class="vx-icon-btn is-xs" type="button" data-desktop-action="terminal" aria-label="Create Composer terminal"><i data-lucide="square-terminal"></i></button>
+                            <span class="vx-usage-hover-wrap" data-usage-hover-wrap>
+                              <button class="vx-token-btn" type="button" data-desktop-action="usage-hover" aria-label="Session usage & quota" aria-expanded="false"><span class="vx-token-ring"></span></button>
+                              <div class="vx-usage-hover" data-usage-hover hidden>
+                                <div class="vx-usage-hover-tabs">
+                                  <button class="is-active" type="button" data-uh-tab="session" data-i18n="showcase.desktop.usageHover.session">Session</button>
+                                  <button type="button" data-uh-tab="context" data-i18n="showcase.desktop.usageHover.contextMap">Context map</button>
+                                  <button type="button" data-uh-tab="quota" data-i18n="showcase.desktop.usageHover.quota">Quota</button>
+                                </div>
+                                <div class="vx-usage-hover-body" data-uh-page="session">
+                                  <div class="vx-uh-row"><span data-i18n="showcase.desktop.usageHover.contextWindow">Context window</span><strong>38% · 76.2k / 200k</strong></div>
+                                  <div class="vx-uh-bar"><span style="width:38%"></span></div>
+                                  <div class="vx-uh-grid">
+                                    <div><small data-i18n="showcase.desktop.usage.input">Input</small><b>48.4k</b></div>
+                                    <div><small data-i18n="showcase.desktop.usage.cacheRead">Cache read</small><b>23.3k</b></div>
+                                    <div><small data-i18n="showcase.desktop.usage.output">Output</small><b>4.5k</b></div>
+                                  </div>
+                                </div>
+                                <div class="vx-usage-hover-body" data-uh-page="context" hidden>
+                                  <div class="vx-uh-mapbar">
+                                    <i style="width:22%;background:#3b82f6"></i>
+                                    <i style="width:34%;background:#22c55e"></i>
+                                    <i style="width:28%;background:#a855f7"></i>
+                                    <i style="width:16%;background:#f59e0b"></i>
+                                  </div>
+                                  <div class="vx-uh-maprows">
+                                    <div><span><b style="background:#3b82f6"></b>System &amp; tools</span><strong>16.8k</strong></div>
+                                    <div><span><b style="background:#22c55e"></b>Workspace files</span><strong>25.9k</strong></div>
+                                    <div><span><b style="background:#a855f7"></b>Messages</span><strong>21.3k</strong></div>
+                                    <div><span><b style="background:#f59e0b"></b>Reasoning</span><strong>12.2k</strong></div>
+                                  </div>
+                                </div>
+                                <div class="vx-usage-hover-body" data-uh-page="quota" hidden>
+                                  <div class="vx-uh-qhead"><span>Codex · Pro</span><span class="vx-uh-live" data-i18n="showcase.desktop.usage.quotaLive">Live</span></div>
+                                  <div class="vx-uh-row"><span data-i18n="showcase.desktop.usage.quotaSession">5h window</span><strong>78%</strong></div>
+                                  <div class="vx-uh-bar is-ok"><span style="width:78%"></span></div>
+                                  <div class="vx-uh-row"><span data-i18n="showcase.desktop.usage.quotaWeekly">Weekly</span><strong>64%</strong></div>
+                                  <div class="vx-uh-bar is-ok"><span style="width:64%"></span></div>
+                                </div>
+                                <div class="vx-usage-hover-foot">
+                                  <button type="button" data-desktop-action="usage"><i data-lucide="chart-column"></i><span data-i18n="showcase.desktop.usageHover.openUsage">Open usage</span></button>
+                                </div>
+                              </div>
                             </span>
-                          </div>
-                          <div class="vx-composer-foot">
-                            <div class="vx-composer-left">
-                              <button class="vx-icon-btn is-md" type="button" aria-label="Add attachments"><i data-lucide="plus"></i></button>
-                              <button class="vx-chip" type="button" aria-label="Thinking depth: Max"><i class="is-effort" data-lucide="brain"></i><span>Max</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
-                              <button class="vx-chip" type="button" aria-label="Conversation mode: Full access"><i class="is-mode" data-lucide="shield-alert"></i><span>Full access</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
-                              <button class="vx-chip" type="button" aria-label="Selected runtime feature: Standard"><i class="is-feature" data-lucide="zap"></i><span>Standard</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
-                              <button class="vx-chip" type="button" aria-label="Selected runtime feature: Default"><i class="is-feature" data-lucide="zap"></i><span>Default</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
-                            </div>
-                            <div class="vx-composer-mid">
-                              <button class="vx-token-btn" type="button" aria-label="Open usage statistics"><span class="vx-token-ring"></span></button>
-                              <button class="vx-chip" type="button" data-runtime-choice="agent"><img class="vx-chip-logo" src=${openaiLight} alt="" /><span data-runtime-label>Agent account / gpt-6-astra</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
-                            </div>
-                            <div class="vx-composer-right">
-                              <button class="vx-send-btn" type="button" data-desktop-action="send" aria-label="Send message"><i data-lucide="arrow-up"></i></button>
-                            </div>
-                          </div>
+                          </span>
                         </div>
                       </div>
                     </section>
@@ -602,21 +654,39 @@ document.querySelector("#app").innerHTML = `
                           <div class="vx-home-foot">
                             <div class="vx-composer-left">
                               <button class="vx-icon-btn is-md" type="button" aria-label="Add attachments"><i data-lucide="plus"></i></button>
-                              <button class="vx-chip" type="button" aria-label="Thinking depth: Max"><i class="is-effort" data-lucide="brain"></i><span>Max</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
-                              <button class="vx-chip" type="button" aria-label="Conversation mode: Full access"><i class="is-mode" data-lucide="shield-alert"></i><span>Full access</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
-                              <button class="vx-chip" type="button" aria-label="Selected runtime feature: Standard"><i class="is-feature" data-lucide="zap"></i><span>Standard</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
-                              <button class="vx-chip" type="button" aria-label="Selected runtime feature: Default"><i class="is-feature" data-lucide="zap"></i><span>Default</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
                             </div>
                             <div class="vx-composer-right">
                               <div class="vx-picker">
-                                <button class="vx-chip" type="button" data-desktop-action="runtime-picker"><img class="vx-chip-logo" src=${openaiLight} alt="" /><span data-runtime-label>Agent account / gpt-6-astra</span><i class="vx-chip-caret" data-lucide="chevron-down"></i></button>
-                                <div class="vx-picker-menu" data-picker-menu hidden>
-                                  <div class="vx-picker-search"><i data-lucide="search"></i><span data-i18n="showcase.desktop.picker.search">Search providers and models</span></div>
-                                  <div class="vx-picker-group"><i data-lucide="user-round"></i><span data-i18n="showcase.desktop.picker.agentAccount">Agent account</span><small>1 model</small></div>
-                                  <button class="vx-picker-model is-selected" type="button" data-picker-model="agent"><i data-lucide="sparkles"></i><span>gpt-6-astra</span><i class="vx-picker-check" data-lucide="check"></i></button>
-                                  <div class="vx-picker-group" data-picker-group="astra" hidden><i data-lucide="database"></i><span>Astra</span><small>1 model</small></div>
-                                  <button class="vx-picker-model" type="button" data-picker-model="astra" data-picker-group="astra" hidden><i data-lucide="sparkles"></i><span>gpt-6-astra</span><i class="vx-picker-check" data-lucide="check"></i></button>
-                                  <div class="vx-picker-foot"><i data-lucide="settings"></i><span data-i18n="showcase.desktop.picker.configure">Configure Agent</span></div>
+                                <button class="vx-chip is-unified" type="button" data-desktop-action="runtime-picker">
+                                  <img class="vx-chip-logo" src=${openaiLight} alt="" />
+                                  <span data-runtime-label>Agent account / gpt-6-astra</span>
+                                  <span class="vx-chip-effort" data-i18n="showcase.desktop.composer.effortMax">Max</span>
+                                  <i class="vx-chip-caret" data-lucide="chevron-down"></i>
+                                </button>
+                                <div class="vx-picker-menu is-docked" data-picker-menu hidden>
+                                  <div class="vx-picker-col is-models">
+                                    <div class="vx-picker-search"><i data-lucide="search"></i><span data-i18n="showcase.desktop.picker.search">Search providers and models</span></div>
+                                    <div class="vx-picker-group"><i data-lucide="user-round"></i><span data-i18n="showcase.desktop.picker.agentAccount">Agent account</span><small>1 model</small></div>
+                                    <button class="vx-picker-model is-selected" type="button" data-picker-model="agent"><i data-lucide="sparkles"></i><span>gpt-6-astra</span><i class="vx-picker-check" data-lucide="check"></i></button>
+                                    <div class="vx-picker-group" data-picker-group="astra" hidden><i data-lucide="database"></i><span>Astra</span><small>1 model</small></div>
+                                    <button class="vx-picker-model" type="button" data-picker-model="astra" data-picker-group="astra" hidden><i data-lucide="sparkles"></i><span>gpt-6-astra</span><i class="vx-picker-check" data-lucide="check"></i></button>
+                                    <div class="vx-picker-foot"><i data-lucide="settings"></i><span data-i18n="showcase.desktop.picker.configure">Configure Agent</span></div>
+                                  </div>
+                                  <div class="vx-picker-col is-options">
+                                    <div class="vx-picker-opthead"><i data-lucide="sliders-horizontal"></i><span data-i18n="showcase.desktop.picker.runOptions">Run options</span></div>
+                                    <div class="vx-picker-optrow">
+                                      <small data-i18n="showcase.desktop.home.thinkingDepth">Thinking depth</small>
+                                      <span class="vx-picker-optval"><i class="is-effort" data-lucide="brain"></i><span data-i18n="showcase.desktop.composer.effortMax">Max</span></span>
+                                    </div>
+                                    <div class="vx-picker-optrow">
+                                      <small data-i18n="showcase.desktop.home.conversationMode">Conversation mode</small>
+                                      <span class="vx-picker-optval"><i class="is-mode" data-lucide="shield-alert"></i><span data-i18n="showcase.desktop.picker.modeFull">Full access</span></span>
+                                    </div>
+                                    <div class="vx-picker-optrow">
+                                      <small data-i18n="showcase.desktop.picker.features">Features</small>
+                                      <span class="vx-picker-optval"><i class="is-feature" data-lucide="zap"></i><span data-i18n="showcase.desktop.picker.standard">Standard</span></span>
+                                    </div>
+                                  </div>
                                 </div>
                               </div>
                               <button class="vx-send-btn is-lg" type="button" aria-label="Create session"><i data-lucide="arrow-up"></i></button>
@@ -635,6 +705,7 @@ document.querySelector("#app").innerHTML = `
                         <div class="vx-mgmt-side">
                           <div class="vx-mgmt-nav" role="tablist" aria-label="Config Center">
                             <button class="is-active" type="button" role="tab" data-mgmt-tab="agents"><i data-lucide="bot"></i><span data-i18n="showcase.desktop.mgmt.tabAgents">Agent</span></button>
+                            <button type="button" role="tab" data-mgmt-tab="providers"><i data-lucide="server"></i><span data-i18n="showcase.desktop.mgmt.tabProviders">Providers</span></button>
                             <button type="button" role="tab" data-mgmt-tab="mcp"><i data-lucide="network"></i><span data-i18n="showcase.desktop.mgmt.tabMcp">MCP</span></button>
                             <button type="button" role="tab" data-mgmt-tab="skills"><i data-lucide="book-open"></i><span data-i18n="showcase.desktop.mgmt.tabSkills">Skills</span></button>
                             <button type="button" role="tab" data-mgmt-tab="prompts"><i data-lucide="file-text"></i><span data-i18n="showcase.desktop.mgmt.tabPrompts">Prompt</span></button>
@@ -859,6 +930,51 @@ document.querySelector("#app").innerHTML = `
                               </div>
                             </div>
                           </div>
+                          <div class="vx-mgmt-sidebody" data-mgmt-sidebar="providers" hidden>
+                            <div class="vx-mgmt-search"><i data-lucide="search"></i><span data-i18n="showcase.desktop.mgmt.searchProviders">Search providers</span></div>
+                            <div class="vx-mgmt-prov-list">
+                              <button class="vx-mgmt-prov-row is-selected is-gateway" type="button" data-mgmt-prov-item="gateway">
+                                <span class="vx-mgmt-glyph"><i data-lucide="server"></i></span>
+                                <span class="vx-mgmt-prov-col">
+                                  <span class="vx-mgmt-prov-top">
+                                    <strong data-i18n="showcase.desktop.mgmt.gatewayTitle">Local Gateway</strong>
+                                    <span class="vx-mgmt-gw-pill"><i class="vx-gw-dot"></i><span data-i18n="showcase.desktop.mgmt.gatewayRunning">Running</span></span>
+                                  </span>
+                                  <small>127.0.0.1:4128 · 3 agents</small>
+                                </span>
+                              </button>
+                              <div class="vx-mgmt-reshead"><span data-i18n="showcase.desktop.mgmt.sharedProviders">Shared Providers</span><span class="vx-mgmt-rescount">3</span></div>
+                              <button class="vx-mgmt-prov-row" type="button" data-mgmt-prov-item="openai">
+                                <span class="vx-mgmt-glyph"><img src=${openaiLight} alt="" /></span>
+                                <span class="vx-mgmt-prov-col">
+                                  <span class="vx-mgmt-prov-top"><strong>OpenAI</strong><span class="vx-mgmt-bound-marks"><img src=${openaiLight} alt="" /><img src=${opencode} alt="" /></span></span>
+                                  <small>api.openai.com · 4 models</small>
+                                </span>
+                              </button>
+                              <button class="vx-mgmt-prov-row" type="button" data-mgmt-prov-item="anthropic">
+                                <span class="vx-mgmt-glyph"><img src=${claude} alt="" /></span>
+                                <span class="vx-mgmt-prov-col">
+                                  <span class="vx-mgmt-prov-top"><strong>Anthropic</strong><span class="vx-mgmt-bound-marks"><img src=${claude} alt="" /></span></span>
+                                  <small>api.anthropic.com · 3 models</small>
+                                </span>
+                              </button>
+                              <button class="vx-mgmt-prov-row" type="button" data-mgmt-prov-item="openrouter">
+                                <span class="vx-mgmt-glyph"><i data-lucide="globe-2"></i></span>
+                                <span class="vx-mgmt-prov-col">
+                                  <span class="vx-mgmt-prov-top"><strong>OpenRouter</strong><span class="vx-mgmt-bound-marks"><img src=${openaiLight} alt="" /><img src=${claude} alt="" /><img src=${piLight} alt="" /></span></span>
+                                  <small>openrouter.ai · 8 models</small>
+                                </span>
+                              </button>
+                              <div class="vx-mgmt-reshead"><span data-i18n="showcase.desktop.mgmt.routeGroups">Route groups</span><span class="vx-mgmt-rescount">1</span></div>
+                              <button class="vx-mgmt-prov-row" type="button" data-mgmt-prov-item="route-default">
+                                <span class="vx-mgmt-glyph"><i data-lucide="route"></i></span>
+                                <span class="vx-mgmt-prov-col">
+                                  <span class="vx-mgmt-prov-top"><strong>Default coding</strong><span class="vx-mgmt-pill is-default" data-i18n="showcase.desktop.mgmt.routePrimary">Primary route</span></span>
+                                  <small>OpenAI → Anthropic · Fallback</small>
+                                </span>
+                              </button>
+                            </div>
+                          </div>
                           <div class="vx-mgmt-sidebody" data-mgmt-sidebar="mcp" hidden>
                             <button class="vx-mgmt-import" type="button"><i data-lucide="import"></i><span data-i18n="showcase.desktop.mgmt.importMcp">Import Existing MCP</span></button>
                             <div class="vx-mgmt-search"><i data-lucide="search"></i><span data-i18n="showcase.desktop.mgmt.searchMcp">Search MCP</span></div>
@@ -979,6 +1095,78 @@ document.querySelector("#app").innerHTML = `
                             <div class="vx-mgmt-upgrading" data-mgmt-upgrading hidden>
                               <span class="vx-mgmt-upglyph"><i data-lucide="loader-circle"></i></span>
                               <div><strong data-i18n="showcase.desktop.mgmt.upgradingTitle">Upgrading Agent</strong><small data-i18n="showcase.desktop.mgmt.upgradingDesc">The verified runtime is being prepared before the new version is enabled.</small></div>
+                            </div>
+                          </div>
+                          <div class="vx-mgmt-pane" data-mgmt-pane="providers" hidden>
+                            <div class="vx-mgmt-prov-view" data-mgmt-prov-view="gateway">
+                              <div class="vx-mgmt-headrow">
+                                <span class="vx-mgmt-glyph is-lg"><i data-lucide="server"></i></span>
+                                <div><strong data-i18n="showcase.desktop.mgmt.gatewayTitle">Local Gateway</strong><small data-i18n="showcase.desktop.mgmt.gatewayDesc">Expose shared providers and route groups over one local OpenAI-compatible endpoint</small></div>
+                                <span class="vx-mgmt-gw-pill is-lg"><i class="vx-gw-dot"></i><span data-i18n="showcase.desktop.mgmt.gatewayRunning">Running</span></span>
+                              </div>
+                              <div class="vx-mgmt-gw-tabs">
+                                <button class="is-active" type="button" data-gw-tab="overview" data-i18n="showcase.desktop.mgmt.gatewayOverview">Overview</button>
+                                <button type="button" data-gw-tab="routing" data-i18n="showcase.desktop.mgmt.gatewayRouting">Routing</button>
+                                <button type="button" data-gw-tab="keys" data-i18n="showcase.desktop.mgmt.gatewayKeys">Keys</button>
+                              </div>
+                              <div class="vx-mgmt-gw-page" data-gw-page="overview">
+                                <div class="vx-mgmt-card">
+                                  <div class="vx-mgmt-cardhead">
+                                    <span class="vx-mgmt-iconbox"><i data-lucide="globe"></i></span>
+                                    <div><strong data-i18n="showcase.desktop.mgmt.listenAddr">Listen address</strong><small>http://127.0.0.1:4128/v1</small></div>
+                                    <span class="vx-mgmt-tag">OpenAI · Anthropic</span>
+                                  </div>
+                                  <div class="vx-mgmt-gw-grid">
+                                    <div class="vx-mgmt-gw-stat"><small data-i18n="showcase.desktop.mgmt.sharedProviders">Shared Providers</small><strong>3</strong></div>
+                                    <div class="vx-mgmt-gw-stat"><small data-i18n="showcase.desktop.mgmt.routeGroups">Route groups</small><strong>1</strong></div>
+                                    <div class="vx-mgmt-gw-stat"><small data-i18n="showcase.desktop.mgmt.boundAgents">Bound agents</small><strong>3</strong></div>
+                                  </div>
+                                </div>
+                                <div class="vx-mgmt-card">
+                                  <div class="vx-mgmt-cardhead">
+                                    <span class="vx-mgmt-iconbox"><i data-lucide="bot"></i></span>
+                                    <div><strong data-i18n="showcase.desktop.mgmt.boundAgents">Bound agents</strong><small>Codex · Claude Code · OpenCode</small></div>
+                                  </div>
+                                  <div class="vx-mgmt-bound-list">
+                                    <span class="vx-mgmt-bound-chip"><img src=${openaiLight} alt="" /><span>Codex</span><em>Default coding</em></span>
+                                    <span class="vx-mgmt-bound-chip"><img src=${claude} alt="" /><span>Claude Code</span><em>Anthropic</em></span>
+                                    <span class="vx-mgmt-bound-chip"><img src=${opencode} alt="" /><span>OpenCode</span><em>OpenAI</em></span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="vx-mgmt-gw-page" data-gw-page="routing" hidden>
+                                <div class="vx-mgmt-card">
+                                  <div class="vx-mgmt-cardhead">
+                                    <span class="vx-mgmt-iconbox"><i data-lucide="route"></i></span>
+                                    <div><strong>Default coding</strong><small>gpt-6-astra → claude-sonnet-4.5</small></div>
+                                    <span class="vx-mgmt-pill is-default" data-i18n="showcase.desktop.mgmt.routePrimary">Primary route</span>
+                                  </div>
+                                  <div class="vx-mgmt-status">Automatic failover across OpenAI, Anthropic and OpenRouter with per-model alias mapping.</div>
+                                </div>
+                              </div>
+                              <div class="vx-mgmt-gw-page" data-gw-page="keys" hidden>
+                                <div class="vx-mgmt-card">
+                                  <div class="vx-mgmt-cardhead">
+                                    <span class="vx-mgmt-iconbox"><i data-lucide="key-round"></i></span>
+                                    <div><strong>Local client keys</strong><small>vbx_gw_••••••••8f2c · Loopback only</small></div>
+                                  </div>
+                                  <div class="vx-mgmt-status">Scoped to 127.0.0.1. External tools can call the gateway without exposing upstream provider keys.</div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="vx-mgmt-prov-view" data-mgmt-prov-view="provider" hidden>
+                              <div class="vx-mgmt-headrow">
+                                <span class="vx-mgmt-glyph is-lg" data-prov-detail-glyph><img src=${openaiLight} alt="" /></span>
+                                <div><strong data-prov-detail-name>OpenAI</strong><small data-prov-detail-url>https://api.openai.com/v1</small></div>
+                                <span class="vx-mgmt-pill" data-i18n="showcase.desktop.mgmt.available">Available</span>
+                              </div>
+                              <div class="vx-mgmt-card">
+                                <div class="vx-mgmt-cardhead">
+                                  <span class="vx-mgmt-iconbox"><i data-lucide="sparkles"></i></span>
+                                  <div><strong data-i18n="showcase.desktop.mgmt.models">Models</strong><small data-prov-detail-models>gpt-6-astra · gpt-5.1 · gpt-5-mini · o3</small></div>
+                                </div>
+                                <div class="vx-mgmt-status" data-prov-detail-note>Shared credentials managed once and bound directly to enabled Agents or routed through Local Gateway.</div>
+                              </div>
                             </div>
                           </div>
                           <div class="vx-mgmt-pane" data-mgmt-pane="mcp" hidden>
@@ -1166,6 +1354,145 @@ document.querySelector("#app").innerHTML = `
                                 <div class="vx-usage-modelrow"><span class="vx-usage-modelname">gpt-6-astra</span><div class="vx-usage-modelbar"><span style="width:88%"></span></div><b>7.92B</b></div>
                                 <div class="vx-usage-modelrow"><span class="vx-usage-modelname">gpt-5.1</span><div class="vx-usage-modelbar"><span style="width:24%"></span></div><b>2.86B</b></div>
                                 <div class="vx-usage-modelrow"><span class="vx-usage-modelname">gpt-5-mini</span><div class="vx-usage-modelbar"><span style="width:11%"></span></div><b>1.70B</b></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="vx-usage-insights">
+                            <div class="vx-usage-card vx-usage-comp">
+                              <div class="vx-usage-cardhead">
+                                <strong data-i18n="showcase.desktop.usage.composition">Token composition</strong>
+                                <span class="vx-usage-pill"><span data-i18n="showcase.desktop.usage.cacheHit">Cache hit</span> <b data-comp-hit>62%</b></span>
+                              </div>
+                              <div class="vx-usage-compbar" data-comp-bar>
+                                <span data-comp-seg="uncached" style="width:36%;background:#3b82f6"></span>
+                                <span data-comp-seg="cacheRead" style="width:34%;background:#00c950"></span>
+                                <span data-comp-seg="cacheWrite" style="width:11%;background:#14b8a6"></span>
+                                <span data-comp-seg="output" style="width:13%;background:#a855f7"></span>
+                                <span data-comp-seg="thought" style="width:6%;background:#f59e0b"></span>
+                              </div>
+                              <div class="vx-usage-comprows">
+                                <div class="vx-usage-comprow"><span class="vx-usage-complabel"><i style="background:#3b82f6"></i><span data-i18n="showcase.desktop.usage.uncachedInput">Uncached input</span></span><strong data-comp-val="uncached">20.12B</strong><small data-comp-pct="uncached">36%</small></div>
+                                <div class="vx-usage-comprow"><span class="vx-usage-complabel"><i style="background:#00c950"></i><span data-i18n="showcase.desktop.usage.cacheRead">Cache read</span></span><strong data-comp-val="cacheRead">18.76B</strong><small data-comp-pct="cacheRead">34%</small></div>
+                                <div class="vx-usage-comprow"><span class="vx-usage-complabel"><i style="background:#14b8a6"></i><span data-i18n="showcase.desktop.usage.cacheWrite">Cache write</span></span><strong data-comp-val="cacheWrite">6.18B</strong><small data-comp-pct="cacheWrite">11%</small></div>
+                                <div class="vx-usage-comprow"><span class="vx-usage-complabel"><i style="background:#a855f7"></i><span data-i18n="showcase.desktop.usage.output">Output</span></span><strong data-comp-val="output">6.93B</strong><small data-comp-pct="output">13%</small></div>
+                                <div class="vx-usage-comprow"><span class="vx-usage-complabel"><i style="background:#f59e0b"></i><span data-i18n="showcase.desktop.usage.thought">Thought</span></span><strong data-comp-val="thought">3.27B</strong><small data-comp-pct="thought">6%</small></div>
+                              </div>
+                            </div>
+                            <div class="vx-usage-card vx-usage-ranked">
+                              <div class="vx-usage-cardhead">
+                                <strong data-i18n="showcase.desktop.usage.rankedTitle">Breakdown</strong>
+                                <div class="vx-usage-seg is-compact" data-ranked-seg>
+                                  <button class="is-active" type="button" data-ranked-tab="models" data-i18n="showcase.desktop.usage.rankedModels">Models</button>
+                                  <button type="button" data-ranked-tab="agents" data-i18n="showcase.desktop.usage.rankedAgents">Agents</button>
+                                  <button type="button" data-ranked-tab="projects" data-i18n="showcase.desktop.usage.rankedProjects">Projects</button>
+                                  <button type="button" data-ranked-tab="sessions" data-i18n="showcase.desktop.usage.rankedSessions">Sessions</button>
+                                </div>
+                              </div>
+                              <div class="vx-usage-rankedlist" data-ranked-page="models">
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">gpt-6-astra</span><div class="vx-usage-modelbar"><span style="width:86%"></span></div><b>24.18B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">claude-sonnet-4.5</span><div class="vx-usage-modelbar"><span style="width:62%"></span></div><b>16.64B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">gemini-2.5-pro</span><div class="vx-usage-modelbar"><span style="width:36%"></span></div><b>9.72B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">gpt-5.1</span><div class="vx-usage-modelbar"><span style="width:18%"></span></div><b>4.72B</b></div>
+                              </div>
+                              <div class="vx-usage-rankedlist" data-ranked-page="agents" hidden>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">Claude Code</span><div class="vx-usage-modelbar"><span style="width:88%"></span></div><b>29.49B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">Codex</span><div class="vx-usage-modelbar"><span style="width:44%"></span></div><b>12.48B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">Gemini CLI</span><div class="vx-usage-modelbar"><span style="width:36%"></span></div><b>10.83B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">GitHub Copilot</span><div class="vx-usage-modelbar"><span style="width:20%"></span></div><b>5.82B</b></div>
+                              </div>
+                              <div class="vx-usage-rankedlist" data-ranked-page="projects" hidden>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">vibex</span><div class="vx-usage-modelbar"><span style="width:92%"></span></div><b>34.10B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">vibex-mobile</span><div class="vx-usage-modelbar"><span style="width:42%"></span></div><b>12.84B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">vibex-site</span><div class="vx-usage-modelbar"><span style="width:18%"></span></div><b>5.12B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">vibex-docs</span><div class="vx-usage-modelbar"><span style="width:11%"></span></div><b>3.20B</b></div>
+                              </div>
+                              <div class="vx-usage-rankedlist" data-ranked-page="sessions" hidden>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">Refactor session timeline</span><div class="vx-usage-modelbar"><span style="width:84%"></span></div><b>4.92B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">Worktree merge handoff</span><div class="vx-usage-modelbar"><span style="width:66%"></span></div><b>3.84B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">Mobile UI rewrite</span><div class="vx-usage-modelbar"><span style="width:52%"></span></div><b>3.08B</b></div>
+                                <div class="vx-usage-modelrow"><span class="vx-usage-modelname">Local Gateway routing</span><div class="vx-usage-modelbar"><span style="width:34%"></span></div><b>2.14B</b></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="vx-usage-quotas">
+                            <div class="vx-usage-qhead">
+                              <span class="vx-usage-qtitle">
+                                <i data-lucide="gauge"></i>
+                                <strong data-i18n="showcase.desktop.usage.quotasTitle">Subscription accounts &amp; quotas</strong>
+                                <span class="vx-usage-pill is-live" data-i18n="showcase.desktop.usage.quotasActivePill">3 active</span>
+                              </span>
+                              <div class="vx-usage-seg is-compact" data-quota-seg>
+                                <button class="is-active" type="button" data-quota-scope="active" data-i18n="showcase.desktop.usage.quotasActive">Active</button>
+                                <button type="button" data-quota-scope="all" data-i18n="showcase.desktop.usage.quotasAll">All (5)</button>
+                              </div>
+                            </div>
+                            <div class="vx-usage-qgrid">
+                              <div class="vx-usage-qcard">
+                                <div class="vx-usage-qcard-head">
+                                  <span class="vx-usage-qmark"><img src=${openaiLight} alt="" /></span>
+                                  <div><strong>Codex</strong><small>Pro</small></div>
+                                  <span class="vx-usage-qlive"><i class="vx-gw-dot"></i><span data-i18n="showcase.desktop.usage.quotaLive">Live</span></span>
+                                </div>
+                                <div class="vx-usage-qmeter">
+                                  <div class="vx-usage-qmrow"><span data-i18n="showcase.desktop.usage.quotaSession">5h window</span><b>78%</b></div>
+                                  <div class="vx-usage-qbar"><span style="width:78%"></span></div>
+                                </div>
+                                <div class="vx-usage-qmeter">
+                                  <div class="vx-usage-qmrow"><span data-i18n="showcase.desktop.usage.quotaWeekly">Weekly</span><b>64%</b></div>
+                                  <div class="vx-usage-qbar"><span style="width:64%"></span></div>
+                                </div>
+                              </div>
+                              <div class="vx-usage-qcard">
+                                <div class="vx-usage-qcard-head">
+                                  <span class="vx-usage-qmark"><img src=${claude} alt="" /></span>
+                                  <div><strong>Claude Code</strong><small>Max</small></div>
+                                  <span class="vx-usage-qlive"><i class="vx-gw-dot"></i><span data-i18n="showcase.desktop.usage.quotaLive">Live</span></span>
+                                </div>
+                                <div class="vx-usage-qmeter">
+                                  <div class="vx-usage-qmrow"><span data-i18n="showcase.desktop.usage.quotaSession">5h window</span><b>84%</b></div>
+                                  <div class="vx-usage-qbar"><span style="width:84%"></span></div>
+                                </div>
+                                <div class="vx-usage-qmeter">
+                                  <div class="vx-usage-qmrow"><span data-i18n="showcase.desktop.usage.quotaWeekly">Weekly</span><b>71%</b></div>
+                                  <div class="vx-usage-qbar"><span style="width:71%"></span></div>
+                                </div>
+                              </div>
+                              <div class="vx-usage-qcard">
+                                <div class="vx-usage-qcard-head">
+                                  <span class="vx-usage-qmark"><img src=${antigravity} alt="" /></span>
+                                  <div><strong>Google Antigravity</strong><small>AI Ultra</small></div>
+                                  <span class="vx-usage-qlive"><i class="vx-gw-dot"></i><span data-i18n="showcase.desktop.usage.quotaLive">Live</span></span>
+                                </div>
+                                <div class="vx-usage-qmeter">
+                                  <div class="vx-usage-qmrow"><span data-i18n="showcase.desktop.usage.quotaSession">5h window</span><b>92%</b></div>
+                                  <div class="vx-usage-qbar"><span style="width:92%"></span></div>
+                                </div>
+                                <div class="vx-usage-qmeter">
+                                  <div class="vx-usage-qmrow"><span data-i18n="showcase.desktop.usage.quotaWeekly">Weekly</span><b>88%</b></div>
+                                  <div class="vx-usage-qbar"><span style="width:88%"></span></div>
+                                </div>
+                              </div>
+                              <div class="vx-usage-qcard" data-quota-extra hidden>
+                                <div class="vx-usage-qcard-head">
+                                  <span class="vx-usage-qmark"><img src=${copilotLight} alt="" /></span>
+                                  <div><strong>GitHub Copilot</strong><small>Pro+</small></div>
+                                  <span class="vx-usage-qlive is-muted">91%</span>
+                                </div>
+                                <div class="vx-usage-qmeter">
+                                  <div class="vx-usage-qmrow"><span data-i18n="showcase.desktop.usage.quotaWeekly">Weekly</span><b>91%</b></div>
+                                  <div class="vx-usage-qbar"><span style="width:91%"></span></div>
+                                </div>
+                              </div>
+                              <div class="vx-usage-qcard" data-quota-extra hidden>
+                                <div class="vx-usage-qcard-head">
+                                  <span class="vx-usage-qmark"><img src=${gemini} alt="" /></span>
+                                  <div><strong>Gemini CLI</strong><small>Code Assist</small></div>
+                                  <span class="vx-usage-qlive is-muted">96%</span>
+                                </div>
+                                <div class="vx-usage-qmeter">
+                                  <div class="vx-usage-qmrow"><span data-i18n="showcase.desktop.usage.quotaSession">5h window</span><b>96%</b></div>
+                                  <div class="vx-usage-qbar"><span style="width:96%"></span></div>
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -1463,40 +1790,30 @@ document.querySelector("#app").innerHTML = `
                   <div class="vx-pairing-card" role="dialog" aria-modal="true">
                     <button class="vx-icon-btn is-sm vx-pairing-close" type="button" data-pairing-close aria-label="Close dialog"><i data-lucide="x"></i></button>
 
-                    <div class="vx-pairing-page" data-pairing-page="setup">
+                    <div class="vx-pairing-top" data-pairing-top>
                       <div class="vx-pairing-hero">
-                        <span class="vx-pairing-hero-tile"><i data-lucide="square-terminal"></i></span>
+                        <span class="vx-pairing-hero-tile"><i data-lucide="smartphone"></i></span>
                         <span class="vx-pairing-hero-text">
                           <strong data-i18n="showcase.desktop.pairing.title">Connect a mobile device</strong>
                           <small data-i18n="showcase.desktop.pairing.subtitle">Pair this computer with the Vibex mobile app</small>
                         </span>
                         <span class="vx-pairing-pill is-warning" data-pairing-hero-status data-i18n="showcase.desktop.pairing.heroChecking">Checking…</span>
                       </div>
+                      <div class="vx-pairing-mode-tabs" data-pairing-mode-tabs>
+                        <button class="is-active" type="button" data-pairing-mode="setup" data-i18n="showcase.desktop.pairing.tabPair">Pair</button>
+                        <button type="button" data-pairing-mode="devices" data-i18n="showcase.desktop.pairing.tabDevices">Paired devices (1)</button>
+                      </div>
+                    </div>
 
+                    <div class="vx-pairing-page" data-pairing-page="setup">
                       <div class="vx-pairing-list">
-                        <div class="vx-pairing-row is-selected" data-pairing-row="tailscale" role="button" tabindex="0">
+                        <div class="vx-pairing-row is-selected" data-pairing-row="official" role="button" tabindex="0">
                           <span class="vx-pairing-radio" aria-hidden="true"></span>
                           <span class="vx-pairing-row-text">
-                            <span class="vx-pairing-row-name">Tailscale Serve<span class="vx-pairing-pill is-primary" data-i18n="showcase.desktop.pairing.recommended">Recommended</span></span>
-                            <span class="vx-pairing-row-desc" data-i18n="showcase.desktop.pairing.tailscaleDesc">Private remote access through your Tailnet</span>
+                            <span class="vx-pairing-row-name"><span data-i18n="showcase.desktop.pairing.officialName">Official relay</span><span class="vx-pairing-pill is-primary" data-i18n="showcase.desktop.pairing.recommended">Recommended</span></span>
+                            <span class="vx-pairing-row-desc" data-i18n="showcase.desktop.pairing.officialDesc">Pair through the relay built into Vibex</span>
                           </span>
-                          <span class="vx-pairing-pill is-warning" data-pairing-status="tailscale" data-i18n="showcase.desktop.pairing.checking">Checking</span>
-                        </div>
-                        <div class="vx-pairing-row" data-pairing-row="direct" role="button" tabindex="0">
-                          <span class="vx-pairing-radio" aria-hidden="true"></span>
-                          <span class="vx-pairing-row-text">
-                            <span class="vx-pairing-row-name" data-i18n="showcase.desktop.pairing.directName">Direct HTTPS</span>
-                            <span class="vx-pairing-row-desc" data-i18n="showcase.desktop.pairing.directDesc">Connect through an operator-managed HTTPS endpoint</span>
-                          </span>
-                          <span class="vx-pairing-pill is-muted" data-pairing-status="direct" data-i18n="showcase.desktop.pairing.off">Off</span>
-                        </div>
-                        <div class="vx-pairing-row" data-pairing-row="relay" role="button" tabindex="0">
-                          <span class="vx-pairing-radio" aria-hidden="true"></span>
-                          <span class="vx-pairing-row-text">
-                            <span class="vx-pairing-row-name" data-i18n="showcase.desktop.pairing.relayName">Self-hosted Relay</span>
-                            <span class="vx-pairing-row-desc" data-i18n="showcase.desktop.pairing.relayDesc">Connect through a self-hosted encrypted relay</span>
-                          </span>
-                          <span class="vx-pairing-pill is-muted" data-pairing-status="relay" data-i18n="showcase.desktop.pairing.off">Off</span>
+                          <span class="vx-pairing-pill is-warning" data-pairing-status="official" data-i18n="showcase.desktop.pairing.checking">Checking</span>
                         </div>
                         <div class="vx-pairing-row" data-pairing-row="lan" role="button" tabindex="0">
                           <span class="vx-pairing-radio" aria-hidden="true"></span>
@@ -1506,13 +1823,72 @@ document.querySelector("#app").innerHTML = `
                           </span>
                           <span class="vx-pairing-pill is-muted" data-pairing-status="lan" data-i18n="showcase.desktop.pairing.onDemand">On demand</span>
                         </div>
+                        <div class="vx-pairing-row" data-pairing-row="tailscale" role="button" tabindex="0">
+                          <span class="vx-pairing-radio" aria-hidden="true"></span>
+                          <span class="vx-pairing-row-text">
+                            <span class="vx-pairing-row-name">Tailscale Serve</span>
+                            <span class="vx-pairing-row-desc" data-i18n="showcase.desktop.pairing.tailscaleDesc">Private remote access through your Tailnet</span>
+                          </span>
+                          <span class="vx-pairing-pill is-muted" data-pairing-status="tailscale" data-i18n="showcase.desktop.pairing.off">Off</span>
+                        </div>
                       </div>
 
-                      <div class="vx-pairing-detail" data-pairing-detail="tailscale">
+                      <div class="vx-pairing-other">
+                        <button class="vx-pairing-other-toggle" type="button" data-pairing-advanced-toggle aria-expanded="false">
+                          <span data-i18n="showcase.desktop.pairing.otherWays">Other ways to connect</span>
+                          <i class="is-closed" data-lucide="chevron-down"></i>
+                          <i class="is-open" data-lucide="chevron-up"></i>
+                        </button>
+                        <div class="vx-pairing-list is-advanced" data-pairing-advanced hidden>
+                          <div class="vx-pairing-row" data-pairing-row="direct" role="button" tabindex="0">
+                            <span class="vx-pairing-radio" aria-hidden="true"></span>
+                            <span class="vx-pairing-row-text">
+                              <span class="vx-pairing-row-name" data-i18n="showcase.desktop.pairing.directName">Direct HTTPS</span>
+                              <span class="vx-pairing-row-desc" data-i18n="showcase.desktop.pairing.directDesc">Connect through an operator-managed HTTPS endpoint</span>
+                            </span>
+                            <span class="vx-pairing-pill is-muted" data-pairing-status="direct" data-i18n="showcase.desktop.pairing.off">Off</span>
+                          </div>
+                          <div class="vx-pairing-row" data-pairing-row="relay" role="button" tabindex="0">
+                            <span class="vx-pairing-radio" aria-hidden="true"></span>
+                            <span class="vx-pairing-row-text">
+                              <span class="vx-pairing-row-name" data-i18n="showcase.desktop.pairing.relayName">Self-hosted Relay</span>
+                              <span class="vx-pairing-row-desc" data-i18n="showcase.desktop.pairing.relayDesc">Connect through a self-hosted encrypted relay</span>
+                            </span>
+                            <span class="vx-pairing-pill is-muted" data-pairing-status="relay" data-i18n="showcase.desktop.pairing.off">Off</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="vx-pairing-detail" data-pairing-detail="official">
+                        <div class="vx-pairing-detail-head">
+                          <span class="vx-pairing-tile"><i data-lucide="building-2"></i></span>
+                          <strong data-i18n="showcase.desktop.pairing.officialName">Official relay</strong>
+                          <span class="vx-pairing-pill is-warning" data-pairing-detail-status="official" data-i18n="showcase.desktop.pairing.checking">Checking</span>
+                          <span class="vx-pairing-detail-desc" data-i18n="showcase.desktop.pairing.officialDesc">Pair through the relay built into Vibex</span>
+                        </div>
+                      </div>
+                      <div class="vx-pairing-detail" data-pairing-detail="lan" hidden>
+                        <div class="vx-pairing-detail-head">
+                          <span class="vx-pairing-tile"><i data-lucide="map"></i></span>
+                          <strong data-i18n="showcase.desktop.pairing.lanName">Local network pairing</strong>
+                          <span class="vx-pairing-pill is-muted" data-pairing-detail-status="lan" data-i18n="showcase.desktop.pairing.onDemand">On demand</span>
+                          <span class="vx-pairing-detail-desc" data-i18n="showcase.desktop.pairing.lanDesc">Discover this computer on the same network</span>
+                        </div>
+                        <div class="vx-pairing-perm">
+                          <div class="vx-pairing-perm-head"><span data-i18n="showcase.desktop.pairing.permLabel">Device permission</span><small data-pairing-perm-desc>View only</small></div>
+                          <div class="vx-pairing-seg" data-pairing-perm-seg>
+                            <button class="is-active" type="button" data-pairing-perm-opt="readOnly"><span data-i18n="showcase.desktop.pairing.permReadOnly">Read only</span></button>
+                            <button type="button" data-pairing-perm-opt="approveOnly"><span data-i18n="showcase.desktop.pairing.permApproveOnly">Approve only</span></button>
+                            <button type="button" data-pairing-perm-opt="fullControl"><span data-i18n="showcase.desktop.pairing.permFullControl">Full control</span></button>
+                          </div>
+                        </div>
+                        <button class="vx-pairing-btn is-primary is-block" type="button" data-pairing-lan-start><i data-lucide="play"></i><span data-i18n="showcase.desktop.pairing.startLocal">Start local pairing</span></button>
+                      </div>
+                      <div class="vx-pairing-detail" data-pairing-detail="tailscale" hidden>
                         <div class="vx-pairing-detail-head">
                           <span class="vx-pairing-tile"><i data-lucide="network"></i></span>
                           <strong>Tailscale Serve</strong>
-                          <span class="vx-pairing-pill is-warning" data-pairing-detail-status="tailscale" data-i18n="showcase.desktop.pairing.checking">Checking</span>
+                          <span class="vx-pairing-pill is-muted" data-pairing-detail-status="tailscale" data-i18n="showcase.desktop.pairing.off">Off</span>
                           <span class="vx-pairing-detail-desc" data-i18n="showcase.desktop.pairing.tailscaleDesc">Private remote access through your Tailnet</span>
                         </div>
                         <span class="vx-pairing-origin" data-pairing-origin hidden>https://vibex.tail123456.ts.net:8444</span>
@@ -1543,23 +1919,6 @@ document.querySelector("#app").innerHTML = `
                         </div>
                         <button class="vx-pairing-btn is-sm" type="button" data-pairing-enable="relay"><i data-lucide="play"></i><span data-i18n="showcase.desktop.pairing.enable">Enable</span></button>
                       </div>
-                      <div class="vx-pairing-detail" data-pairing-detail="lan" hidden>
-                        <div class="vx-pairing-detail-head">
-                          <span class="vx-pairing-tile"><i data-lucide="map"></i></span>
-                          <strong data-i18n="showcase.desktop.pairing.lanName">Local network pairing</strong>
-                          <span class="vx-pairing-pill is-muted" data-pairing-detail-status="lan" data-i18n="showcase.desktop.pairing.onDemand">On demand</span>
-                          <span class="vx-pairing-detail-desc" data-i18n="showcase.desktop.pairing.lanDesc">Discover this computer on the same network</span>
-                        </div>
-                        <div class="vx-pairing-perm">
-                          <div class="vx-pairing-perm-head"><span data-i18n="showcase.desktop.pairing.permLabel">Device permission</span><small data-pairing-perm-desc>View only</small></div>
-                          <div class="vx-pairing-seg" data-pairing-perm-seg>
-                            <button class="is-active" type="button" data-pairing-perm-opt="readOnly"><span data-i18n="showcase.desktop.pairing.permReadOnly">Read only</span></button>
-                            <button type="button" data-pairing-perm-opt="approveOnly"><span data-i18n="showcase.desktop.pairing.permApproveOnly">Approve only</span></button>
-                            <button type="button" data-pairing-perm-opt="fullControl"><span data-i18n="showcase.desktop.pairing.permFullControl">Full control</span></button>
-                          </div>
-                        </div>
-                        <button class="vx-pairing-btn is-primary is-block" type="button" data-pairing-lan-start><i data-lucide="play"></i><span data-i18n="showcase.desktop.pairing.startLocal">Start local pairing</span></button>
-                      </div>
 
                       <div class="vx-pairing-footer">
                         <div class="vx-pairing-perm">
@@ -1572,6 +1931,25 @@ document.querySelector("#app").innerHTML = `
                         </div>
                         <button class="vx-pairing-btn is-primary is-block" type="button" data-pairing-generate disabled><i data-lucide="square-terminal"></i><span data-i18n="showcase.desktop.pairing.generateQr">Generate pairing QR code</span></button>
                         <div class="vx-pairing-foot-hint" data-pairing-route-hint><i data-lucide="info"></i><span data-i18n="showcase.desktop.pairing.noRoute">No validated remote entry is online</span></div>
+                      </div>
+                    </div>
+
+                    <div class="vx-pairing-page" data-pairing-page="devices" hidden>
+                      <div class="vx-pairing-dev-summary" data-i18n="showcase.desktop.pairing.devicesSummary">1 paired device · end-to-end encrypted</div>
+                      <div class="vx-pairing-dev-card">
+                        <span class="vx-pairing-tile is-lg"><i data-lucide="smartphone"></i></span>
+                        <div class="vx-pairing-dev-main">
+                          <div class="vx-pairing-dev-head">
+                            <strong>iPhone 16 Pro</strong>
+                            <span class="vx-pairing-pill is-success" data-i18n="showcase.desktop.pairing.activeNow">Connected</span>
+                          </div>
+                          <div class="vx-pairing-dev-meta">
+                            <span data-i18n="showcase.desktop.pairing.officialName">Official relay</span>
+                            <span>·</span>
+                            <span data-i18n="showcase.desktop.pairing.permFullControl">Full control</span>
+                          </div>
+                        </div>
+                        <button class="vx-pairing-btn is-sm" type="button" data-i18n="showcase.desktop.pairing.revoke">Revoke</button>
                       </div>
                     </div>
 
@@ -1603,9 +1981,9 @@ document.querySelector("#app").innerHTML = `
                           <div class="vx-pairing-entry">
                             <span class="vx-pairing-perm-label" data-i18n="showcase.desktop.pairing.qrEntry">QR code entry</span>
                             <div class="vx-pairing-seg" data-pairing-entry-seg>
-                              <button class="is-active" type="button">Tailnet</button>
+                              <button class="is-active" type="button" data-i18n="showcase.desktop.pairing.entryOfficial">Official relay</button>
+                              <button type="button">Tailnet</button>
                               <button type="button">Direct</button>
-                              <button type="button">Relay</button>
                             </div>
                           </div>
                           <div class="vx-pairing-actions">
@@ -1622,7 +2000,7 @@ document.querySelector("#app").innerHTML = `
                             <span class="vx-pairing-tile"><i data-lucide="map"></i></span>
                             <span class="vx-pairing-lanwin-title">
                               <strong data-i18n="showcase.desktop.pairing.lanActive">Local network pairing is active</strong>
-                              <small>vibex.tail123456.ts.net</small>
+                              <small>MacBook Pro · 192.168.1.24</small>
                             </span>
                             <span class="vx-pairing-pill is-warning is-mono" data-pairing-lan-countdown>60s</span>
                             <button class="vx-pairing-btn is-sm" type="button" data-pairing-lan-stop><i data-lucide="pause"></i><span data-i18n="showcase.desktop.pairing.stop">Stop</span></button>
@@ -1710,36 +2088,34 @@ document.querySelector("#app").innerHTML = `
                 <div class="iphone-app">
                   <div class="iphone-panes">
                     <div class="iphone-pane is-active" data-phone-pane="agent">
-                      <header class="iphone-nav">
-                        <span class="iphone-nav-btn" aria-hidden="true"><i data-lucide="menu"></i></span>
-                        <span class="iphone-nav-btn" aria-hidden="true"><i data-lucide="history"></i></span>
-                        <span class="iphone-nav-title">
-                          <strong data-i18n="showcase.desktop.sessionTitle">Refactor agent session timeline</strong>
+                      <div class="iphone-top-veil" aria-hidden="true"></div>
+                      <header class="iphone-nav-float">
+                        <span class="iphone-nav-circle" aria-hidden="true"><i data-lucide="menu"></i></span>
+                        <span class="iphone-nav-pill">
                           <span class="iphone-nav-mark" data-phone-mark>
                             <span class="vx-activity-ring is-success" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
                           </span>
+                          <strong data-i18n="showcase.desktop.sessionTitle">Refactor agent session timeline</strong>
+                          <i class="iphone-nav-caret" data-lucide="chevron-down"></i>
                         </span>
-                        <span class="iphone-nav-btn is-trailing" aria-hidden="true"><i data-lucide="search"></i></span>
-                        <span class="iphone-nav-btn is-trailing" aria-hidden="true"><i data-lucide="panel-right"></i></span>
+                        <span class="iphone-nav-circle" aria-hidden="true"><i data-lucide="panel-right"></i><span class="iphone-nav-dot"></span></span>
                       </header>
 
                       <div class="iphone-thread" data-phone-thread></div>
 
                       <div class="iphone-composer">
-                        <span class="iphone-composer-clock" aria-hidden="true"><i data-lucide="clock"></i></span>
                         <div class="iphone-composer-card">
                           <div class="iphone-composer-field">
-                            <span class="iphone-composer-hint" data-i18n="remote.phone.composer">Type / for commands, @ for workspace files, $ for skills</span>
+                            <span class="iphone-composer-hint" data-i18n="remote.phone.composer">/ commands @files &amp; refs $skills</span>
                           </div>
                           <div class="iphone-composer-row">
-                            <span class="iphone-composer-icon" aria-hidden="true"><i data-lucide="plus"></i></span>
-                            <span class="iphone-composer-chip">
+                            <span class="iphone-composer-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+                            <span class="iphone-runtime-pill">
                               <img src=${openaiLight} alt="" />
                               <span data-phone-model>gpt-6-astra</span>
+                              <em data-i18n="showcase.desktop.composer.effortMax">Max</em>
+                              <i data-lucide="chevron-down"></i>
                             </span>
-                            <span class="iphone-composer-icon is-option is-set" aria-hidden="true"><i data-lucide="brain"></i></span>
-                            <span class="iphone-composer-icon is-option" aria-hidden="true"><i data-lucide="shield-alert"></i></span>
-                            <span class="iphone-composer-icon is-option" aria-hidden="true"><i data-lucide="sliders-horizontal"></i></span>
                             <span class="iphone-composer-usage" aria-hidden="true"><span class="iphone-usage-ring" data-phone-usage></span></span>
                             <span class="iphone-send" data-phone-send aria-hidden="true"><i class="is-send" data-lucide="arrow-up"></i><i class="is-stop" data-lucide="square"></i></span>
                           </div>
@@ -1752,21 +2128,26 @@ document.querySelector("#app").innerHTML = `
                         <header class="iphone-drawer-head">
                           <span class="iphone-drawer-brand"><img src=${vibexStartupMark} alt="" /><span>ibex</span></span>
                           <span class="iphone-drawer-tools" aria-hidden="true">
-                            <span class="iphone-drawer-tool"><i data-lucide="plus"></i></span>
-                            <span class="iphone-drawer-tool is-muted"><i data-lucide="chevron-right"></i></span>
+                            <span class="iphone-drawer-tool is-ghost"><i data-lucide="ellipsis"></i></span>
+                            <span class="iphone-drawer-tool is-circle"><i data-lucide="chevron-right"></i></span>
                           </span>
                         </header>
+                        <div class="iphone-drawer-searchrow">
+                          <div class="iphone-search-pill" data-phone-search>
+                            <i data-lucide="search"></i>
+                            <span class="iphone-search-placeholder" data-phone-search-placeholder data-i18n="remote.phone.searchPlaceholder">Search sessions</span>
+                            <span class="iphone-search-text" data-phone-search-text></span>
+                            <span class="iphone-search-caret" aria-hidden="true"></span>
+                            <i class="iphone-search-close" data-lucide="x"></i>
+                          </div>
+                          <span class="iphone-drawer-newchat" aria-hidden="true"><i data-lucide="message-square-plus"></i></span>
+                        </div>
                         <div class="iphone-drawer-bar">
                           <span class="iphone-drawer-bar-label" data-i18n="showcase.desktop.projects">Projects</span>
-                          <span class="iphone-drawer-bar-tools" aria-hidden="true">
-                            <i data-lucide="folder-open"></i><i data-lucide="list-checks"></i><i data-lucide="chevrons-right-left"></i><i data-lucide="crosshair"></i><i data-lucide="plus"></i><i class="is-toggle" data-lucide="search"></i>
+                          <span class="iphone-drawer-bar-right" aria-hidden="true">
+                            <span class="iphone-drawer-filter"><i data-lucide="list-filter"></i></span>
+                            <span class="iphone-drawer-newproj"><i data-lucide="plus"></i><span data-i18n="remote.phone.newProject">New project</span></span>
                           </span>
-                        </div>
-                        <div class="iphone-search" data-phone-search hidden>
-                          <i data-lucide="search"></i>
-                          <span class="iphone-search-text" data-phone-search-text></span>
-                          <span class="iphone-search-caret" aria-hidden="true"></span>
-                          <i class="iphone-search-close" data-lucide="x"></i>
                         </div>
                         <div class="iphone-drawer-list" data-phone-drawer-list></div>
                         <footer class="iphone-drawer-foot">
@@ -1777,49 +2158,40 @@ document.querySelector("#app").innerHTML = `
                     </div>
 
                     <div class="iphone-pane" data-phone-pane="approvals" hidden>
-                      <header class="iphone-nav">
-                        <span class="iphone-nav-btn" aria-hidden="true"><i data-lucide="menu"></i></span>
-                        <span class="iphone-nav-btn" aria-hidden="true"><i data-lucide="history"></i></span>
-                        <span class="iphone-nav-title">
-                          <strong data-i18n="showcase.desktop.sessionTitle">Refactor agent session timeline</strong>
-                          <span class="iphone-nav-mark is-attention">
+                      <div class="iphone-top-veil" aria-hidden="true"></div>
+                      <header class="iphone-nav-float">
+                        <span class="iphone-nav-circle" aria-hidden="true"><i data-lucide="menu"></i></span>
+                        <span class="iphone-nav-pill">
+                          <span class="iphone-nav-mark is-attention" data-phone-approval-mark>
                             <i class="iphone-nav-attention" data-lucide="circle-help"></i>
                           </span>
+                          <strong data-i18n="showcase.desktop.sessionTitle">Refactor agent session timeline</strong>
+                          <i class="iphone-nav-caret" data-lucide="chevron-down"></i>
                         </span>
-                        <span class="iphone-nav-btn is-trailing" aria-hidden="true"><i data-lucide="search"></i></span>
-                        <span class="iphone-nav-btn is-trailing" aria-hidden="true"><i data-lucide="panel-right"></i></span>
+                        <span class="iphone-nav-circle" aria-hidden="true"><i data-lucide="panel-right"></i></span>
                       </header>
 
                       <div class="iphone-thread" data-phone-thread-approval></div>
 
+                      <div class="iphone-waiting-dock" data-phone-waiting-card></div>
+
                       <div class="iphone-composer">
-                        <span class="iphone-composer-clock" aria-hidden="true"><i data-lucide="clock"></i></span>
                         <div class="iphone-composer-card">
                           <div class="iphone-composer-field">
-                            <span class="iphone-composer-hint" data-i18n="remote.phone.composer">Type / for commands, @ for workspace files, $ for skills</span>
+                            <span class="iphone-composer-hint" data-i18n="remote.phone.composer">/ commands @files &amp; refs $skills</span>
                           </div>
                           <div class="iphone-composer-row">
-                            <span class="iphone-composer-icon" aria-hidden="true"><i data-lucide="plus"></i></span>
-                            <span class="iphone-composer-chip">
+                            <span class="iphone-composer-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+                            <span class="iphone-runtime-pill">
                               <img src=${openaiLight} alt="" />
                               <span data-phone-model>gpt-6-astra</span>
+                              <em data-i18n="showcase.desktop.composer.effortMax">Max</em>
+                              <i data-lucide="chevron-down"></i>
                             </span>
-                            <span class="iphone-composer-icon is-option is-set" aria-hidden="true"><i data-lucide="brain"></i></span>
-                            <span class="iphone-composer-icon is-option" aria-hidden="true"><i data-lucide="shield-alert"></i></span>
-                            <span class="iphone-composer-icon is-option" aria-hidden="true"><i data-lucide="sliders-horizontal"></i></span>
                             <span class="iphone-composer-usage" aria-hidden="true"><span class="iphone-usage-ring" data-phone-usage></span></span>
                             <span class="iphone-send" data-phone-send aria-hidden="true"><i class="is-send" data-lucide="arrow-up"></i><i class="is-stop" data-lucide="square"></i></span>
                           </div>
                         </div>
-                      </div>
-
-                      <div class="iphone-sheet" data-phone-approval-sheet>
-                        <span class="iphone-sheet-grabber" aria-hidden="true"></span>
-                        <header class="iphone-sheet-head">
-                          <strong data-i18n="remote.phone.approval">Approval</strong>
-                          <span class="iphone-sheet-close" aria-hidden="true"><i data-lucide="x"></i></span>
-                        </header>
-                        <div class="iphone-sheet-body" data-phone-approval-body></div>
                       </div>
                     </div>
 
@@ -2362,6 +2734,15 @@ function renderIcons() {
     Maximize,
     PanelRight,
     Pin,
+    ChevronUp,
+    CircleAlert,
+    Gauge,
+    ListFilter,
+    MessageSquarePlus,
+    Minimize2,
+    Route,
+    Server,
+    Share,
   },
   });
 }
@@ -2639,9 +3020,16 @@ function setGitTab(tabKey) {
   });
 }
 
+const MANAGEMENT_PROVIDER_ITEMS = {
+  openai: { logo: openaiLight, name: "OpenAI", url: "https://api.openai.com/v1", models: "gpt-6-astra · gpt-5.1 · gpt-5-mini · o3", note: "Shared credentials managed once and bound directly to enabled Agents or routed through Local Gateway." },
+  anthropic: { logo: claude, name: "Anthropic", url: "https://api.anthropic.com/v1", models: "claude-opus-4.1 · claude-sonnet-4.5 · claude-haiku-4", note: "Shared Anthropic profile with prompt caching and extended thinking enabled across bound Agents." },
+  openrouter: { icon: "globe-2", name: "OpenRouter", url: "https://openrouter.ai/api/v1", models: "8 models · Multi-provider fallback", note: "Shared OpenRouter credentials available to Codex, Claude Code and Pi." },
+  "route-default": { icon: "route", name: "Default coding", url: "Route group · Primary route", models: "OpenAI (gpt-6-astra) → Anthropic (claude-sonnet-4.5)", note: "Automatic failover across shared providers with alias mapping exposed through Local Gateway." },
+};
+
 function setMgmtTab(tabKey) {
   if (!desktopShowcase) return;
-  const tab = ["agents", "mcp", "skills", "prompts"].includes(tabKey) ? tabKey : "agents";
+  const tab = ["agents", "providers", "mcp", "skills", "prompts"].includes(tabKey) ? tabKey : "agents";
   desktopShowcase.querySelectorAll("[data-mgmt-tab]").forEach((button) => {
     button.classList.toggle("is-active", button.dataset.mgmtTab === tab);
   });
@@ -2649,9 +3037,68 @@ function setMgmtTab(tabKey) {
     pane.hidden = pane.dataset.mgmtPane !== tab;
   });
   // Each section carries its own context sidebar in the app (Agent list /
-  // MCP resources / Skills), so swap the sidebar together with the pane.
+  // Providers / MCP resources / Skills / Prompts), so swap both together.
   desktopShowcase.querySelectorAll("[data-mgmt-sidebar]").forEach((sidebar) => {
     sidebar.hidden = sidebar.dataset.mgmtSidebar !== tab;
+  });
+}
+
+function selectMgmtProvider(itemKey) {
+  if (!desktopShowcase) return;
+  desktopShowcase.querySelectorAll("[data-mgmt-prov-item]").forEach((row) => {
+    row.classList.toggle("is-selected", row.dataset.mgmtProvItem === itemKey);
+  });
+  const isGateway = itemKey === "gateway";
+  desktopShowcase.querySelectorAll("[data-mgmt-prov-view]").forEach((view) => {
+    view.hidden = view.dataset.mgmtProvView !== (isGateway ? "gateway" : "provider");
+  });
+  if (isGateway) return;
+  const meta = MANAGEMENT_PROVIDER_ITEMS[itemKey] ?? MANAGEMENT_PROVIDER_ITEMS.openai;
+  const glyph = desktopShowcase.querySelector("[data-prov-detail-glyph]");
+  if (glyph) {
+    glyph.innerHTML = meta.logo ? `<img src=${meta.logo} alt="" />` : `<i data-lucide="${meta.icon}"></i>`;
+    renderIcons();
+  }
+  const name = desktopShowcase.querySelector("[data-prov-detail-name]");
+  if (name) name.textContent = meta.name;
+  const url = desktopShowcase.querySelector("[data-prov-detail-url]");
+  if (url) url.textContent = meta.url;
+  const models = desktopShowcase.querySelector("[data-prov-detail-models]");
+  if (models) models.textContent = meta.models;
+  const note = desktopShowcase.querySelector("[data-prov-detail-note]");
+  if (note) note.textContent = meta.note;
+}
+
+function setGatewayTab(tabKey) {
+  if (!desktopShowcase) return;
+  const tab = ["overview", "routing", "keys"].includes(tabKey) ? tabKey : "overview";
+  desktopShowcase.querySelectorAll("[data-gw-tab]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.gwTab === tab);
+  });
+  desktopShowcase.querySelectorAll("[data-gw-page]").forEach((page) => {
+    page.hidden = page.dataset.gwPage !== tab;
+  });
+}
+
+function setRankedTab(tabKey) {
+  if (!desktopShowcase) return;
+  const tab = ["models", "agents", "projects", "sessions"].includes(tabKey) ? tabKey : "models";
+  desktopShowcase.querySelectorAll("[data-ranked-tab]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.rankedTab === tab);
+  });
+  desktopShowcase.querySelectorAll("[data-ranked-page]").forEach((page) => {
+    page.hidden = page.dataset.rankedPage !== tab;
+  });
+}
+
+function setQuotaScope(scopeKey) {
+  if (!desktopShowcase) return;
+  const scope = scopeKey === "all" ? "all" : "active";
+  desktopShowcase.querySelectorAll("[data-quota-scope]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.quotaScope === scope);
+  });
+  desktopShowcase.querySelectorAll("[data-quota-extra]").forEach((card) => {
+    card.hidden = scope !== "all";
   });
 }
 
@@ -2905,7 +3352,7 @@ desktopShowcase?.querySelector("[data-git-history]")?.addEventListener("click", 
   }
 });
 
-// Clicking outside an open dropdown closes it (picker chip + usage filter).
+// Clicking outside an open dropdown closes it (picker chip, usage filter, usage hover card).
 document.addEventListener("click", (event) => {
   const picker = desktopShowcase?.querySelector("[data-picker-menu]");
   if (picker && !picker.hidden && !event.target.closest(".vx-picker")) {
@@ -2917,11 +3364,48 @@ document.addEventListener("click", (event) => {
     usageMenu.hidden = true;
     desktopShowcase.querySelector('[data-usage-filter="agent"]')?.setAttribute("aria-expanded", "false");
   }
+  const usageHover = desktopShowcase?.querySelector("[data-usage-hover]");
+  if (usageHover && !usageHover.hidden && !event.target.closest("[data-usage-hover-wrap]")) {
+    usageHover.hidden = true;
+    desktopShowcase.querySelector('[data-desktop-action="usage-hover"]')?.setAttribute("aria-expanded", "false");
+  }
 });
 
 desktopShowcase?.querySelectorAll("[data-mgmt-tab]").forEach((button) => {
   button.addEventListener("click", () => {
     setMgmtTab(button.dataset.mgmtTab);  });
+});
+
+desktopShowcase?.querySelectorAll("[data-mgmt-prov-item]").forEach((button) => {
+  button.addEventListener("click", () => {
+    selectMgmtProvider(button.dataset.mgmtProvItem);
+  });
+});
+
+desktopShowcase?.querySelectorAll("[data-gw-tab]").forEach((button) => {
+  button.addEventListener("click", () => {
+    setGatewayTab(button.dataset.gwTab);
+  });
+});
+
+desktopShowcase?.querySelectorAll("[data-ranked-tab]").forEach((button) => {
+  button.addEventListener("click", () => {
+    setRankedTab(button.dataset.rankedTab);
+  });
+});
+
+desktopShowcase?.querySelectorAll("[data-quota-scope]").forEach((button) => {
+  button.addEventListener("click", () => {
+    setQuotaScope(button.dataset.quotaScope);
+  });
+});
+
+desktopShowcase?.querySelectorAll("[data-uh-tab]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const tab = button.dataset.uhTab;
+    desktopShowcase.querySelectorAll("[data-uh-tab]").forEach((b) => b.classList.toggle("is-active", b.dataset.uhTab === tab));
+    desktopShowcase.querySelectorAll("[data-uh-page]").forEach((p) => { p.hidden = p.dataset.uhPage !== tab; });
+  });
 });
 
 desktopShowcase?.querySelectorAll("[data-usage-seg] [data-usage-view], .vx-usage-range [data-usage-view]").forEach((button) => {
@@ -2961,7 +3445,17 @@ desktopShowcase?.querySelectorAll("[data-desktop-action]").forEach((action) => {
       return;
     }
     if (kind === "usage") {
+      const hover = desktopShowcase.querySelector("[data-usage-hover]");
+      if (hover) hover.hidden = true;
       setDesktopView("usage");
+      return;
+    }
+    if (kind === "usage-hover") {
+      const hover = desktopShowcase.querySelector("[data-usage-hover]");
+      if (!hover) return;
+      const open = hover.hidden;
+      hover.hidden = !open;
+      action.setAttribute("aria-expanded", String(open));
       return;
     }
     if (kind === "agent") {
@@ -3011,7 +3505,10 @@ desktopShowcase?.querySelectorAll("[data-desktop-action]").forEach((action) => {
       return;
     }
     if (kind === "expand") {
-      desktopShowcase.querySelector(".vx-composer")?.classList.toggle("is-expanded");
+      const composer = desktopShowcase.querySelector(".vx-composer");
+      if (!composer) return;
+      const expanded = composer.classList.toggle("is-expanded");
+      composer.classList.toggle("is-slim", !expanded);
       return;
     }
     if (kind === "pair") {
@@ -3108,18 +3605,34 @@ function pairingQrCells(node) {
   node.innerHTML = cells;
 }
 
+function setPairingMode(modeKey) {
+  if (!desktopShowcase) return;
+  const mode = modeKey === "devices" ? "devices" : "setup";
+  const top = desktopShowcase.querySelector("[data-pairing-top]");
+  if (top) top.hidden = false;
+  desktopShowcase.querySelectorAll("[data-pairing-mode]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.pairingMode === mode);
+  });
+  const setupPage = desktopShowcase.querySelector('[data-pairing-page="setup"]');
+  const devicesPage = desktopShowcase.querySelector('[data-pairing-page="devices"]');
+  const pairingPage = desktopShowcase.querySelector('[data-pairing-page="pairing"]');
+  if (setupPage) setupPage.hidden = mode !== "setup";
+  if (devicesPage) devicesPage.hidden = mode !== "devices";
+  if (pairingPage) pairingPage.hidden = true;
+}
+
 function resetPairingState() {
   if (!desktopShowcase) return;
   const dialog = desktopShowcase.querySelector("[data-pairing]");
   if (!dialog) return;
   dialog.hidden = true;
   dialog.classList.remove("is-closing");
-  const pages = {
-    setup: desktopShowcase.querySelector('[data-pairing-page="setup"]'),
-    pairing: desktopShowcase.querySelector('[data-pairing-page="pairing"]'),
-  };
-  if (pages.setup) pages.setup.hidden = false;
-  if (pages.pairing) pages.pairing.hidden = true;
+  setPairingMode("setup");
+
+  const advToggle = desktopShowcase.querySelector("[data-pairing-advanced-toggle]");
+  const advList = desktopShowcase.querySelector("[data-pairing-advanced]");
+  if (advToggle) advToggle.setAttribute("aria-expanded", "false");
+  if (advList) advList.hidden = true;
 
   // hero status back to "checking…"
   const heroStatus = desktopShowcase.querySelector("[data-pairing-hero-status]");
@@ -3128,10 +3641,10 @@ function resetPairingState() {
     heroStatus.className = "vx-pairing-pill is-warning";
   }
 
-  // rows: tailscale selected / checking, others idle
+  // rows: official relay selected / checking, others idle
   desktopShowcase.querySelectorAll("[data-pairing-row]").forEach((row) => {
     const key = row.dataset.pairingRow;
-    row.classList.toggle("is-selected", key === "tailscale");
+    row.classList.toggle("is-selected", key === "official");
   });
   const statusFor = (key, cls, label) => {
     const pill = desktopShowcase.querySelector(`[data-pairing-status="${key}"]`);
@@ -3141,21 +3654,22 @@ function resetPairingState() {
     }
   };
   const keys = {
-    tailscale: ["is-warning", "checking"],
+    official: ["is-warning", "checking"],
+    lan: ["is-muted", "onDemand"],
+    tailscale: ["is-muted", "off"],
     direct: ["is-muted", "off"],
     relay: ["is-muted", "off"],
-    lan: ["is-muted", "onDemand"],
   };
   for (const [key, [cls, label]] of Object.entries(keys)) {
     statusFor(key, cls, translate(currentLanguage, `showcase.desktop.pairing.${label}`));
   }
 
-  // detail panels: tailscale visible, origin hidden until online
+  // detail panels: official relay visible
   desktopShowcase.querySelectorAll("[data-pairing-detail]").forEach((panel) => {
-    panel.hidden = panel.dataset.pairingDetail !== "tailscale";
+    panel.hidden = panel.dataset.pairingDetail !== "official";
   });
   desktopShowcase
-    .querySelectorAll('[data-pairing-detail="tailscale"] [data-pairing-detail-status]')
+    .querySelectorAll('[data-pairing-detail="official"] [data-pairing-detail-status]')
     .forEach((pill) => {
       pill.className = "vx-pairing-pill is-warning";
       pill.textContent = translate(currentLanguage, "showcase.desktop.pairing.checking");
@@ -3186,6 +3700,8 @@ function resetPairingState() {
     qrStatus.textContent = translate(currentLanguage, "showcase.desktop.pairing.scanToPair");
     qrStatus.className = "is-primary";
   }
+  const qrDesc = desktopShowcase.querySelector('[data-pairing-sheet="qr"] .vx-pairing-qrstatus small');
+  if (qrDesc) qrDesc.textContent = translate(currentLanguage, "showcase.desktop.pairing.openAppScan");
   const countdown = desktopShowcase.querySelector("[data-pairing-countdown]");
   if (countdown) countdown.textContent = pairingCountdown(PAIRING_COUNTDOWN_SECONDS);
   desktopShowcase
@@ -3239,17 +3755,19 @@ function startPairingDemo() {
   resetPairingState();
   const gen = scriptGeneration;
   if (prefersReducedMotion) {
-    // Settled state: Tailscale online, QR sheet open with a device claimed.
+    // Settled state: Official relay online, QR sheet open with a device claimed.
     const dialog = desktopShowcase.querySelector("[data-pairing]");
     if (dialog) dialog.hidden = false;
     setPairingHeroOnline();
-    setPairingRowStatus("tailscale", "is-success", "online");
-    showPairingSetupDetail("tailscale", "is-success", "online", true);
+    setPairingRowStatus("official", "is-success", "online");
+    showPairingSetupDetail("official", "is-success", "online", false);
     const generate = desktopShowcase.querySelector("[data-pairing-generate]");
     if (generate) generate.disabled = false;
     desktopShowcase.querySelector("[data-pairing-route-hint]")?.setAttribute("hidden", "");
+    const top = desktopShowcase.querySelector("[data-pairing-top]");
     const setupPageEl = desktopShowcase.querySelector('[data-pairing-page="setup"]');
     const pairingPageEl = desktopShowcase.querySelector('[data-pairing-page="pairing"]');
+    if (top) top.hidden = true;
     if (setupPageEl) setupPageEl.hidden = true;
     if (pairingPageEl) pairingPageEl.hidden = false;
     const qrSheet = desktopShowcase.querySelector('[data-pairing-sheet="qr"]');
@@ -3327,12 +3845,12 @@ async function runPairingDemo(gen) {
   if (dialog) dialog.hidden = false;
   await scriptSleep(700); if (!alive()) return;
 
-  // 1. Connectivity check lands: Tailscale Serve comes online, its
-  //    validated origin shows up and the footer button unlocks (the real
-  //    page keeps "Generate pairing QR code" disabled without a route).
+  // 1. Connectivity check lands: Official relay comes online and the footer
+  //    button unlocks (the real page keeps "Generate pairing QR code" disabled
+  //    without a validated remote entry).
   setPairingHeroOnline();
-  setPairingRowStatus("tailscale", "is-success", "online");
-  showPairingSetupDetail("tailscale", "is-success", "online", true);
+  setPairingRowStatus("official", "is-success", "online");
+  showPairingSetupDetail("official", "is-success", "online", false);
   desktopShowcase.querySelector("[data-pairing-route-hint]")?.setAttribute("hidden", "");
   const generate = desktopShowcase.querySelector("[data-pairing-generate]");
   if (generate) generate.disabled = false;
@@ -3342,8 +3860,10 @@ async function runPairingDemo(gen) {
   //    offer sheet with its live countdown.
   pulseNode(generate);
   await scriptSleep(600); if (!alive()) return;
+  const top = desktopShowcase.querySelector("[data-pairing-top]");
   const setupPage = desktopShowcase.querySelector('[data-pairing-page="setup"]');
   const pairingPage = desktopShowcase.querySelector('[data-pairing-page="pairing"]');
+  if (top) top.hidden = true;
   if (setupPage) setupPage.hidden = true;
   if (pairingPage) pairingPage.hidden = false;
   const qrSheet = desktopShowcase.querySelector('[data-pairing-sheet="qr"]');
@@ -3359,8 +3879,7 @@ async function runPairingDemo(gen) {
 
   // 4. Back to setup, then pick the local-network entry.
   if (qrSheet) qrSheet.hidden = true;
-  if (setupPage) setupPage.hidden = false;
-  if (pairingPage) pairingPage.hidden = true;
+  setPairingMode("setup");
   desktopShowcase.querySelectorAll("[data-pairing-row]").forEach((row) => {
     row.classList.toggle("is-selected", row.dataset.pairingRow === "lan");
   });
@@ -3374,6 +3893,7 @@ async function runPairingDemo(gen) {
   const lanStart = desktopShowcase.querySelector("[data-pairing-lan-start]");
   pulseNode(lanStart);
   await scriptSleep(600); if (!alive()) return;
+  if (top) top.hidden = true;
   if (setupPage) setupPage.hidden = true;
   if (pairingPage) pairingPage.hidden = false;
   const lanSheet = desktopShowcase.querySelector('[data-pairing-sheet="lan"]');
@@ -3409,8 +3929,9 @@ async function runPairingDemo(gen) {
 }
 
 // The pairing dialog is interactive outside the scripted beats: close
-// buttons, the overlay, back navigation, row selection and the segmented
-// permission / QR-entry tabs all behave like the real dialog.
+// buttons, the overlay, mode tabs, collapsible other ways, back navigation,
+// row selection and the segmented permission / QR-entry tabs all behave like
+// the real dialog.
 desktopShowcase?.addEventListener("click", (event) => {
   const closePair = event.target.closest("[data-pairing-close]");
   if (closePair) {
@@ -3422,12 +3943,23 @@ desktopShowcase?.addEventListener("click", (event) => {
     if (!overlay.hidden) hidePairingDialog();
     return;
   }
+  const pairMode = event.target.closest("[data-pairing-mode]");
+  if (pairMode) {
+    setPairingMode(pairMode.dataset.pairingMode);
+    return;
+  }
+  const advToggle = event.target.closest("[data-pairing-advanced-toggle]");
+  if (advToggle) {
+    const advList = desktopShowcase.querySelector("[data-pairing-advanced]");
+    if (!advList) return;
+    const expanded = advList.hidden;
+    advList.hidden = !expanded;
+    advToggle.setAttribute("aria-expanded", String(expanded));
+    return;
+  }
   const backPair = event.target.closest("[data-pairing-back]");
   if (backPair) {
-    const setupPage = desktopShowcase.querySelector('[data-pairing-page="setup"]');
-    const pairingPage = desktopShowcase.querySelector('[data-pairing-page="pairing"]');
-    if (pairingPage) pairingPage.hidden = true;
-    if (setupPage) setupPage.hidden = false;
+    setPairingMode("setup");
     return;
   }
   const pairRow = event.target.closest("[data-pairing-row]");
@@ -3436,8 +3968,8 @@ desktopShowcase?.addEventListener("click", (event) => {
       row.classList.toggle("is-selected", row === pairRow);
     });
     const key = pairRow.dataset.pairingRow;
-    if (key === "tailscale") {
-      showPairingSetupDetail("tailscale", "is-success", "online", true);
+    if (key === "official") {
+      showPairingSetupDetail("official", "is-success", "online", false);
     } else if (key === "lan") {
       showPairingSetupDetail("lan", "is-muted", "onDemand", false);
     } else {
@@ -4025,7 +4557,7 @@ async function runAgentTurn(gen) {
 
   // The session opens with the user message already sent from the home
   // composer; the composer below the timeline is empty again.
-  userSlot.innerHTML = `<div class="vx-user-bubble">${c.message}</div>
+  userSlot.innerHTML = `<div class="vx-user-bubble-wrap"><div class="vx-user-bubble">${c.message}</div><span class="vx-user-reaction" aria-hidden="true">👀</span></div>
     ${blockHtml("user-actions")}`;
   renderIcons();
   turnSlot.hidden = false;
@@ -4163,7 +4695,7 @@ function buildFinalState() {
   // Idempotent: every slot is rebuilt from scratch so the settled state can
   // be (re)applied any time — e.g. after a language switch or when the tools
   // demo picks up from the completed session.
-  userSlot.innerHTML = `<div class="vx-user-bubble">${c.message}</div>
+  userSlot.innerHTML = `<div class="vx-user-bubble-wrap"><div class="vx-user-bubble">${c.message}</div><span class="vx-user-reaction" aria-hidden="true">👀</span></div>
     ${blockHtml("user-actions")}`;
   turnSlot.hidden = false;
   processSlot.innerHTML = "";
@@ -4928,6 +5460,8 @@ function resetManagementState() {
   if (!desktopShowcase) return;
   setMgmtTab("agents");
   selectMgmtAgent("codex");
+  selectMgmtProvider("gateway");
+  setGatewayTab("overview");
   const version = desktopShowcase.querySelector("[data-mgmt-version]");
   if (version) version.textContent = "v0.4.2";
   const available = desktopShowcase.querySelector("[data-mgmt-available]");
@@ -5012,7 +5546,7 @@ async function typeEditor(key, text, alive) {
 
 async function runManagementDemo(gen) {
   const alive = () => gen === scriptGeneration;
-  await scriptSleep(1500); if (!alive()) return;
+  await scriptSleep(1400); if (!alive()) return;
 
   // 1. Check for updates: the button spinner runs, then v0.4.3 shows up.
   const check = desktopShowcase.querySelector("[data-mgmt-check]");
@@ -5020,7 +5554,7 @@ async function runManagementDemo(gen) {
   const checkLoader = check?.querySelector(".vx-mgmt-btn-loader");
   checkIcon?.setAttribute("hidden", "");
   checkLoader?.removeAttribute("hidden");
-  await scriptSleep(1900); if (!alive()) return;
+  await scriptSleep(1800); if (!alive()) return;
   checkLoader?.setAttribute("hidden", "");
   checkIcon?.removeAttribute("hidden");
   if (check) check.hidden = true;
@@ -5029,12 +5563,12 @@ async function runManagementDemo(gen) {
   const available = desktopShowcase.querySelector("[data-mgmt-available]");
   if (available) available.hidden = false;
   desktopShowcase.querySelector("[data-mgmt-codex-dot]")?.removeAttribute("hidden");
-  await scriptSleep(2000); if (!alive()) return;
+  await scriptSleep(1800); if (!alive()) return;
 
   // 2. Upgrade: the loading card takes over, then the toast confirms.
   if (upgrade) upgrade.hidden = true;
   desktopShowcase.querySelector("[data-mgmt-upgrading]")?.removeAttribute("hidden");
-  await scriptSleep(2600); if (!alive()) return;
+  await scriptSleep(2400); if (!alive()) return;
   desktopShowcase.querySelector("[data-mgmt-upgrading]")?.setAttribute("hidden", "");
   const version = desktopShowcase.querySelector("[data-mgmt-version]");
   if (version) version.textContent = "v0.4.3";
@@ -5043,14 +5577,24 @@ async function runManagementDemo(gen) {
   const toastText = toast?.querySelector("span");
   if (toastText) toastText.textContent = translate(currentLanguage, "showcase.desktop.mgmt.toastUpgraded");
   if (toast) { toast.hidden = false; toast.classList.add("is-visible"); }
-  await scriptSleep(2400); if (!alive()) return;
+  await scriptSleep(2000); if (!alive()) return;
   if (toast) { toast.hidden = true; toast.classList.remove("is-visible"); }
+
+  // 2b. Briefly inspect the Providers & Local Gateway workspace.
+  pulseNode(desktopShowcase.querySelector('[data-mgmt-tab="providers"]'));
+  setMgmtTab("providers");
+  selectMgmtProvider("gateway");
+  setGatewayTab("overview");
+  await scriptSleep(2100); if (!alive()) return;
+  pulseNode(desktopShowcase.querySelector('[data-mgmt-tab="agents"]'));
+  setMgmtTab("agents");
+  await scriptSleep(600); if (!alive()) return;
 
   // 3. Add a model provider profile: the header button opens the dialog.
   pulseNode(desktopShowcase.querySelector("[data-mgmt-add-config]"));
   const editor = desktopShowcase.querySelector("[data-provider-editor]");
   if (editor) { editor.hidden = false; editor.classList.add("is-open"); }
-  await scriptSleep(700); if (!alive()) return;
+  await scriptSleep(650); if (!alive()) return;
   await typeEditor("name", "Astra", alive); if (!alive()) return;
   await typeEditor("key", "sk-astra-2f8c9e4b71", alive); if (!alive()) return;
   await typeEditor("url", "https://api.astra.example/v1", alive); if (!alive()) return;
@@ -5064,7 +5608,7 @@ async function runManagementDemo(gen) {
   const modelText = desktopShowcase.querySelector('[data-editor-text="model"]');
   if (modelText) modelText.textContent = "";
   syncComposerHint(modelText);
-  await scriptSleep(1100); if (!alive()) return;
+  await scriptSleep(1000); if (!alive()) return;
 
   // 4. Create: the profile lands in the provider list, counts tick to 4.
   if (editor) { editor.hidden = true; editor.classList.remove("is-open"); }
@@ -5075,13 +5619,13 @@ async function runManagementDemo(gen) {
   if (astraModel) astraModel.hidden = false;
   setMgmtCount("[data-mgmt-codex-subtitle]", 4);
   setMgmtCount("[data-provider-count]", 4);
-  await scriptSleep(2000); if (!alive()) return;
+  await scriptSleep(1800); if (!alive()) return;
 
-  // 5. Back on the new-session home the provider picker opens and the fresh
-  // Astra / gpt-6-astra model gets selected.
+  // 5. Back on the new-session home the docked provider picker opens and the
+  // fresh Astra / gpt-6-astra model gets selected.
   setActivePanel("home");
   syncSessionTitle(false);
-  await scriptSleep(1000); if (!alive()) return;
+  await scriptSleep(900); if (!alive()) return;
   const pickerMenu = desktopShowcase.querySelector("[data-picker-menu]");
   const pickerChip = desktopShowcase.querySelector('[data-desktop-action="runtime-picker"]');
   pickerMenu?.removeAttribute("hidden");
@@ -5092,20 +5636,66 @@ async function runManagementDemo(gen) {
   pickerMenu?.setAttribute("hidden", "");
   pickerChip?.setAttribute("aria-expanded", "false");
   pulseNode(desktopShowcase.querySelector('[data-desktop-panel="home"] .vx-home-foot .vx-send-btn'));
-  await scriptSleep(2400); if (!alive()) return;
+  await scriptSleep(2200); if (!alive()) return;
   script.running = false;
 }
 
 // ---------------------------------------------------------------------------
 // Usage demo: the Agent filter opens, Codex gets picked, and every stat
-// below (summary, trend bars, models, daily table) swaps to Codex data.
+// below (summary, trend bars, composition, ranked breakdown, quotas, table)
+// updates to match.
 // ---------------------------------------------------------------------------
 const USAGE_DATA = {
-  all: { tokens: "55.26B", turns: "38,520", input: "38.88B", output: "6.93B", cached: "9.45B", hitRate: "62%" },
-  codex: { tokens: "12.48B", turns: "12,270", input: "8.88B", output: "1.59B", cached: "2.07B", hitRate: "68%" },
-  claude: { tokens: "29.49B", turns: "18,360", input: "21.06B", output: "3.72B", cached: "4.71B", hitRate: "64%" },
-  gemini: { tokens: "10.83B", turns: "5,610", input: "7.83B", output: "1.26B", cached: "1.74B", hitRate: "59%" },
-  copilot: { tokens: "5.82B", turns: "2,880", input: "4.29B", output: "0.63B", cached: "0.90B", hitRate: "57%" },
+  all: {
+    tokens: "55.26B", turns: "38,520", input: "38.88B", output: "6.93B", cached: "9.45B", hitRate: "62%",
+    comp: {
+      uncached: ["20.12B", 36],
+      cacheRead: ["18.76B", 34],
+      cacheWrite: ["6.18B", 11],
+      output: ["6.93B", 13],
+      thought: ["3.27B", 6],
+    },
+  },
+  codex: {
+    tokens: "12.48B", turns: "12,270", input: "8.88B", output: "1.59B", cached: "2.07B", hitRate: "68%",
+    comp: {
+      uncached: ["3.62B", 29],
+      cacheRead: ["5.26B", 42],
+      cacheWrite: ["1.25B", 10],
+      output: ["1.59B", 13],
+      thought: ["0.76B", 6],
+    },
+  },
+  claude: {
+    tokens: "29.49B", turns: "18,360", input: "21.06B", output: "3.72B", cached: "4.71B", hitRate: "64%",
+    comp: {
+      uncached: ["9.73B", 33],
+      cacheRead: ["11.33B", 38],
+      cacheWrite: ["3.24B", 11],
+      output: ["3.72B", 13],
+      thought: ["1.47B", 5],
+    },
+  },
+  gemini: {
+    tokens: "10.83B", turns: "5,610", input: "7.83B", output: "1.26B", cached: "1.74B", hitRate: "59%",
+    comp: {
+      uncached: ["4.22B", 39],
+      cacheRead: ["3.61B", 33],
+      cacheWrite: ["1.08B", 10],
+      output: ["1.26B", 12],
+      thought: ["0.66B", 6],
+    },
+  },
+  copilot: {
+    tokens: "5.82B", turns: "2,880", input: "4.29B", output: "0.63B", cached: "0.90B", hitRate: "57%",
+    comp: {
+      uncached: ["2.39B", 41],
+      cacheRead: ["1.90B", 33],
+      cacheWrite: ["0.64B", 11],
+      output: ["0.63B", 11],
+      thought: ["0.26B", 4],
+    },
+  },
 };
 
 // Daily total-token profiles per agent; stacked segments derive from each
@@ -5157,6 +5747,18 @@ function applyUsageAgent(agent) {
   setMetric("output", stats.output);
   setMetric("cached", stats.cached);
   setMetric("hitRate", stats.hitRate);
+  const compHit = desktopShowcase.querySelector("[data-comp-hit]");
+  if (compHit) compHit.textContent = stats.hitRate;
+  if (stats.comp) {
+    Object.entries(stats.comp).forEach(([key, [val, pct]]) => {
+      const seg = desktopShowcase.querySelector(`[data-comp-seg="${key}"]`);
+      if (seg) seg.style.width = `${pct}%`;
+      const valNode = desktopShowcase.querySelector(`[data-comp-val="${key}"]`);
+      if (valNode) valNode.textContent = val;
+      const pctNode = desktopShowcase.querySelector(`[data-comp-pct="${key}"]`);
+      if (pctNode) pctNode.textContent = `${pct}%`;
+    });
+  }
   // Trend bars redraw for the agent: baseline y=144, stacked bottom-up
   // (total, input, output) exactly like the static markup.
   const profile = USAGE_BAR_PROFILE[agent] ?? USAGE_BAR_PROFILE.all;
@@ -5182,6 +5784,8 @@ function applyUsageAgent(agent) {
 function resetUsageState() {
   if (!desktopShowcase) return;
   setUsageView("bars");
+  setRankedTab("models");
+  setQuotaScope("active");
   desktopShowcase.querySelector("[data-usage-menu]")?.setAttribute("hidden", "");
   applyUsageAgent("all");
   syncUsageAgentLabel();
@@ -5216,36 +5820,41 @@ function startUsageDemo() {
 
 async function runUsageDemo(gen) {
   const alive = () => gen === scriptGeneration;
-  await scriptSleep(1400); if (!alive()) return;
+  await scriptSleep(1300); if (!alive()) return;
 
   // The Agent filter opens its dropdown.
   const menu = desktopShowcase.querySelector("[data-usage-menu]");
   const filter = desktopShowcase.querySelector('[data-usage-filter="agent"]');
   menu?.removeAttribute("hidden");
   filter?.setAttribute("aria-expanded", "true");
-  await scriptSleep(1600); if (!alive()) return;
+  await scriptSleep(1500); if (!alive()) return;
 
-  // Codex is picked; the menu closes and every stat swaps over.
+  // Codex is picked; the menu closes and every stat (metrics, bars, composition) swaps over.
   applyUsageAgent("codex");
   syncUsageAgentLabel();
   menu?.setAttribute("hidden", "");
   filter?.setAttribute("aria-expanded", "false");
-  await scriptSleep(2800); if (!alive()) return;
+  await scriptSleep(2400); if (!alive()) return;
 
   // Trend tabs: the Heatmap view swaps the chart for the activity grid.
   pulseNode(desktopShowcase.querySelector('[data-usage-view="heatmap"]'));
   setUsageView("heatmap");
-  await scriptSleep(2600); if (!alive()) return;
+  await scriptSleep(2200); if (!alive()) return;
 
-  // The Models view ranks token spend per model for the picked agent.
-  pulseNode(desktopShowcase.querySelector('[data-usage-view="models"]'));
-  setUsageView("models");
-  await scriptSleep(2600); if (!alive()) return;
+  // Ranked breakdown toggles to Agents and Subscription Quotas expands to All (5).
+  pulseNode(desktopShowcase.querySelector('[data-ranked-tab="agents"]'));
+  setRankedTab("agents");
+  await scriptSleep(1600); if (!alive()) return;
+  pulseNode(desktopShowcase.querySelector('[data-quota-scope="all"]'));
+  setQuotaScope("all");
+  await scriptSleep(2200); if (!alive()) return;
 
-  // Back to the trend chart before the demo hands over.
+  // Back to the trend chart & active quotas before the demo hands over.
   pulseNode(desktopShowcase.querySelector('[data-usage-view="bars"]'));
   setUsageView("bars");
-  await scriptSleep(1800); if (!alive()) return;
+  setRankedTab("models");
+  setQuotaScope("active");
+  await scriptSleep(1600); if (!alive()) return;
   script.running = false;
 }
 
@@ -5270,8 +5879,8 @@ const ROTATE_FALLBACK_INTERVAL = 8000;
 const VIEW_DURATIONS = {
   agent: 28000,
   files: 26000,
-  management: 26000,
-  usage: 14000,
+  management: 28000,
+  usage: 16000,
   pair: 18000,
 };
 const ROTATE_MAX_TICK = 250; // clamp stalls (background tab) so returning never skips views
@@ -5653,6 +6262,7 @@ const MOBILE_COPY = {
     user: "Trace the runtime handoff for worktree merges and tighten the timeline rendering.",
     userTime: "14:32",
     workedFor: "Worked for 1m 1s",
+    workingFor: "Working for 42s",
     reasoning: "Checking where merge requests queue on the runtime side and how the timeline consumes the typed event log.",
     actionRun: "Run",
     actionRead: "Read",
@@ -5661,9 +6271,25 @@ const MOBILE_COPY = {
     activityRead: "src/workbench/worktree.rs",
     activityEdit: "src/workbench/timeline.rs",
     approvalTag: "Approval",
-    permission: { risk: "Command", command: "Command", cwd: "Working directory", cwdValue: "/workspace/vibex", deny: "Deny", always: "Always allow", approve: "Approve", resolving: "Resolving...", waiting: "Waiting for confirmation" },
+    permission: {
+      runCommandTitle: "Run command",
+      risk: "Command",
+      command: "Command",
+      cwd: "Working directory",
+      cwdValue: "/workspace/vibex",
+      deny: "Deny",
+      always: "Always allow",
+      approve: "Approve",
+      resolving: "Resolving...",
+      waiting: "Waiting for confirmation",
+    },
     answer: "The merge handoff now runs through a single WorktreeBridge path, so backfills can't interleave with live turns.",
     changes: "3 files changed",
+    changedFiles: [
+      { name: "timeline.rs", dir: "src/workbench", added: "+86", removed: "-31" },
+      { name: "worktree.rs", dir: "src/workbench", added: "+31", removed: "-9" },
+      { name: "session.rs", dir: "src/core", added: "+11", removed: "-7" },
+    ],
     drawerSessions: {
       timeline: "Refactor agent session timeline",
       worktreeTest: "Fix flaky worktree merge test",
@@ -5679,7 +6305,6 @@ const MOBILE_COPY = {
       tuesday: "2 days ago",
       monday: "5 days ago",
       lastWeek: "2 weeks ago",
-      waiting: "WAITING",
       detail: "worktree · /workspace/vibex",
       search: "worktree",
     },
@@ -5713,6 +6338,7 @@ const MOBILE_COPY = {
     user: "梳理 worktree 合并的运行时交接，并收紧时间线的渲染路径。",
     userTime: "14:32",
     workedFor: "工作了 1m 1s",
+    workingFor: "正在工作 42s",
     reasoning: "检查合并请求在运行时侧的排队方式，以及时间线如何消费类型化事件日志。",
     actionRun: "运行",
     actionRead: "读取",
@@ -5721,9 +6347,25 @@ const MOBILE_COPY = {
     activityRead: "src/workbench/worktree.rs",
     activityEdit: "src/workbench/timeline.rs",
     approvalTag: "待确认",
-    permission: { risk: "命令", command: "命令", cwd: "工作目录", cwdValue: "/workspace/vibex", deny: "拒绝", always: "始终允许", approve: "批准", resolving: "处理中…", waiting: "等待确认" },
+    permission: {
+      runCommandTitle: "运行命令",
+      risk: "命令",
+      command: "命令",
+      cwd: "工作目录",
+      cwdValue: "/workspace/vibex",
+      deny: "拒绝",
+      always: "始终允许",
+      approve: "批准",
+      resolving: "处理中…",
+      waiting: "等待确认",
+    },
     answer: "合并交接现在收敛到单一的 WorktreeBridge 路径，回填不会再与进行中的回合交错。",
     changes: "3 个文件变更",
+    changedFiles: [
+      { name: "timeline.rs", dir: "src/workbench", added: "+86", removed: "-31" },
+      { name: "worktree.rs", dir: "src/workbench", added: "+31", removed: "-9" },
+      { name: "session.rs", dir: "src/core", added: "+11", removed: "-7" },
+    ],
     drawerSessions: {
       timeline: "重构智能体会话时间线",
       worktreeTest: "修复 worktree 合并测试的偶发失败",
@@ -5739,7 +6381,6 @@ const MOBILE_COPY = {
       tuesday: "2 天前",
       monday: "5 天前",
       lastWeek: "2 周前",
-      waiting: "等待输入",
       detail: "worktree · /workspace/vibex",
       search: "worktree",
     },
@@ -5824,58 +6465,95 @@ function mobileSetRunning(running) {
   phoneSends.forEach((send) => send.classList.toggle("is-running", running));
 }
 
-// --- Timeline anatomy, copied from the app's timeline.rs --------------------
-// A turn is: the user's own row, the process header ("Worked for …"), the
-// collapsible process rows (reasoning, then one flat activity line per tool
-// call), the agent's answer, and finally the changed-files row. There is no
-// command card and no status badge: a completed activity line says nothing at
-// all, and only a pending permission adds the yellow "Approval" tag.
+// --- Timeline anatomy, 1:1 with crates/vibex-mobile-ui timeline.rs ----------
+// A turn is: the user's bubble (timestamp above right, 👀 reaction badge on
+// the bottom-right corner, pencil/copy/share actions below right), a rail-
+// connected vertical stack of steps (turn header with Agent logo, reasoning
+// with sparkles, flat activity lines with inline diffs and durations), the
+// agent's markdown answer, and the elevated changed-files card.
 
-// The user's own message: a 14px-radius card whose top-right corner is square,
-// on the composer surface, with the timestamp and the copy/share actions on a
-// meta line beneath it.
 function mobileUserBubble(text) {
   return `<div class="iphone-user">
-    <div class="iphone-msg is-user"><p>${text}</p></div>
-    <div class="iphone-msg-meta"><span>${mobileCopy().userTime}</span><i data-lucide="copy"></i><i data-lucide="upload"></i></div>
+    <span class="iphone-user-time">${mobileCopy().userTime}</span>
+    <div class="iphone-msg-wrap">
+      <div class="iphone-msg is-user"><p>${text}</p></div>
+      <span class="iphone-user-reaction" aria-hidden="true">👀</span>
+    </div>
+    <div class="iphone-msg-meta" aria-hidden="true">
+      <i data-lucide="pencil"></i>
+      <i data-lucide="copy"></i>
+      <i data-lucide="share"></i>
+    </div>
   </div>`;
 }
 
-// "Worked for 1m 1s" — a chevron, the elapsed time, and the turn's Agent mark.
-function mobileTurnHeader() {
-  return `<div class="iphone-turn">
-    <i data-lucide="chevron-right"></i>
-    <span>${mobileCopy().workedFor}</span>
-    <img src=${openaiLight} alt="" />
+function mobileSteps(items) {
+  return `<div class="iphone-steps">${items.join("")}</div>`;
+}
+
+// Turn process header anchored on the vertical rail: Agent logo on the rail,
+// live activity ring while working, elapsed label, disclosure chevron.
+function mobileTurnHeader(running = false) {
+  const c = mobileCopy();
+  return `<div class="iphone-step is-turn${running ? " is-live" : ""}">
+    <span class="iphone-step-rail"><img src=${openaiLight} alt="" /></span>
+    <div class="iphone-step-body">
+      ${running ? '<span class="vx-activity-ring is-success" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : ""}
+      <span class="iphone-turn-label${running ? " is-live" : ""}">${running ? c.workingFor : c.workedFor}</span>
+      <i class="iphone-step-chevron" data-lucide="chevron-right"></i>
+    </div>
   </div>`;
 }
 
-// The reasoning row: brain glyph, the one-line preview, a disclosure chevron.
-// Collapsed by default; its label shimmers while the thought is still live.
+// Reasoning step on the vertical rail: sparkles icon, one-line preview
+// (shimmers while live), disclosure chevron.
 function mobileReasoning(text, live) {
-  return `<div class="iphone-reason">
-    <i data-lucide="brain"></i>
-    <span class="iphone-reason-label${live ? " is-live" : ""}">${text}</span>
-    <i data-lucide="chevron-right"></i>
+  return `<div class="iphone-step is-reason${live ? " is-live" : ""}">
+    <span class="iphone-step-rail"><i data-lucide="sparkles"></i></span>
+    <div class="iphone-step-body">
+      <span class="iphone-reason-label${live ? " is-live" : ""}">${text}</span>
+      <i class="iphone-step-chevron" data-lucide="chevron-right"></i>
+    </div>
   </div>`;
 }
 
-// One tool call: [icon] [verb] [target] [Approval?] [chevron]. The target wears
-// a dim chip when it is a path, and shimmers while the call is running.
-function mobileActivity({ icon, action, target, chip = false, live = false, approval = false, failed = false }) {
-  return `<div class="iphone-activity${failed ? " is-failed" : ""}">
-    <i class="iphone-activity-icon" data-lucide="${failed ? "triangle-alert" : icon}"></i>
-    <span class="iphone-activity-action">${action}</span>
-    <span class="iphone-activity-target${chip ? " is-chip" : ""}${live ? " is-live" : ""}">${target}</span>
-    ${approval ? `<span class="iphone-activity-approval">${mobileCopy().approvalTag}</span>` : ""}
-    <i class="iphone-activity-chevron" data-lucide="chevron-right"></i>
+// Flat rail-connected tool activity: icon on the rail (accent while live,
+// muted when done, red on failure), verb + muted target (no chip box),
+// optional inline +/- diff, optional duration, optional Approval tag.
+function mobileActivity({ icon, action, target, diff = null, duration = "", live = false, approval = false, failed = false }) {
+  return `<div class="iphone-step is-activity${live ? " is-live" : ""}${failed ? " is-failed" : ""}">
+    <span class="iphone-step-rail"><i class="iphone-activity-icon" data-lucide="${failed ? "triangle-alert" : icon}"></i></span>
+    <div class="iphone-step-body">
+      <span class="iphone-activity-action">${action}</span>
+      <span class="iphone-activity-target${live ? " is-live" : ""}">${target}</span>
+      ${diff ? `<span class="iphone-activity-diff"><ins>${diff[0]}</ins><del>${diff[1]}</del></span>` : ""}
+      ${duration ? `<span class="iphone-activity-dur">${duration}</span>` : ""}
+      ${approval ? `<span class="iphone-activity-approval">${mobileCopy().approvalTag}</span>` : ""}
+      <i class="iphone-step-chevron" data-lucide="chevron-right"></i>
+    </div>
   </div>`;
 }
 
-// The agent's own diff summary: a plain 40px row, a blue file-code glyph, and
-// "3 files changed" at the caption step — not a pill and never green.
-function mobileChangesChip(text) {
-  return `<div class="iphone-changes"><i data-lucide="file-code"></i><span>${text}</span></div>`;
+// Elevated changed-files summary card: 32px rounded-9px icon tile + title
+// header, followed by hairline-separated file rows with +/- counts.
+function mobileChangesCard(title) {
+  const files = mobileCopy().changedFiles ?? [];
+  const rows = files.map((file) => `
+    <div class="iphone-change-row">
+      <span class="iphone-change-meta">
+        <strong>${file.name}</strong>
+        <small>${file.dir}</small>
+      </span>
+      <span class="iphone-change-diff"><ins>${file.added}</ins><del>${file.removed}</del></span>
+      <i class="iphone-change-icon" data-lucide="chevrons-right-left"></i>
+    </div>`).join("");
+  return `<div class="iphone-changes-card">
+    <div class="iphone-changes-head">
+      <span class="iphone-changes-tile"><i data-lucide="file-code"></i></span>
+      <strong>${title}</strong>
+    </div>
+    <div class="iphone-changes-list">${rows}</div>
+  </div>`;
 }
 
 function renderPhoneTimeline(node, pieces) {
@@ -5885,11 +6563,11 @@ function renderPhoneTimeline(node, pieces) {
   node.scrollTop = node.scrollHeight;
 }
 
-// The app's three decisions live in the sheet's foot; answering one closes the
-// sheet and settles the timeline row to what was decided.
+// Inline waiting card actions docked directly above the composer: answering
+// dismisses the card and settles the timeline row.
 function bindMobileApprovalActions() {
-  const sheet = document.querySelector("[data-phone-approval-sheet]");
-  sheet?.querySelectorAll("[data-mapproval-approve], [data-mapproval-deny], [data-mapproval-always]").forEach((button) => {
+  const dock = document.querySelector("[data-phone-waiting-card]");
+  dock?.querySelectorAll("[data-mapproval-approve], [data-mapproval-deny], [data-mapproval-always]").forEach((button) => {
     button.addEventListener("click", () => {
       if (!mobileScript.running) return;
       const p = mobileCopy().permission;
@@ -5899,8 +6577,6 @@ function bindMobileApprovalActions() {
           ? p.always
           : p.deny;
       settleMobileApproval(resolved);
-      // The user interaction advanced the story; end the scene early so the
-      // rotation loop resumes instead of waiting out the full duration.
       mobileScript.timers.forEach((id) => window.clearTimeout(id));
       mobileScript.timers = [];
       mobileSetRunning(false);
@@ -5910,52 +6586,61 @@ function bindMobileApprovalActions() {
 }
 
 // --- Scene: agent -----------------------------------------------------------
-// A live turn, drawn with the app's own timeline anatomy: the user's row with
-// its meta line, the process header, a collapsible reasoning row, one flat
-// activity line per tool call (the target shimmers while the call runs), the
-// agent's answer, and the changed-files row.
+// A live turn matching the rebuilt mobile timeline: user bubble with reaction,
+// rail-connected turn header + reasoning + activities, markdown answer, and
+// the elevated changed-files card.
 async function runMobileAgentDemo(alive) {
   const c = mobileCopy();
   mobileSetRunning(true);
-  renderPhoneTimeline(mobileThread, [mobileUserBubble(c.user), mobileTurnHeader(), mobileReasoning(c.reasoning, true)]);
-  await mobileSleep(2200); if (!alive()) return;
   renderPhoneTimeline(mobileThread, [
     mobileUserBubble(c.user),
-    mobileTurnHeader(),
-    mobileReasoning(c.reasoning, true),
-    mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command, live: true }),
+    mobileSteps([mobileTurnHeader(true), mobileReasoning(c.reasoning, true)]),
   ]);
-  await mobileSleep(2400); if (!alive()) return;
+  await mobileSleep(2100); if (!alive()) return;
   renderPhoneTimeline(mobileThread, [
     mobileUserBubble(c.user),
-    mobileTurnHeader(),
-    mobileReasoning(c.reasoning, false),
-    mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command }),
-    mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, chip: true, live: true }),
+    mobileSteps([
+      mobileTurnHeader(true),
+      mobileReasoning(c.reasoning, false),
+      mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command, live: true }),
+    ]),
   ]);
   await mobileSleep(2300); if (!alive()) return;
   renderPhoneTimeline(mobileThread, [
     mobileUserBubble(c.user),
-    mobileTurnHeader(),
-    mobileReasoning(c.reasoning, false),
-    mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command }),
-    mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, chip: true }),
-    mobileActivity({ icon: "pencil", action: c.actionEdit, target: c.activityEdit, chip: true, live: true }),
+    mobileSteps([
+      mobileTurnHeader(true),
+      mobileReasoning(c.reasoning, false),
+      mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command, duration: "8.4s" }),
+      mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, live: true }),
+    ]),
   ]);
-  await mobileSleep(2600); if (!alive()) return;
+  await mobileSleep(2200); if (!alive()) return;
   renderPhoneTimeline(mobileThread, [
     mobileUserBubble(c.user),
-    mobileTurnHeader(),
-    mobileReasoning(c.reasoning, false),
-    mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command }),
-    mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, chip: true }),
-    mobileActivity({ icon: "pencil", action: c.actionEdit, target: c.activityEdit, chip: true }),
+    mobileSteps([
+      mobileTurnHeader(true),
+      mobileReasoning(c.reasoning, false),
+      mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command, duration: "8.4s" }),
+      mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, duration: "0.2s" }),
+      mobileActivity({ icon: "pencil", action: c.actionEdit, target: c.activityEdit, live: true }),
+    ]),
+  ]);
+  await mobileSleep(2500); if (!alive()) return;
+  renderPhoneTimeline(mobileThread, [
+    mobileUserBubble(c.user),
+    mobileSteps([
+      mobileTurnHeader(false),
+      mobileReasoning(c.reasoning, false),
+      mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command, duration: "8.4s" }),
+      mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, duration: "0.2s" }),
+      mobileActivity({ icon: "pencil", action: c.actionEdit, target: c.activityEdit, diff: ["+86", "-31"] }),
+    ]),
     `<div class="iphone-msg is-agent"><p>${c.answer}</p></div>`,
-    mobileChangesChip(c.changes),
+    mobileChangesCard(c.changes),
   ]);
   mobileSetRunning(false);
   await mobileSleep(2200); if (!alive()) return;
-  // Hold the settled state; the rotation loop advances once running=false.
 }
 
 // The settled end state, used when the visitor prefers reduced motion.
@@ -5964,83 +6649,91 @@ function renderMobileAgentSettled() {
   mobileSetRunning(false);
   renderPhoneTimeline(mobileThread, [
     mobileUserBubble(c.user),
-    mobileTurnHeader(),
-    mobileReasoning(c.reasoning, false),
-    mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command }),
-    mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, chip: true }),
-    mobileActivity({ icon: "pencil", action: c.actionEdit, target: c.activityEdit, chip: true }),
+    mobileSteps([
+      mobileTurnHeader(false),
+      mobileReasoning(c.reasoning, false),
+      mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command, duration: "8.4s" }),
+      mobileActivity({ icon: "file-text", action: c.actionRead, target: c.activityRead, duration: "0.2s" }),
+      mobileActivity({ icon: "pencil", action: c.actionEdit, target: c.activityEdit, diff: ["+86", "-31"] }),
+    ]),
     `<div class="iphone-msg is-agent"><p>${c.answer}</p></div>`,
-    mobileChangesChip(c.changes),
+    mobileChangesCard(c.changes),
   ]);
 }
 
 // --- Scene: sessions --------------------------------------------------------
-// The drawer home. The tree is the app's: a project row with its session-count
-// badge and its own "new session" control, then the project's sessions one
-// indent in. The trailing column is one slot, so a row reports exactly one
-// thing — the activity ring while it works, the yellow question mark and its
-// WAITING pill while it is parked on the reader, the unread dot for a
-// completion nobody has opened, or the hour.
-function mobileDrawerRowHtml({ logo, title, meta, state = "", selected = false, indent = false }) {
+// The rebuilt mobile drawer: always-visible search pill + new-chat button,
+// Projects bar, and grouped project cards (#181818, 14px radius) with 44px
+// rows, raised #232323 selection plate, yellow pin glyph, activity ring,
+// yellow circle-help icon for waiting sessions (no WAITING text badge), and
+// primary dot for unread completions.
+function mobileDrawerRowHtml({ logo, title, meta, state = "", selected = false, pinned = false }) {
   const filter = `${title} ${meta ?? ""}`.toLowerCase();
   const trailing =
     state === "running"
       ? '<span class="vx-activity-ring is-success" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>'
       : state === "needs-input"
-        ? `<i class="iphone-row-attention" data-lucide="circle-help"></i><span class="iphone-row-pill is-attention">${mobileCopy().drawerSessions.waiting}</span>`
+        ? '<i class="iphone-row-attention" data-lucide="circle-help"></i>'
         : state === "unread"
           ? '<span class="iphone-unread"></span>'
           : "";
   return `
-    <div class="iphone-row${indent ? " is-indent" : ""}${selected ? " is-selected" : ""}${state ? ` has-${state}` : ""}" data-filter="${filter}">
+    <div class="iphone-row${selected ? " is-selected" : ""}${state ? ` has-${state}` : ""}" data-filter="${filter}">
       <span class="iphone-row-logo"><img src=${logo} alt="" /></span>
       <span class="iphone-row-main">
+        ${pinned ? '<i class="iphone-row-pin" data-lucide="pin"></i>' : ""}
         <span class="iphone-row-title">${title}</span>
       </span>
-      <span class="iphone-row-meta-slot"><span class="iphone-row-meta">${meta ?? ""}</span>${trailing}</span>
+      <span class="iphone-row-meta-slot">${trailing}<span class="iphone-row-meta">${meta ?? ""}</span></span>
     </div>`;
 }
 
 function renderMobileDrawerIdle({ withNew = false } = {}) {
   const s = mobileCopy().drawerSessions;
   const rows = [];
-  rows.push(`
-    <div class="iphone-row is-project">
-      <span class="iphone-row-logo is-project"><i data-lucide="folder"></i></span>
-      <span class="iphone-row-main"><span class="iphone-row-title is-project">vibex</span><span class="iphone-row-count" data-phone-count>8</span></span>
-      <span class="iphone-row-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
-    </div>`);
-  rows.push(mobileDrawerRowHtml({ logo: openaiLight, title: s.timeline, meta: s.timeNow, selected: true }));
-  rows.push(mobileDrawerRowHtml({ logo: claude, title: s.worktreeTest, meta: s.yesterday, state: "running", indent: true }));
-  rows.push(mobileDrawerRowHtml({ logo: gemini, title: s.composerState, meta: s.days3, state: "needs-input", indent: true }));
-  rows.push(mobileDrawerRowHtml({ logo: copilotLight, title: s.onboarding, meta: s.tuesday, state: "unread", indent: true }));
-  rows.push(mobileDrawerRowHtml({ logo: zcodeLight, title: s.releaseNotes, meta: s.monday, indent: true }));
-  rows.push(mobileDrawerRowHtml({ logo: piLight, title: s.tomlStore, meta: s.lastWeek, indent: true }));
-  rows.push(mobileDrawerRowHtml({ logo: opencode, title: s.paletteAudit, meta: s.days3, indent: true }));
-  rows.push(mobileDrawerRowHtml({ logo: openaiLight, title: s.replayCost, meta: s.lastWeek, indent: true }));
-  if (withNew) rows.push(mobileDrawerRowHtml({ logo: openaiLight, title: mobileCopy().user, meta: s.timeNow, state: "running", selected: true }));
-  if (phoneDrawerList) phoneDrawerList.innerHTML = rows.join("");
-  const count = document.querySelector("[data-phone-count]");
-  if (count) count.textContent = withNew ? "9" : "8";
+  if (withNew) {
+    rows.push(mobileDrawerRowHtml({ logo: openaiLight, title: mobileCopy().user, meta: s.timeNow, state: "running", selected: true }));
+  }
+  rows.push(mobileDrawerRowHtml({ logo: openaiLight, title: s.timeline, meta: s.timeNow, selected: !withNew, pinned: true }));
+  rows.push(mobileDrawerRowHtml({ logo: claude, title: s.worktreeTest, meta: s.yesterday, state: "running" }));
+  rows.push(mobileDrawerRowHtml({ logo: gemini, title: s.composerState, meta: s.days3, state: "needs-input" }));
+  rows.push(mobileDrawerRowHtml({ logo: copilotLight, title: s.onboarding, meta: s.tuesday, state: "unread" }));
+  rows.push(mobileDrawerRowHtml({ logo: zcodeLight, title: s.releaseNotes, meta: s.monday }));
+  rows.push(mobileDrawerRowHtml({ logo: piLight, title: s.tomlStore, meta: s.lastWeek }));
+  rows.push(mobileDrawerRowHtml({ logo: opencode, title: s.paletteAudit, meta: s.days3 }));
+  rows.push(mobileDrawerRowHtml({ logo: openaiLight, title: s.replayCost, meta: s.lastWeek }));
+
+  if (phoneDrawerList) {
+    phoneDrawerList.innerHTML = `
+      <div class="iphone-drawer-card">
+        <div class="iphone-drawer-proj">
+          <span class="iphone-drawer-proj-name">vibex</span>
+          <span class="iphone-drawer-proj-count" data-phone-count>${withNew ? "9" : "8"}</span>
+          <span class="iphone-drawer-proj-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+        </div>
+        <div class="iphone-drawer-rows" data-phone-drawer-rows>${rows.join("")}</div>
+      </div>`;
+  }
   renderIcons();
 }
 
 function renderMobileSessionsSettled() {
-  if (phoneSearch) phoneSearch.hidden = true;
+  if (phoneSearch) {
+    phoneSearch.classList.remove("is-typing", "is-active");
+  }
+  if (phoneSearchText) phoneSearchText.textContent = "";
   renderMobileDrawerIdle();
 }
 
 async function runMobileSessionsDemo(alive) {
   const s = mobileCopy().drawerSessions;
-  // Phase 1: search opens and types the "worktree" query, narrowing to the
-  // matching sessions.
-  if (phoneSearch) {
-    phoneSearch.hidden = false;
-    phoneSearch.classList.add("is-open");
-  }
+  // Phase 1: the always-visible search pill receives "worktree", filtering
+  // the grouped project card in place.
+  if (phoneSearch) phoneSearch.classList.remove("is-typing", "is-active");
   if (phoneSearchText) phoneSearchText.textContent = "";
   renderMobileDrawerIdle();
-  await mobileSleep(700); if (!alive()) return;
+  await mobileSleep(800); if (!alive()) return;
+  if (phoneSearch) phoneSearch.classList.add("is-typing");
   const query = s.search;
   for (let i = 1; i <= query.length; i += 1) {
     if (phoneSearchText) phoneSearchText.textContent = query.slice(0, i);
@@ -6052,51 +6745,47 @@ async function runMobileSessionsDemo(alive) {
     row.classList.toggle("is-filtered", !match);
   });
   await mobileSleep(1900); if (!alive()) return;
-  // Clear: the full tree returns.
-  if (phoneSearch) phoneSearch.classList.remove("is-active");
+
+  // Phase 2: clear search — full project card returns.
+  if (phoneSearch) phoneSearch.classList.remove("is-typing", "is-active");
   if (phoneSearchText) phoneSearchText.textContent = "";
   renderMobileDrawerIdle();
-  await mobileSleep(1300); if (!alive()) return;
-  // A new running session lands under the project and the count ticks up.
-  const projectRow = phoneDrawerList?.querySelector(".iphone-row.is-project");
-  projectRow?.insertAdjacentHTML("afterend", mobileDrawerRowHtml({ logo: openaiLight, title: mobileCopy().user, meta: s.timeNow, state: "running", selected: true, indent: true }));
+  await mobileSleep(1200); if (!alive()) return;
+
+  // Phase 3: a new running session lands at the top of the project card.
+  const rowsHost = phoneDrawerList?.querySelector("[data-phone-drawer-rows]");
+  rowsHost?.querySelectorAll(".iphone-row.is-selected").forEach((r) => r.classList.remove("is-selected"));
+  rowsHost?.insertAdjacentHTML("afterbegin", mobileDrawerRowHtml({ logo: openaiLight, title: mobileCopy().user, meta: s.timeNow, state: "running", selected: true }));
   renderIcons();
   const count = document.querySelector("[data-phone-count]");
   if (count) count.textContent = "9";
-  await mobileSleep(2600); if (!alive()) return;
-  // Close the search field again; the new row keeps spinning.
-  if (phoneSearch) {
-    phoneSearch.classList.remove("is-open");
-    phoneSearch.hidden = true;
-  }
+  await mobileSleep(2500); if (!alive()) return;
   renderMobileDrawerIdle({ withNew: true });
 }
 
 // --- Scene: approvals -------------------------------------------------------
-// The app's permission card: the request's own title beside its risk pill, the
-// request's detail rows, and the runtime's three decisions in one 44px foot.
-// Approve or Deny settles it in place; untouched, the answer goes in flight
-// ("Resolving...") so the rotation can move on.
-function mobileApprovalSheet() {
+// The rebuilt mobile approval UX docks an elevated waiting card directly above
+// the borderless composer (replacing the old bottom sheet): yellow dot +
+// "Run command" title, monospace command & cwd, and pill action buttons.
+function mobileWaitingCard() {
   const p = mobileCopy().permission;
   return `
-    <div class="iphone-approval">
-      <div class="iphone-approval-top">
-        <span class="iphone-approval-title">${mobileCopy().command}</span>
-        <span class="iphone-approval-risk">${p.risk}</span>
+    <div class="iphone-waiting-card">
+      <div class="iphone-waiting-head">
+        <span class="iphone-waiting-dot" aria-hidden="true"></span>
+        <strong class="iphone-waiting-title">${p.runCommandTitle}</strong>
       </div>
-      <div class="iphone-approval-detail"><span>${p.cwd}</span><code>${p.cwdValue}</code></div>
-      <div class="iphone-approval-actions">
-        <button type="button" data-mapproval-deny>${p.deny}</button>
-        <button type="button" data-mapproval-always>${p.always}</button>
+      <div class="iphone-waiting-cmd"><code>${mobileCopy().command}</code></div>
+      <div class="iphone-waiting-cwd"><span>${p.cwd}</span><code>${p.cwdValue}</code></div>
+      <div class="iphone-waiting-actions">
         <button type="button" class="is-primary" data-mapproval-approve>${p.approve}</button>
+        <button type="button" class="is-tonal" data-mapproval-always>${p.always}</button>
+        <button type="button" class="is-danger" data-mapproval-deny>${p.deny}</button>
       </div>
     </div>`;
 }
 
-// The timeline's own line for a question the Agent is still on: a way back to
-// the panel, not a second form. A settled approval keeps the same card chrome
-// and swaps the yellow shield for the resolution's own mark.
+// Inline timeline row tracking the permission request status.
 function mobileApprovalRow({ resolved = "" } = {}) {
   const p = mobileCopy().permission;
   const settled = Boolean(resolved);
@@ -6110,35 +6799,49 @@ function mobileApprovalRow({ resolved = "" } = {}) {
 }
 
 function renderMobileApprovalsIdle({ resolved = "" } = {}) {
+  const c = mobileCopy();
   renderPhoneTimeline(approvalThread, [
-    mobileUserBubble(mobileCopy().user),
-    mobileTurnHeader(),
-    mobileReasoning(mobileCopy().reasoning, false),
-    mobileActivity({
-      icon: "square-terminal",
-      action: mobileCopy().actionRun,
-      target: mobileCopy().command,
-      approval: !resolved,
-    }),
+    mobileUserBubble(c.user),
+    mobileSteps([
+      mobileTurnHeader(!resolved),
+      mobileReasoning(c.reasoning, false),
+      mobileActivity({
+        icon: "square-terminal",
+        action: c.actionRun,
+        target: c.command,
+        approval: !resolved,
+        duration: resolved ? "2.1s" : "",
+      }),
+    ]),
     mobileApprovalRow({ resolved }),
   ]);
-  const sheet = document.querySelector("[data-phone-approval-sheet]");
-  if (sheet) {
-    sheet.hidden = Boolean(resolved);
-    sheet.querySelector("[data-phone-approval-body]").innerHTML = mobileApprovalSheet();
+  const dock = document.querySelector("[data-phone-waiting-card]");
+  if (dock) {
+    dock.hidden = Boolean(resolved);
+    dock.innerHTML = resolved ? "" : mobileWaitingCard();
   }
+  const mark = document.querySelector("[data-phone-approval-mark]");
+  if (mark) mark.hidden = Boolean(resolved);
   renderIcons();
   bindMobileApprovalActions();
 }
 
 function settleMobileApproval(resolved) {
-  const sheet = document.querySelector("[data-phone-approval-sheet]");
-  if (sheet) sheet.hidden = true;
+  const c = mobileCopy();
+  const dock = document.querySelector("[data-phone-waiting-card]");
+  if (dock) {
+    dock.hidden = true;
+    dock.innerHTML = "";
+  }
+  const mark = document.querySelector("[data-phone-approval-mark]");
+  if (mark) mark.hidden = true;
   renderPhoneTimeline(approvalThread, [
-    mobileUserBubble(mobileCopy().user),
-    mobileTurnHeader(),
-    mobileReasoning(mobileCopy().reasoning, false),
-    mobileActivity({ icon: "square-terminal", action: mobileCopy().actionRun, target: mobileCopy().command }),
+    mobileUserBubble(c.user),
+    mobileSteps([
+      mobileTurnHeader(false),
+      mobileReasoning(c.reasoning, false),
+      mobileActivity({ icon: "square-terminal", action: c.actionRun, target: c.command, duration: "2.1s" }),
+    ]),
     mobileApprovalRow({ resolved }),
   ]);
 }
@@ -6146,19 +6849,18 @@ function settleMobileApproval(resolved) {
 async function runMobileApprovalsDemo(alive) {
   renderMobileApprovalsIdle();
   mobileSetRunning(true);
-  await mobileSleep(6000); if (!alive()) return;
-  // Untouched: the answer goes in flight — the two secondary decisions leave
-  // and the primary alone wears "Resolving...", dimmed and inert.
-  const sheet = document.querySelector("[data-phone-approval-sheet]");
-  const actions = sheet?.querySelector(".iphone-approval-actions");
+  await mobileSleep(5800); if (!alive()) return;
+  // Untouched: the primary Approve button shifts into the inert Resolving state.
+  const dock = document.querySelector("[data-phone-waiting-card]");
+  const actions = dock?.querySelector(".iphone-waiting-actions");
   if (actions) {
-    actions.innerHTML = `<button type="button" class="is-primary" disabled>${mobileCopy().permission.resolving}</button>`;
+    actions.innerHTML = `<button type="button" class="is-primary is-resolving" disabled>${mobileCopy().permission.resolving}</button>`;
     renderIcons();
   }
   await mobileSleep(1400); if (!alive()) return;
   settleMobileApproval(mobileCopy().permission.approve);
   mobileSetRunning(false);
-  await mobileSleep(3000); if (!alive()) return;
+  await mobileSleep(2800); if (!alive()) return;
 }
 
 // --- Scene: pairing ---------------------------------------------------------

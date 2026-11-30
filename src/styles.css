@@ -1705,8 +1705,14 @@ h3 {
   display: none !important;
 }
 
-.vx-user-bubble {
+.vx-user-bubble-wrap {
+  position: relative;
+  display: inline-flex;
   max-width: 78%;
+}
+
+.vx-user-bubble {
+  max-width: 100%;
   padding: 10px 14px;
   border-radius: 12px;
   background: var(--vx-muted);
@@ -1714,6 +1720,23 @@ h3 {
   color: var(--vx-fg);
   font-size: 12.25px;
   line-height: 1.5;
+}
+
+.vx-user-reaction {
+  position: absolute;
+  right: 8px;
+  bottom: -10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--vx-border);
+  border-radius: 999px;
+  background: var(--vx-card);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  font-size: 11px;
+  line-height: 1;
 }
 
 /* Real app: latest user message shows hover actions (copy / edit) under the
@@ -2844,7 +2867,8 @@ h3 {
   font-size: 10.5px;
 }
 
-/* 20px-radius surface, 136px minimum height, composer-surface tone. */
+/* Session composer: slim 48px single-row pill by default, expanding into
+   a tall multi-line box when toggled. */
 .vx-composer {
   display: flex;
   min-height: 136px;
@@ -2853,7 +2877,77 @@ h3 {
   border-radius: 20px;
   background: var(--vx-composer);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, border-radius 0.2s ease, min-height 0.2s ease;
+}
+
+.vx-composer.is-slim {
+  min-height: 48px;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 24px;
+}
+
+.vx-composer.is-slim .vx-composer-input {
+  min-height: 32px;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.vx-composer.is-slim .vx-composer-placeholder {
+  padding-right: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vx-composer.is-slim .vx-hint-overlay {
+  inset: 0;
+}
+
+.vx-composer.is-slim .vx-composer-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.vx-composer.is-expanded {
+  min-height: 184px;
+  flex-direction: column;
+  padding: 10px 10px 8px;
+  border-radius: 20px;
+}
+
+.vx-composer.is-expanded .vx-composer-plus {
+  display: none;
+}
+
+.vx-composer.is-expanded .vx-composer-input {
+  min-height: 118px;
+  padding: 4px 4px 8px;
+}
+
+.vx-composer.is-expanded .vx-composer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--vx-border) 55%, transparent);
+}
+
+.vx-composer-expand .is-collapse {
+  display: none;
+}
+
+.vx-composer.is-expanded .vx-composer-expand .is-expand {
+  display: none;
+}
+
+.vx-composer.is-expanded .vx-composer-expand .is-collapse {
+  display: block;
 }
 
 .vx-composer.is-sent {
@@ -2869,14 +2963,11 @@ h3 {
   display: flex;
   min-height: 80px;
   flex: 1;
+  min-width: 0;
   align-items: flex-start;
   gap: 7px;
   padding: 10.5px 10.5px 3.5px;
   transition: min-height 0.22s ease;
-}
-
-.vx-composer.is-expanded .vx-composer-input {
-  min-height: 240px;
 }
 
 .vx-composer-placeholder {
@@ -2922,6 +3013,249 @@ h3 {
   background: var(--vx-primary);
   animation: vx-blink 1.1s steps(2) infinite;
   flex: none;
+}
+
+/* Quiet footer row beneath the slim session composer: workspace badge left,
+   schedule + terminal + interactive token usage hover ring right. */
+.vx-composer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 28px;
+  padding: 2px 6px 0;
+}
+
+.vx-composer-proj {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vx-muted-fg);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.vx-composer-proj img {
+  width: 13px;
+  height: 13px;
+  opacity: 0.85;
+}
+
+.vx-composer-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.vx-usage-hover-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.vx-usage-hover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 45;
+  width: 268px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: #131316;
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.82);
+  animation: vx-menu-in 0.16s ease;
+}
+
+.vx-usage-hover-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.vx-usage-hover-tabs button {
+  flex: 1;
+  height: 24px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--vx-muted-fg);
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.vx-usage-hover-tabs button.is-active {
+  background: var(--vx-bg);
+  color: var(--vx-fg);
+}
+
+.vx-usage-hover-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vx-uh-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--vx-muted-fg);
+}
+
+.vx-uh-row strong {
+  color: var(--vx-fg);
+  font-family: var(--vx-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.vx-uh-bar {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vx-uh-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #3b82f6;
+}
+
+.vx-uh-bar.is-ok span {
+  background: #00c950;
+}
+
+.vx-uh-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.vx-uh-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 7px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.vx-uh-grid small {
+  color: var(--vx-faint);
+  font-size: 9.5px;
+}
+
+.vx-uh-grid b {
+  color: var(--vx-fg);
+  font-family: var(--vx-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.vx-uh-mapbar {
+  display: flex;
+  height: 8px;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.vx-uh-mapbar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.vx-uh-maprows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vx-uh-maprows > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--vx-muted-fg);
+}
+
+.vx-uh-maprows span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vx-uh-maprows b {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.vx-uh-maprows strong {
+  color: var(--vx-fg);
+  font-family: var(--vx-mono);
+  font-weight: 500;
+}
+
+.vx-uh-qhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--vx-fg);
+}
+
+.vx-uh-live {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 201, 80, 0.14);
+  color: var(--vx-success);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.vx-usage-hover-foot {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vx-usage-hover-foot button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--vx-fg);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.vx-usage-hover-foot button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vx-usage-hover-foot button svg {
+  width: 12px;
+  height: 12px;
+  color: var(--vx-muted-fg);
 }
 
 .vx-composer-side {
@@ -2971,6 +3305,30 @@ h3 {
   white-space: nowrap;
 }
 
+.vx-chip.is-unified {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--vx-muted) 55%, transparent);
+  font-size: 11.5px;
+}
+
+.vx-chip.is-unified:hover {
+  background: var(--vx-muted);
+}
+
+.vx-chip-effort {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(0, 201, 80, 0.14);
+  color: #00c950;
+  font-size: 10px;
+  font-weight: 600;
+}
+
 .vx-chip > span {
   flex: none;
 }
@@ -3015,8 +3373,8 @@ h3 {
   flex: none;
 }
 
-/* Model-provider chip dropdown: floats above the composer foot like the
-   app's runtime picker (search row, account groups, check on selection). */
+/* Model-provider chip dropdown: two-pane docked menu with models on the left
+   and run options (thinking depth, mode, features) on the right. */
 .vx-picker {
   position: relative;
 }
@@ -3035,6 +3393,104 @@ h3 {
   background: #131316;
   box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.8);
   animation: vx-menu-in 0.16s ease;
+}
+
+.vx-picker-menu.is-docked {
+  width: 448px;
+  flex-direction: row;
+  padding: 0;
+  overflow: hidden;
+}
+
+.vx-picker-col {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+}
+
+.vx-picker-col.is-models {
+  flex: 1 1 256px;
+  min-width: 0;
+}
+
+.vx-picker-col.is-options {
+  flex: 0 0 188px;
+  gap: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.vx-picker-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 7px 8px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--vx-muted-fg);
+  font-size: 11px;
+}
+
+.vx-picker-foot svg {
+  width: 12px;
+  height: 12px;
+}
+
+.vx-picker-opthead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 4px;
+  color: var(--vx-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.vx-picker-opthead svg {
+  width: 12px;
+  height: 12px;
+  color: var(--vx-muted-fg);
+}
+
+.vx-picker-optrow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.vx-picker-optrow small {
+  color: var(--vx-faint);
+  font-size: 10px;
+}
+
+.vx-picker-optval {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--vx-fg);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.vx-picker-optval svg {
+  width: 12px;
+  height: 12px;
+}
+
+.vx-picker-optval svg.is-effort {
+  color: #00a63e;
+}
+
+.vx-picker-optval svg.is-mode {
+  color: #008236;
+}
+
+.vx-picker-optval svg.is-feature {
+  color: #14b8a6;
 }
 
 .vx-picker-search {
@@ -3116,13 +3572,12 @@ h3 {
   display: block;
 }
 
-/* The 32px usage-ring button: a conic progress circle coloured by how much
-   of the context window the session has consumed. */
+/* The compact usage-ring button inside the quiet footer row. */
 .vx-token-btn {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   flex: none;
   border: 0;
   border-radius: 6px;
@@ -3135,17 +3590,17 @@ h3 {
 }
 
 .vx-token-btn:hover .vx-token-ring {
-  background: conic-gradient(var(--vx-primary) 0 62%, color-mix(in srgb, var(--vx-muted-fg) 30%, transparent) 62% 100%);
+  background: conic-gradient(var(--vx-primary) 0 38%, color-mix(in srgb, var(--vx-muted-fg) 30%, transparent) 38% 100%);
 }
 
 .vx-token-ring {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: conic-gradient(var(--vx-muted-fg) 0 62%, color-mix(in srgb, var(--vx-muted-fg) 30%, transparent) 62% 100%);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.6px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.6px));
+  background: conic-gradient(var(--vx-muted-fg) 0 38%, color-mix(in srgb, var(--vx-muted-fg) 30%, transparent) 38% 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2.1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2.1px));
 }
 
 /* 32px pill; the home panel's submit is 40px. */
@@ -3466,16 +3921,19 @@ h3 {
 .vx-mgmt-nav button {
   display: flex;
   height: 34px;
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   align-items: center;
   justify-content: center;
-  gap: 3.5px;
+  gap: 3px;
+  padding: 0 4px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 7px;
   background: transparent;
   color: var(--vx-muted-fg);
   cursor: pointer;
-  font-size: 12.25px;
+  font-size: 11px;
+  white-space: nowrap;
 }
 
 .vx-mgmt-nav button:hover {
@@ -3489,8 +3947,9 @@ h3 {
 }
 
 .vx-mgmt-nav button svg {
-  width: 12.25px;
-  height: 12.25px;
+  width: 11.5px;
+  height: 11.5px;
+  flex: none;
 }
 
 .vx-mgmt-search {
@@ -4625,6 +5084,211 @@ h3 {
   height: 15px;
 }
 
+/* Providers & Local Gateway workspace */
+.vx-mgmt-prov-list {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  overflow: auto;
+}
+
+.vx-mgmt-prov-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--vx-border) 65%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vx-bg) 70%, transparent);
+  cursor: pointer;
+  text-align: left;
+}
+
+.vx-mgmt-prov-row:hover {
+  background: var(--vx-muted);
+  border-color: transparent;
+}
+
+.vx-mgmt-prov-row.is-selected {
+  background: color-mix(in srgb, var(--vx-primary) 8%, transparent);
+  border-color: rgba(228, 228, 231, 0.24);
+}
+
+.vx-mgmt-prov-col {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vx-mgmt-prov-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vx-mgmt-prov-top strong {
+  overflow: hidden;
+  color: var(--vx-fg);
+  font-size: 12.25px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vx-mgmt-prov-col small {
+  overflow: hidden;
+  color: var(--vx-muted-fg);
+  font-family: var(--vx-mono);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vx-mgmt-gw-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 201, 80, 0.12);
+  color: var(--vx-success);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.vx-mgmt-gw-pill.is-lg {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.vx-gw-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vx-success);
+}
+
+.vx-mgmt-bound-marks {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+}
+
+.vx-mgmt-bound-marks img {
+  width: 13px;
+  height: 13px;
+  opacity: 0.85;
+}
+
+.vx-mgmt-prov-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vx-mgmt-gw-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--vx-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vx-muted) 45%, transparent);
+}
+
+.vx-mgmt-gw-tabs button {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vx-muted-fg);
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.vx-mgmt-gw-tabs button.is-active {
+  background: var(--vx-bg);
+  color: var(--vx-fg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.vx-mgmt-gw-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vx-mgmt-gw-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+
+.vx-mgmt-gw-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(9, 9, 11, 0.45);
+}
+
+.vx-mgmt-gw-stat small {
+  color: var(--vx-muted-fg);
+  font-size: 10.5px;
+}
+
+.vx-mgmt-gw-stat strong {
+  color: var(--vx-fg);
+  font-family: var(--vx-mono);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.vx-mgmt-bound-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+
+.vx-mgmt-bound-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(9, 9, 11, 0.55);
+  color: var(--vx-fg);
+  font-size: 11.5px;
+}
+
+.vx-mgmt-bound-chip img {
+  width: 14px;
+  height: 14px;
+}
+
+.vx-mgmt-bound-chip em {
+  color: var(--vx-muted-fg);
+  font-style: normal;
+  font-size: 10.5px;
+}
+
 /* --- Usage statistics ------------------------------------------------------ */
 
 .vx-usage {
@@ -5052,6 +5716,299 @@ h3 {
   font-size: 11px;
   font-weight: 500;
   text-align: right;
+}
+
+/* Usage insights row: Token composition + Ranked breakdown */
+.vx-usage-insights {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vx-usage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(24, 24, 27, 0.55);
+}
+
+.vx-usage-cardhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vx-usage-cardhead strong {
+  color: var(--vx-fg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vx-usage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--vx-muted-fg);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.vx-usage-pill b {
+  color: var(--vx-success);
+  font-family: var(--vx-mono);
+  font-weight: 600;
+}
+
+.vx-usage-pill.is-live {
+  background: rgba(0, 201, 80, 0.12);
+  color: var(--vx-success);
+}
+
+.vx-usage-compbar {
+  display: flex;
+  height: 9px;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.vx-usage-compbar span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.35s ease;
+}
+
+.vx-usage-comprows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vx-usage-comprow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.vx-usage-complabel {
+  display: inline-flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  color: var(--vx-muted-fg);
+}
+
+.vx-usage-complabel i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.vx-usage-comprow strong {
+  color: var(--vx-fg);
+  font-family: var(--vx-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.vx-usage-comprow small {
+  width: 30px;
+  color: var(--vx-faint);
+  font-family: var(--vx-mono);
+  font-size: 10px;
+  text-align: right;
+}
+
+.vx-usage-seg.is-compact {
+  height: 24px;
+  padding: 2px;
+}
+
+.vx-usage-seg.is-compact button {
+  height: 20px;
+  padding: 0 7px;
+  font-size: 10.5px;
+}
+
+.vx-usage-rankedlist {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vx-usage-rankedlist .vx-usage-modelname {
+  width: 120px;
+  font-size: 11px;
+}
+
+.vx-usage-rankedlist .vx-usage-modelbar {
+  height: 10px;
+}
+
+.vx-usage-rankedlist .vx-usage-modelrow b {
+  width: 48px;
+  font-size: 10.5px;
+}
+
+/* Subscription accounts & quotas strip */
+.vx-usage-quotas {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(24, 24, 27, 0.55);
+}
+
+.vx-usage-qhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vx-usage-qtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.vx-usage-qtitle svg {
+  width: 14px;
+  height: 14px;
+  color: var(--vx-muted-fg);
+}
+
+.vx-usage-qtitle strong {
+  color: var(--vx-fg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vx-usage-qgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.vx-usage-qcard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  background: rgba(9, 9, 11, 0.45);
+}
+
+.vx-usage-qcard-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vx-usage-qmark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.vx-usage-qmark img {
+  width: 15px;
+  height: 15px;
+}
+
+.vx-usage-qcard-head > div {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.vx-usage-qcard-head strong {
+  overflow: hidden;
+  color: var(--vx-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vx-usage-qcard-head small {
+  color: var(--vx-muted-fg);
+  font-size: 10px;
+}
+
+.vx-usage-qlive {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(0, 201, 80, 0.12);
+  color: var(--vx-success);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.vx-usage-qlive.is-muted {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--vx-muted-fg);
+  font-family: var(--vx-mono);
+}
+
+.vx-usage-qmeter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vx-usage-qmrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--vx-muted-fg);
+}
+
+.vx-usage-qmrow b {
+  color: var(--vx-fg);
+  font-family: var(--vx-mono);
+  font-weight: 500;
+}
+
+.vx-usage-qbar {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vx-usage-qbar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #00c950;
 }
 
 .vx-usage-dims {
@@ -6152,16 +7109,18 @@ h3 {
   background: var(--vx-border);
 }
 
-/* 36px tab strip — the same metrics the session-group pane uses. */
+/* 36px folder-style tab strip matching the latest Vibex workspace pane. */
 .vx-preview-tabs {
   display: flex;
   height: 36px;
   flex: none;
-  align-items: stretch;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 4px 6px 0;
   overflow-x: auto;
   overflow-y: hidden;
   border-bottom: 1px solid var(--vx-border);
-  background: color-mix(in srgb, var(--vx-muted) 30%, transparent);
+  background: color-mix(in srgb, var(--vx-muted) 35%, transparent);
   scrollbar-width: none;
 }
 
@@ -6172,39 +7131,43 @@ h3 {
 .vx-preview-tab {
   position: relative;
   display: flex;
-  height: 100%;
+  height: 31px;
   flex: none;
   align-items: center;
   gap: 6px;
-  padding: 0 8px;
-  border-right: 1px solid var(--vx-border);
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
   background: transparent;
   color: var(--vx-muted-fg);
   font-size: 12px;
   white-space: nowrap;
 }
 
+.vx-preview-tab:not(.is-active)::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: -1px;
+  bottom: 7px;
+  width: 1px;
+  background: color-mix(in srgb, var(--vx-border) 75%, transparent);
+}
+
 .vx-preview-tab:hover {
-  background: color-mix(in srgb, var(--vx-muted) 45%, transparent);
+  background: color-mix(in srgb, var(--vx-muted) 50%, transparent);
   color: var(--vx-fg);
 }
 
 .vx-preview-tab.is-active {
+  z-index: 1;
+  height: 32px;
+  margin-bottom: -1px;
+  border-color: var(--vx-border);
   background: var(--vx-bg);
   color: var(--vx-fg);
   box-shadow: none;
-}
-
-/* The active tab carries a 2px accent bar along its top edge. */
-.vx-preview-tab.is-active::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 2px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--vx-primary) 80%, transparent);
 }
 
 /* A file tab names the file first and its parent directory in a quieter tone. */
@@ -6732,6 +7695,128 @@ h3 {
   position: absolute;
   top: 10px;
   right: 10px;
+}
+
+.vx-pairing-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vx-pairing-mode-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--vx-border-soft);
+  border-radius: 8px;
+  background: rgba(39, 39, 42, 0.28);
+}
+
+.vx-pairing-mode-tabs button {
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vx-muted-fg);
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.vx-pairing-mode-tabs button:hover {
+  color: var(--vx-fg);
+}
+
+.vx-pairing-mode-tabs button.is-active {
+  background: var(--vx-selected);
+  color: var(--vx-fg);
+}
+
+.vx-pairing-other {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vx-pairing-other-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 3px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--vx-muted-fg);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.vx-pairing-other-toggle:hover {
+  color: var(--vx-fg);
+}
+
+.vx-pairing-other-toggle svg {
+  width: 13px;
+  height: 13px;
+}
+
+.vx-pairing-other-toggle .is-open {
+  display: none;
+}
+
+.vx-pairing-other-toggle[aria-expanded="true"] .is-closed {
+  display: none;
+}
+
+.vx-pairing-other-toggle[aria-expanded="true"] .is-open {
+  display: block;
+}
+
+.vx-pairing-dev-summary {
+  color: var(--vx-muted-fg);
+  font-size: 11.5px;
+}
+
+.vx-pairing-dev-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  background: rgba(9, 9, 11, 0.45);
+}
+
+.vx-pairing-dev-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vx-pairing-dev-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vx-pairing-dev-head strong {
+  color: var(--vx-fg);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.vx-pairing-dev-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vx-muted-fg);
+  font-size: 11px;
 }
 
 .vx-pairing-page {
@@ -8523,6 +9608,113 @@ h3 {
   background: rgba(9, 9, 11, 0.04);
 }
 
+/* Light-mode overrides for updated desktop showcase components */
+.desktop-app.is-light .vx-user-reaction {
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.desktop-app.is-light .vx-chip-effort {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+.desktop-app.is-light .vx-usage-hover {
+  border-color: rgba(9, 9, 11, 0.12);
+  background: #ffffff;
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.18);
+}
+
+.desktop-app.is-light .vx-usage-hover-tabs {
+  background: rgba(9, 9, 11, 0.06);
+}
+
+.desktop-app.is-light .vx-uh-bar {
+  background: rgba(9, 9, 11, 0.08);
+}
+
+.desktop-app.is-light .vx-uh-grid > div {
+  background: rgba(9, 9, 11, 0.04);
+}
+
+.desktop-app.is-light .vx-usage-hover-foot {
+  border-top-color: rgba(9, 9, 11, 0.08);
+}
+
+.desktop-app.is-light .vx-usage-hover-foot button {
+  border-color: rgba(9, 9, 11, 0.12);
+  background: rgba(9, 9, 11, 0.03);
+}
+
+.desktop-app.is-light .vx-usage-hover-foot button:hover {
+  background: rgba(9, 9, 11, 0.07);
+}
+
+.desktop-app.is-light .vx-picker-col.is-options {
+  border-left-color: rgba(9, 9, 11, 0.08);
+  background: rgba(9, 9, 11, 0.02);
+}
+
+.desktop-app.is-light .vx-picker-foot {
+  border-top-color: rgba(9, 9, 11, 0.08);
+}
+
+.desktop-app.is-light .vx-picker-optrow {
+  border-color: rgba(9, 9, 11, 0.08);
+  background: rgba(9, 9, 11, 0.03);
+}
+
+.desktop-app.is-light .vx-mgmt-prov-row.is-selected {
+  border-color: rgba(9, 9, 11, 0.16);
+}
+
+.desktop-app.is-light .vx-mgmt-gw-stat,
+.desktop-app.is-light .vx-mgmt-bound-chip {
+  border-color: rgba(9, 9, 11, 0.09);
+  background: rgba(9, 9, 11, 0.03);
+}
+
+.desktop-app.is-light .vx-usage-card,
+.desktop-app.is-light .vx-usage-quotas {
+  border-color: rgba(9, 9, 11, 0.09);
+  background: rgba(9, 9, 11, 0.025);
+}
+
+.desktop-app.is-light .vx-usage-pill {
+  background: rgba(9, 9, 11, 0.06);
+}
+
+.desktop-app.is-light .vx-usage-pill.is-live {
+  background: rgba(22, 163, 74, 0.1);
+}
+
+.desktop-app.is-light .vx-usage-compbar,
+.desktop-app.is-light .vx-usage-qbar {
+  background: rgba(9, 9, 11, 0.08);
+}
+
+.desktop-app.is-light .vx-usage-qcard {
+  border-color: rgba(9, 9, 11, 0.09);
+  background: #ffffff;
+}
+
+.desktop-app.is-light .vx-usage-qmark {
+  background: rgba(9, 9, 11, 0.05);
+}
+
+.desktop-app.is-light .vx-usage-qlive.is-muted {
+  background: rgba(9, 9, 11, 0.06);
+}
+
+.desktop-app.is-light .vx-pairing-mode-tabs {
+  background: rgba(9, 9, 11, 0.06);
+}
+
+.desktop-app.is-light .vx-pairing-dev-card {
+  border-color: rgba(9, 9, 11, 0.09);
+  background: rgba(9, 9, 11, 0.03);
+}
+
 /* The request code chip keeps its dark-on-white look in both appearances. */
 
 /* Sweep handle ------------------------------------------------------------ */
@@ -10297,64 +11489,102 @@ h3 {
   --iphone-status-h: 46px;
 }
 
-/* App chrome — every value here is one of the mobile app's own tokens
-   (apps/mobile/src/theme.rs) resolved against the vibex-dark palette:
-   48px header with 44px leading and 36px trailing targets, 10px cards, 8px
-   controls, a 14px composer, and #0d0d0d / #181818 / #232323 / #141414
-   surfaces. */
+/* App chrome — rebuilt 1:1 with crates/vibex-mobile-ui (floating 3-control
+   capsule header over a top gradient veil, rail-connected timeline steps,
+   elevated changed-files card, inline waiting approval dock above the
+   borderless composer, and grouped project drawer cards on #0d0d0d). */
 
-.iphone-nav {
-  display: flex;
-  flex: none;
-  align-items: center;
-  height: 48px;
-  margin-top: var(--iphone-status-h);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: #0d0d0d;
+.iphone-top-veil {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  height: calc(var(--iphone-status-h) + 64px);
+  background: linear-gradient(
+    to bottom,
+    #0d0d0d 0%,
+    rgba(13, 13, 13, 0.94) 52%,
+    rgba(13, 13, 13, 0.55) 80%,
+    rgba(13, 13, 13, 0) 100%
+  );
+  pointer-events: none;
 }
 
-/* Menu and recall are full touch targets; the search and rail pair at the
-   trailing edge are narrower, exactly as the header resolves them. */
-.iphone-nav-btn {
+.iphone-nav-float {
+  position: absolute;
+  top: calc(var(--iphone-status-h) + 6px);
+  right: 12px;
+  left: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+}
+
+.iphone-nav-circle {
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 48px;
-  color: rgba(229, 229, 229, 0.78);
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(24, 24, 24, 0.92);
+  color: rgba(229, 229, 229, 0.86);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
-.iphone-nav-btn.is-trailing {
-  width: 36px;
+.iphone-nav-circle svg {
+  width: 17px;
+  height: 17px;
 }
 
-.iphone-nav-btn svg {
-  width: 18px;
-  height: 18px;
+.iphone-nav-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #00c950;
 }
 
-.iphone-nav-title {
+.iphone-nav-pill {
   display: flex;
   flex: 1;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 6px;
   min-width: 0;
-  padding: 0 4px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(24, 24, 24, 0.92);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
-.iphone-nav-title strong {
+.iphone-nav-pill strong {
   overflow: hidden;
   color: #e5e5e5;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* The title's trailing mark is the session row's own status column read at
-   header size: the working pulse, the yellow question mark while the Agent is
-   parked on the reader, and nothing at all once the session settles. */
+.iphone-nav-caret {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: #a1a1a1;
+}
+
+/* Status indicator inside the floating title pill: working ring while live,
+   yellow circle-help while awaiting approval, hidden once settled. */
 .iphone-nav-mark {
   display: none;
   place-items: center;
@@ -10364,6 +11594,10 @@ h3 {
 .iphone-nav-mark.is-running,
 .iphone-nav-mark.is-attention {
   display: grid;
+}
+
+.iphone-nav-mark[hidden] {
+  display: none;
 }
 
 .iphone-nav-mark > * {
@@ -10384,37 +11618,51 @@ h3 {
   color: #efb000;
 }
 
-/* Timeline — the transcript scrolls like the app's session view */
+/* Timeline — clears the floating capsule header at the top and flows cleanly
+   above the borderless composer. */
 
 .iphone-thread {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 2px;
+  gap: 10px;
   min-height: 0;
-  padding: 8px 12px 10px;
+  padding: calc(var(--iphone-status-h) + 58px) 14px 14px;
   overflow-y: auto;
   scrollbar-width: none;
+  background: #0d0d0d;
 }
 
 .iphone-thread::-webkit-scrollbar {
   display: none;
 }
 
-/* User rows are the app's own message cards: 78% measure, a 14px radius whose
-   top-right corner is square, on the composer surface, with the timestamp and
-   the copy/share actions on a meta line beneath. */
+/* User bubble: timestamp above right, rounded-18px surface with 👀 reaction
+   badge tucked onto bottom-right corner, pencil/copy/share actions below. */
 .iphone-user {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 2px;
+  gap: 4px;
+}
+
+.iphone-user-time {
+  padding-right: 4px;
+  color: #737373;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.iphone-msg-wrap {
+  position: relative;
+  display: inline-flex;
+  max-width: 82%;
 }
 
 .iphone-msg {
   color: #e5e5e5;
-  font-size: 17px;
-  line-height: 1.45;
+  font-size: 15.5px;
+  line-height: 1.48;
 }
 
 .iphone-msg p {
@@ -10422,124 +11670,224 @@ h3 {
 }
 
 .iphone-msg.is-user {
-  max-width: 78%;
-  padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px 0 14px 14px;
-  background: #141414;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px 18px 6px 18px;
+  background: #1b1b1d;
+}
+
+.iphone-user-reaction {
+  position: absolute;
+  right: 10px;
+  bottom: -11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: #232325;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  font-size: 12px;
+  line-height: 1;
 }
 
 .iphone-msg.is-agent {
-  margin-top: 12px;
+  margin-top: 2px;
+  padding: 0 2px;
 }
 
 .iphone-msg-meta {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 4px;
-  padding-right: 2px;
-  color: #a1a1a1;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
+  gap: 10px;
+  margin-top: 8px;
+  padding-right: 4px;
+  color: #737373;
 }
 
 .iphone-msg-meta svg {
-  width: 14px;
-  height: 14px;
+  width: 13.5px;
+  height: 13.5px;
 }
 
-/* Every process line is the same 51px disclosure button the app draws, in the
-   muted tone it paints them with. */
+/* Rail-connected process steps (turn header + reasoning + tool activities):
+   a continuous 1px vertical rail connects the 16px icon slots. */
+.iphone-steps {
+  display: flex;
+  flex-direction: column;
+}
 
-.iphone-turn,
-.iphone-reason,
-.iphone-activity {
+.iphone-step {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 4px;
-  min-height: 51px;
+  gap: 10px;
+  min-height: 36px;
   color: #a1a1a1;
-  font-size: 15px;
+  font-size: 14px;
 }
 
-.iphone-turn svg,
-.iphone-reason svg,
-.iphone-activity svg {
+.iphone-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 9.5px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.iphone-step:first-child::before {
+  top: 50%;
+}
+
+.iphone-step:last-child::before {
+  bottom: 50%;
+}
+
+.iphone-step:only-child::before {
+  display: none;
+}
+
+.iphone-step-rail {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
   flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #0d0d0d;
+  color: #8a8a8f;
+}
+
+.iphone-step-rail img {
   width: 15px;
   height: 15px;
 }
 
-.iphone-turn span,
-.iphone-reason-label {
+.iphone-step-rail svg {
+  width: 14px;
+  height: 14px;
+}
+
+.iphone-step.is-live .iphone-step-rail {
+  color: #51a2ff;
+}
+
+.iphone-step.is-failed .iphone-step-rail {
+  color: #ff6467;
+}
+
+.iphone-step-body {
+  display: flex;
   flex: 1;
-  overflow: hidden;
   min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.iphone-turn-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #d4d4d8;
+  font-size: 14px;
+  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.iphone-turn img {
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-
-/* The reasoning row leads with the brain, then the one-line preview, then its
-   own disclosure chevron. */
-.iphone-reason > svg:first-child {
-  margin-right: 5px;
-}
-
-/* One tool call: the glyph in a 25px slot, the verb, the target, an optional
-   yellow "Approval" tag, and the chevron against the trailing edge. A path
-   target wears the app's 4px code chip. */
-.iphone-activity-icon {
-  margin-right: 5px;
+.iphone-reason-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #9e9ea4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .iphone-activity-action {
   flex: none;
+  color: #d4d4d8;
+  font-weight: 500;
 }
 
 .iphone-activity-target {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   overflow: hidden;
   min-width: 0;
+  color: #8f8f96;
+  font-family: var(--vx-mono);
+  font-size: 12.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.iphone-activity-target.is-chip {
-  padding: 0 4px;
-  border-radius: 4px;
-  background: #232323;
+.iphone-activity-diff {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--vx-mono);
+  font-size: 11.5px;
+}
+
+.iphone-activity-diff ins {
+  color: #00c950;
+  text-decoration: none;
+}
+
+.iphone-activity-diff del {
+  color: #ff6467;
+  text-decoration: none;
+}
+
+.iphone-activity-dur {
+  flex: none;
+  color: #737373;
+  font-family: var(--vx-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 .iphone-activity-approval {
   flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(239, 176, 0, 0.14);
   color: #efb000;
-  font-size: 13px;
+  font-size: 11.5px;
+  font-weight: 500;
 }
 
-.iphone-activity-chevron {
+.iphone-step-chevron {
+  flex: none;
+  width: 14px;
+  height: 14px;
   margin-left: auto;
+  color: #636369;
 }
 
-.iphone-activity.is-failed,
-.iphone-activity.is-failed .iphone-activity-approval {
+.iphone-step.is-failed,
+.iphone-step.is-failed .iphone-activity-action,
+.iphone-step.is-failed .iphone-activity-approval {
   color: #ff6467;
 }
 
-/* A live label shimmers — the app's own streaming treatment. */
+/* Streaming shimmer for live turn/reasoning/activity labels. */
+.iphone-turn-label.is-live,
 .iphone-activity-target.is-live,
 .iphone-reason-label.is-live {
   background: linear-gradient(
     90deg,
     rgba(161, 161, 161, 0.78) 0%,
     rgba(161, 161, 161, 0.78) 38%,
-    #e5e5e5 50%,
+    #f4f4f5 50%,
     rgba(161, 161, 161, 0.78) 62%,
     rgba(161, 161, 161, 0.78) 100%
   );
@@ -10560,46 +11908,136 @@ h3 {
   }
 }
 
-/* The changed-files row: a plain 40px line, the blue file-code glyph, and the
-   count at the caption step. It is not a pill and it is never green. */
-.iphone-changes {
+/* Elevated changed-files summary card (16px radius, 32px icon tile, hairline rows). */
+.iphone-changes-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: #181818;
+}
+
+.iphone-changes-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 2px;
-  color: rgba(229, 229, 229, 0.78);
-  font-size: 14px;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.iphone-changes svg {
+.iphone-changes-tile {
+  display: grid;
+  place-items: center;
   flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(81, 162, 255, 0.14);
+  color: #51a2ff;
+}
+
+.iphone-changes-tile svg {
   width: 16px;
   height: 16px;
-  color: #4ca5ff;
 }
 
-/* The timeline's own line for a question the Agent is still on: a way back to
-   the panel, not a second form. */
+.iphone-changes-head strong {
+  color: #e5e5e5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.iphone-changes-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.iphone-change-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.iphone-change-row:first-child {
+  border-top: 0;
+}
+
+.iphone-change-meta {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.iphone-change-meta strong {
+  overflow: hidden;
+  color: #e5e5e5;
+  font-family: var(--vx-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iphone-change-meta small {
+  overflow: hidden;
+  color: #737373;
+  font-family: var(--vx-mono);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iphone-change-diff {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--vx-mono);
+  font-size: 11.5px;
+}
+
+.iphone-change-diff ins {
+  color: #00c950;
+  text-decoration: none;
+}
+
+.iphone-change-diff del {
+  color: #ff6467;
+  text-decoration: none;
+}
+
+.iphone-change-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: #636369;
+}
+
+/* Inline timeline row tracking a permission request status. */
 .iphone-approval-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
-  border: 1px solid rgba(239, 176, 0, 0.42);
-  border-radius: 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(239, 176, 0, 0.36);
+  border-radius: 12px;
   background: #181818;
-  font-size: 15px;
+  font-size: 13.5px;
 }
 
 .iphone-approval-row.is-settled {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.09);
 }
 
 .iphone-approval-row > svg {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   color: #efb000;
 }
 
@@ -10612,6 +12050,8 @@ h3 {
   overflow: hidden;
   min-width: 0;
   color: #e5e5e5;
+  font-family: var(--vx-mono);
+  font-size: 12.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -10619,7 +12059,8 @@ h3 {
 .iphone-approval-row-state {
   flex: none;
   color: #efb000;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .iphone-approval-row.is-settled .iphone-approval-row-state {
@@ -10627,34 +12068,24 @@ h3 {
 }
 
 .iphone-approval-row-chevron {
-  color: #a1a1a1 !important;
+  color: #636369 !important;
 }
 
-/* The permission panel, pulled up from the bottom edge on the sheet's own
-   radius. Its body is the app's approval form: the request's title beside its
-   risk pill, the request's details, and the three decisions in one foot. */
-.iphone-sheet {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  max-height: 62%;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 22px 22px 0 0;
-  background: #181818;
-  animation: iphone-sheet-in 260ms ease both;
+/* Inline waiting approval card docked directly above the composer. */
+.iphone-waiting-dock {
+  flex: none;
+  padding: 0 12px 6px;
+  background: #0d0d0d;
+  animation: iphone-sheet-in 240ms ease both;
 }
 
-.iphone-sheet[hidden] {
+.iphone-waiting-dock[hidden] {
   display: none;
 }
 
 @keyframes iphone-sheet-in {
   from {
-    transform: translateY(14%);
+    transform: translateY(10px);
     opacity: 0;
   }
 
@@ -10664,177 +12095,134 @@ h3 {
   }
 }
 
-.iphone-sheet-grabber {
-  flex: none;
-  width: 36px;
-  height: 4px;
-  margin: 8px auto 0;
-  border-radius: 999px;
-  background: rgba(161, 161, 161, 0.55);
-}
-
-.iphone-sheet-head {
-  display: flex;
-  flex: none;
-  align-items: center;
-  height: 56px;
-  padding: 0 4px 0 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.iphone-sheet-head strong {
-  flex: 1;
-  overflow: hidden;
-  color: #e5e5e5;
-  font-size: 18px;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.iphone-sheet-close {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  color: #a1a1a1;
-}
-
-.iphone-sheet-close svg {
-  width: 18px;
-  height: 18px;
-}
-
-.iphone-sheet-body {
-  flex: 1;
-  min-height: 0;
-  padding: 12px;
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.iphone-sheet-body::-webkit-scrollbar {
-  display: none;
-}
-
-.iphone-approval {
+.iphone-waiting-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  padding: 13px 14px;
+  border: 1px solid rgba(239, 176, 0, 0.28);
+  border-radius: 18px;
+  background: #18181a;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
 }
 
-.iphone-approval-top {
+.iphone-waiting-head {
   display: flex;
-  gap: 8px;
   align-items: center;
-}
-
-.iphone-approval-title {
-  flex: 1;
-  overflow: hidden;
-  min-width: 0;
-  color: #e5e5e5;
-  font-size: 17px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* The request's risk category: the app's yellow pill, radius 999, at the
-   micro step. */
-.iphone-approval-risk {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(239, 176, 0, 0.14);
-  color: #efb000;
-  font-size: 13px;
-}
-
-.iphone-approval-detail {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  justify-content: space-between;
-  font-size: 15px;
-}
-
-.iphone-approval-detail span {
-  flex: none;
-  color: #a1a1a1;
-}
-
-.iphone-approval-detail code {
-  overflow: hidden;
-  color: rgba(229, 229, 229, 0.78);
-  font-family: "Lilex", monospace;
-  text-align: right;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Deny, Always allow and Approve share one 44px foot; the primary wears the
-   app's solid plate, the two secondaries its dim card fill. */
-.iphone-approval-actions {
-  display: flex;
   gap: 8px;
-  margin-top: 4px;
 }
 
-.iphone-approval-actions button,
-.iphone-approval-resolved {
+.iphone-waiting-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 999px;
+  background: #efb000;
+  box-shadow: 0 0 0 3px rgba(239, 176, 0, 0.16);
+}
+
+.iphone-waiting-title {
+  color: #f4f4f5;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.iphone-waiting-cmd {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #111113;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.iphone-waiting-cmd code {
+  display: block;
+  overflow: hidden;
+  color: #e5e5e5;
+  font-family: "Lilex", var(--vx-mono);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iphone-waiting-cwd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.iphone-waiting-cwd span {
+  flex: none;
+  color: #8a8a8f;
+}
+
+.iphone-waiting-cwd code {
+  overflow: hidden;
+  color: #b4b4bb;
+  font-family: "Lilex", var(--vx-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iphone-waiting-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.iphone-waiting-actions button {
   display: inline-flex;
   flex: 1;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  height: 38px;
   padding: 0 8px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  background: #232323;
-  color: #e5e5e5;
+  border: 0;
+  border-radius: 14px;
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.iphone-approval-actions button {
   cursor: pointer;
   transition: opacity 150ms ease;
 }
 
-.iphone-approval-actions button:hover {
-  opacity: 0.82;
+.iphone-waiting-actions button:hover {
+  opacity: 0.86;
 }
 
-.iphone-approval-actions button.is-primary {
-  border-color: #e4e4e7;
-  background: #e4e4e7;
-  color: #060606;
+.iphone-waiting-actions button.is-primary {
+  background: #f4f4f5;
+  color: #09090b;
 }
 
-.iphone-approval-actions button[disabled] {
-  opacity: 0.45;
+.iphone-waiting-actions button.is-tonal {
+  background: #27272a;
+  color: #e5e5e5;
+}
+
+.iphone-waiting-actions button.is-danger {
+  background: rgba(255, 100, 103, 0.14);
+  color: #ff6467;
+}
+
+.iphone-waiting-actions button[disabled] {
+  opacity: 0.5;
   cursor: default;
 }
 
-.iphone-approval-resolved {
-  border-color: rgba(0, 201, 80, 0.32);
-  background: rgba(0, 201, 80, 0.1);
-  color: #00c950;
-}
-
-/* Composer — the app's one message card: the field on top, then a 44px control
-   row. There is no second runtime strip: the model chip reports it on the row
-   the reader is already using. */
+/* Borderless mobile composer: #181818 surface (22px radius, zero border)
+   with single + button, unified runtime pill (logo + model + effort + caret),
+   usage ring, and circular send/stop trigger. */
 .iphone-composer {
   position: relative;
   display: flex;
   flex: none;
-  padding: 12px;
+  padding: 6px 12px 22px;
   background: #0d0d0d;
 }
 
@@ -10842,27 +12230,25 @@ h3 {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
-  min-height: 52px;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  /* One square corner at the top-right, where the schedule control lives. */
-  border-radius: 14px 0 14px 14px;
-  background: #141414;
+  padding: 12px 12px 10px;
+  border: 0;
+  border-radius: 22px;
+  background: #181818;
 }
 
 .iphone-composer-field {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  padding-right: 44px;
+  min-height: 28px;
+  padding: 0 4px;
 }
 
 .iphone-composer-hint {
   overflow: hidden;
-  color: #a1a1a1;
-  font-size: 19px;
+  color: #737373;
+  font-size: 15.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -10870,98 +12256,104 @@ h3 {
 .iphone-composer-row {
   display: flex;
   align-items: center;
-  height: 44px;
-  gap: 0;
+  gap: 6px;
+  height: 36px;
 }
 
-.iphone-composer-icon {
+.iphone-composer-plus {
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
-  margin-left: -12px;
-  color: rgba(229, 229, 229, 0.78);
-}
-
-.iphone-composer-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.iphone-composer-icon.is-option {
-  width: 36px;
-  margin-left: 0;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
-  color: rgba(229, 229, 229, 0.78);
+  background: #232325;
+  color: rgba(229, 229, 229, 0.85);
 }
 
-.iphone-composer-icon.is-set {
-  color: #e5e5e5;
+.iphone-composer-plus svg {
+  width: 17px;
+  height: 17px;
 }
 
-/* The model chip: a 32px pill carrying the provider's mark and the model's own
-   label at the caption step. It is the row's one flexible control. */
-.iphone-composer-chip {
-  display: flex;
-  flex: 1;
+.iphone-runtime-pill {
+  display: inline-flex;
+  flex: 0 1 auto;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
   height: 32px;
-  padding: 0 4px;
-  border-radius: 8px;
+  padding: 0 9px 0 7px;
+  border-radius: 999px;
+  background: #232325;
+  color: #e5e5e5;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
-.iphone-composer-chip img {
+.iphone-runtime-pill img {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
 }
 
-.iphone-composer-chip span {
+.iphone-runtime-pill span {
   overflow: hidden;
-  color: rgba(229, 229, 229, 0.78);
-  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* The context-usage ring, drawn at the size of the glyphs beside it. */
+.iphone-runtime-pill em {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(0, 201, 80, 0.14);
+  color: #00c950;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.iphone-runtime-pill svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: #8a8a8f;
+}
+
 .iphone-composer-usage {
   display: grid;
   place-items: center;
   flex: none;
-  width: 36px;
-  height: 36px;
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
 }
 
 .iphone-usage-ring {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   border-radius: 999px;
-  background: conic-gradient(#a1a1a1 0 38%, #232323 38% 100%);
+  background: conic-gradient(#a1a1a1 0 38%, #2a2a2e 38% 100%);
   -webkit-mask: radial-gradient(circle, transparent 5.5px, #000 5.6px);
   mask: radial-gradient(circle, transparent 5.5px, #000 5.6px);
 }
 
-/* Send and Stop are the same 36px plate: the app's solid primary commitment,
-   or the red-tinted stop once a turn is running with nothing typed. */
 .iphone-send {
   display: grid;
   place-items: center;
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
-  background: #e4e4e7;
-  color: #060606;
+  background: #f4f4f5;
+  color: #09090b;
 }
 
 .iphone-send svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 .iphone-send .is-stop {
@@ -10979,29 +12371,10 @@ h3 {
 
 .iphone-send.is-running .is-stop {
   display: block;
-  width: 11px;
-  height: 11px;
+  width: 10px;
+  height: 10px;
   border-radius: 2px;
   background: currentColor;
-}
-
-/* The schedule control waits in the card's top-right corner, dimmed until
-   there is something to schedule. */
-.iphone-composer-clock {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  color: #a1a1a1;
-}
-
-.iphone-composer-clock svg {
-  width: 18px;
-  height: 18px;
 }
 
 .iphone-home-indicator {
@@ -11054,7 +12427,7 @@ h3 {
   }
 }
 
-/* Drawer scene — the app's sessions page on #181818 */
+/* Drawer scene — rebuilt native sessions drawer on #0d0d0d with #181818 cards */
 
 .iphone-drawer {
   display: flex;
@@ -11062,7 +12435,7 @@ h3 {
   flex-direction: column;
   min-height: 0;
   padding-top: var(--iphone-status-h);
-  background: #181818;
+  background: #0d0d0d;
 }
 
 .iphone-drawer-head {
@@ -11070,9 +12443,8 @@ h3 {
   flex: none;
   align-items: center;
   gap: 8px;
-  height: 56px;
-  padding: 0 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  height: 48px;
+  padding: 0 14px;
 }
 
 /* Same lockup as the site wordmark: tight-cropped V mark seated on the text
@@ -11101,20 +12473,25 @@ h3 {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 0;
+  gap: 6px;
 }
 
 .iphone-drawer-tool {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  color: rgba(229, 229, 229, 0.78);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: rgba(229, 229, 229, 0.84);
 }
 
-.iphone-drawer-tool.is-muted {
-  color: #a1a1a1;
+.iphone-drawer-tool.is-ghost {
+  background: transparent;
+}
+
+.iphone-drawer-tool.is-circle {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #181818;
 }
 
 .iphone-drawer-tool svg {
@@ -11122,83 +12499,82 @@ h3 {
   height: 17px;
 }
 
-/* The Projects strip: the scope's label, then the desktop sessions toolbar's
-   own marks in its own order — hierarchy, select, collapse, locate, new,
-   search. */
-.iphone-drawer-bar {
+/* Always-visible search pill paired with a circular new-chat button */
+.iphone-drawer-searchrow {
   display: flex;
   flex: none;
   align-items: center;
-  height: 40px;
-  padding: 0 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 8px;
+  padding: 4px 12px 8px;
 }
 
-.iphone-drawer-bar-label {
+.iphone-search-pill {
+  display: flex;
   flex: 1;
-  color: #a1a1a1;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.iphone-drawer-bar-tools {
-  display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 7px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: #181818;
+  transition: border-color 160ms ease;
 }
 
-.iphone-drawer-bar-tools svg {
-  box-sizing: content-box;
-  width: 16px;
-  height: 16px;
-  padding: 8px;
-  border-radius: 8px;
-  color: rgba(229, 229, 229, 0.78);
+.iphone-search-pill.is-typing,
+.iphone-search-pill.is-active {
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
-.iphone-drawer-bar-tools .is-toggle {
-  color: #e5e5e5;
-}
-
-/* Search field — the drawer's own 44px control, 8px under the toolbar's rule */
-.iphone-search {
-  display: flex;
-  align-items: center;
-  flex: none;
-  height: 44px;
-  margin: 8px 12px 4px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  background: #232323;
-}
-
-.iphone-search[hidden] {
-  display: none;
-}
-
-.iphone-search > svg {
+.iphone-search-pill > svg:first-child {
   flex: none;
   width: 15px;
   height: 15px;
-  margin-left: 8px;
-  color: #a1a1a1;
+  color: #8a8a8f;
 }
 
-.iphone-search-text {
+.iphone-search-placeholder {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
-  padding-left: 8px;
-  color: #e5e5e5;
-  font-size: 17px;
+  color: #71717a;
+  font-size: 14px;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.iphone-search-pill.is-typing .iphone-search-placeholder,
+.iphone-search-pill.is-active .iphone-search-placeholder {
+  display: none;
+}
+
+.iphone-search-text {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #e5e5e5;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.iphone-search-pill.is-typing .iphone-search-text,
+.iphone-search-pill.is-active .iphone-search-text {
+  display: block;
+}
+
 .iphone-search-caret {
+  display: none;
   flex: none;
   width: 1.5px;
-  height: 18px;
+  height: 16px;
   background: #e4e4e7;
   animation: iphone-caret 1.1s steps(1) infinite;
+}
+
+.iphone-search-pill.is-typing:not(.is-active) .iphone-search-caret {
+  display: block;
 }
 
 @keyframes iphone-caret {
@@ -11207,39 +12583,97 @@ h3 {
   }
 }
 
-.iphone-search.is-open {
-  animation: iphone-search-in 220ms ease both;
-}
-
-@keyframes iphone-search-in {
-  from {
-    opacity: 0;
-    transform: translateY(-3px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 .iphone-search-close {
+  display: none;
   flex: none;
-  width: 32px;
-  height: 32px;
-  padding: 9px;
-  margin-right: 2px;
+  width: 14px;
+  height: 14px;
   color: #a1a1a1;
 }
 
-.iphone-search.is-active {
-  border-color: rgba(255, 255, 255, 0.2);
+.iphone-search-pill.is-typing .iphone-search-close,
+.iphone-search-pill.is-active .iphone-search-close {
+  display: block;
+}
+
+.iphone-drawer-newchat {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: #181818;
+  color: #e5e5e5;
+}
+
+.iphone-drawer-newchat svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Compact borderless Projects bar with filter toggle and + New project pill */
+.iphone-drawer-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+}
+
+.iphone-drawer-bar-label {
+  color: #8a8a8f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.iphone-drawer-bar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iphone-drawer-filter {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: #a1a1a1;
+}
+
+.iphone-drawer-filter svg {
+  width: 14px;
+  height: 14px;
+}
+
+.iphone-drawer-newproj {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: #181818;
+  color: #d4d4d8;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.iphone-drawer-newproj svg {
+  width: 12px;
+  height: 12px;
+  color: #a1a1a1;
 }
 
 .iphone-drawer-list {
   flex: 1;
   min-height: 0;
-  padding: 2px 0 8px;
+  padding: 4px 12px 10px;
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -11248,24 +12682,80 @@ h3 {
   display: none;
 }
 
-/* Rows: the app's 48px session row, a 14px Agent mark, and one shared trailing
-   slot — the working ring, the yellow question mark, the unread dot, or the
-   hour. */
+/* Grouped project card (#181818, 14px radius) */
+.iphone-drawer-card {
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  background: #181818;
+  overflow: hidden;
+}
+
+.iphone-drawer-proj {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 6px 0 8px;
+}
+
+.iphone-drawer-proj-name {
+  overflow: hidden;
+  color: #e5e5e5;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iphone-drawer-proj-count {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #232325;
+  color: #a1a1a1;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.iphone-drawer-proj-plus {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #232325;
+  color: #d4d4d8;
+}
+
+.iphone-drawer-proj-plus svg {
+  width: 13px;
+  height: 13px;
+}
+
+.iphone-drawer-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Session rows inside the project card: 44px height, 16px agent icon, yellow
+   pin glyph, and one shared trailing slot (activity ring, yellow question
+   mark, unread dot, or quiet timestamp). */
 .iphone-row {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 4px;
-  height: 48px;
-  margin: 0 16px;
+  gap: 8px;
+  height: 44px;
   padding: 0 8px;
-  border-radius: 8px;
-}
-
-/* A project's sessions start one 12px indent in, on top of the row's own
-   8px content inset, exactly as the sidebar lays them out. */
-.iphone-row.is-indent {
-  padding-left: 20px;
+  border-radius: 10px;
 }
 
 .iphone-row.is-selected {
@@ -11280,20 +12770,11 @@ h3 {
   display: grid;
   place-items: center;
   flex: none;
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
 }
 
 .iphone-row-logo img {
-  width: 14px;
-  height: 14px;
-}
-
-.iphone-row-logo.is-project {
-  color: #525252;
-}
-
-.iphone-row-logo.is-project svg {
   width: 16px;
   height: 16px;
 }
@@ -11302,36 +12783,34 @@ h3 {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
+}
+
+.iphone-row-pin {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  color: #efb000;
 }
 
 .iphone-row-title {
   overflow: hidden;
-  color: rgba(229, 229, 229, 0.72);
-  font-size: 17px;
+  color: rgba(229, 229, 229, 0.78);
+  font-size: 14.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .iphone-row.is-selected .iphone-row-title {
-  color: #e5e5e5;
-  font-weight: 600;
-}
-
-/* The project's name reads at the sidebar title step, one weight heavier. */
-.iphone-row-title.is-project {
-  flex: none;
-  max-width: 60%;
-  color: rgba(229, 229, 229, 0.78);
-  font-size: 20px;
+  color: #f4f4f5;
   font-weight: 600;
 }
 
 .iphone-row-meta {
   overflow: hidden;
-  color: rgba(229, 229, 229, 0.62);
-  font-size: 15px;
+  color: #71717a;
+  font-size: 12.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -11349,9 +12828,9 @@ h3 {
   justify-content: flex-end;
   flex: none;
   gap: 6px;
-  min-width: 48px;
-  color: rgba(229, 229, 229, 0.62);
-  font-size: 15px;
+  min-width: 36px;
+  color: #71717a;
+  font-size: 12.5px;
 }
 
 .iphone-row-attention {
@@ -11361,24 +12840,7 @@ h3 {
   color: #efb000;
 }
 
-/* The two states a mark cannot carry are written out, in the slot the hour
-   would take: one quiet plate no taller than the metadata line. */
-.iphone-row-pill {
-  flex: none;
-  padding: 0 6px;
-  border-radius: 4px;
-  background: #232323;
-  color: #a1a1a1;
-  font-size: 13px;
-  line-height: 16px;
-}
-
-.iphone-row-pill.is-attention {
-  color: #efb000;
-}
-
-/* Unread is the primary accent — the same plate the reader's own selection
-   wears — and never a chart blue. */
+/* Unread is the primary accent — a quiet 7px dot on the right. */
 .iphone-unread {
   flex: none;
   width: 7px;
@@ -11387,42 +12849,13 @@ h3 {
   background: #e4e4e7;
 }
 
-/* The project's session count sits against its name in a 20px round badge. */
-.iphone-row-count {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  background: #232323;
-  color: #a1a1a1;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.iphone-row-plus {
-  display: grid;
-  place-items: center;
-  justify-content: end;
-  flex: none;
-  width: 30px;
-  height: 30px;
-  color: #a1a1a1;
-}
-
-.iphone-row-plus svg {
-  width: 15px;
-  height: 15px;
-}
-
 .iphone-drawer-foot {
   display: flex;
   flex: none;
   align-items: center;
   gap: 8px;
-  padding: 4px 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 12px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .iphone-host {
@@ -11430,10 +12863,12 @@ h3 {
   flex: 1;
   align-items: center;
   gap: 8px;
-  height: 40px;
-  padding: 0 8px;
+  height: 38px;
+  padding: 0 12px;
   min-width: 0;
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: #181818;
 }
 
 .iphone-host-dot {
@@ -11446,8 +12881,9 @@ h3 {
 
 .iphone-host span:last-child {
   overflow: hidden;
-  color: rgba(229, 229, 229, 0.78);
-  font-size: 17px;
+  color: #e5e5e5;
+  font-size: 13.5px;
+  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -11456,21 +12892,23 @@ h3 {
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  color: rgba(229, 229, 229, 0.78);
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: #181818;
+  color: #d4d4d8;
 }
 
 .iphone-drawer-gear svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 /* The pairing page is the app's first screen: the product wordmark 88px under
    the status bar, then the three ways on centred in what is left, and the
-   settings control floating in the top corner. The fallbacks are bottom
-   sheets over the page — nothing here moves when one opens. */
+   circular elevated settings control floating in the top corner. The fallbacks
+   are bottom sheets over the page — nothing here moves when one opens. */
 .iphone-pairing {
   position: relative;
   display: flex;
@@ -11483,18 +12921,21 @@ h3 {
 
 .iphone-pairing-settings {
   position: absolute;
-  top: 0;
-  right: 8px;
+  top: calc(var(--iphone-status-h) + 6px);
+  right: 12px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  color: rgba(229, 229, 229, 0.78);
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: #181818;
+  color: rgba(229, 229, 229, 0.86);
 }
 
 .iphone-pairing-settings svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 .iphone-pairing-body {

@@ -136,6 +136,14 @@ import {
   Maximize,
   PanelRight,
   Pin,
+  Calendar,
+  Equal,
+  Gift,
+  Lightbulb,
+  MessageCircle,
+  Newspaper,
+  Phone,
+  SquareCheck,
   createIcons,
 } from "lucide";
 import "./styles.css";
@@ -409,7 +417,8 @@ document.querySelector("#app").innerHTML = `
             <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="files"><i data-lucide="git-branch"></i><span data-desktop-tab="files">Integrated tools</span></button>
             <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="management"><i data-lucide="settings"></i><span data-desktop-tab="management">Config Center</span></button>
             <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="usage"><i data-lucide="activity"></i><span data-desktop-tab="usage">Usage Statistics</span></button>
-            <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="pair"><i data-lucide="smartphone"></i><span data-desktop-tab="pair">Connect phone</span></button>
+            <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="phone"><i data-lucide="smartphone"></i><span data-desktop-tab="phone">Phone control</span></button>
+            <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="external"><i data-lucide="plug-zap"></i><span data-desktop-tab="external">External control</span></button>
           </div>
           <div class="desktop-showcase-viewport" data-desktop-viewport>
             <div class="desktop-showcase-canvas" data-desktop-canvas>
@@ -2039,6 +2048,384 @@ document.querySelector("#app").innerHTML = `
                     </div>
                   </div>
                 </div>
+
+                <div class="vx-dual-stage is-phone" data-dual-stage="phone" hidden>
+                  <div class="vx-stage-desktop">
+                    <header class="vx-titlebar">
+                      <div class="vx-titlebar-side">
+                        <button class="vx-chrome-btn" type="button" aria-label="Collapse sidebar"><i data-lucide="panel-left"></i></button>
+                        <div class="vx-titlebar-nav">
+                          <button class="vx-chrome-btn is-disabled" type="button" aria-label="Go back" disabled><i data-lucide="arrow-left"></i></button>
+                          <button class="vx-chrome-btn is-disabled" type="button" aria-label="Go forward" disabled><i data-lucide="arrow-right"></i></button>
+                        </div>
+                      </div>
+                      <div class="vx-titlebar-main">
+                        <div class="vx-titlebar-session">
+                          <span class="vx-session-title" data-pc-desktop-title>Check tomorrow's schedule &amp; add release sync</span>
+                          <button class="vx-chrome-btn is-sm" type="button" aria-label="Session actions"><i data-lucide="ellipsis"></i></button>
+                        </div>
+                      </div>
+                      <div class="vx-titlebar-actions">
+                        <button class="vx-chrome-btn is-lg" type="button" aria-label="Command palette"><i data-lucide="search"></i></button>
+                        <button class="vx-chrome-btn is-lg" type="button" aria-label="Agent runtimes"><i data-lucide="boxes"></i></button>
+                        <button class="vx-chrome-btn is-lg vx-pair is-connected" type="button" aria-label="Connected mobile device"><span class="vx-pair-glyph" aria-hidden="true"><span class="vx-pair-dot"></span></span></button>
+                        <button class="vx-chrome-btn is-lg" type="button" aria-label="Open settings"><i data-lucide="settings"></i></button>
+                      </div>
+                      <span class="vx-titlebar-hairline" aria-hidden="true"></span>
+                    </header>
+                    <div class="vx-body is-compact-sidebar is-rail-collapsed">
+                      <aside class="vx-sidebar">
+                        <div class="vx-sidebar-actions">
+                          <button class="vx-side-btn" type="button"><i data-lucide="plus"></i><span data-i18n="showcase.desktop.newChat">New chat</span></button>
+                          <button class="vx-side-btn" type="button"><i data-lucide="settings"></i><span data-i18n="showcase.desktop.management">Config Center</span></button>
+                          <button class="vx-side-btn" type="button"><i data-lucide="activity"></i><span data-i18n="showcase.desktop.usage">Usage Statistics</span></button>
+                        </div>
+                        <div class="vx-sidebar-divider"></div>
+                        <div class="vx-projects-head">
+                          <span data-i18n="showcase.desktop.projects">Projects</span>
+                          <div class="vx-projects-tools">
+                            <button class="vx-icon-btn is-xs" type="button" aria-label="More"><i data-lucide="ellipsis"></i></button>
+                            <button class="vx-icon-btn is-xs" type="button" aria-label="New project"><i data-lucide="plus"></i></button>
+                          </div>
+                        </div>
+                        <div class="vx-session-tree">
+                          <button class="vx-project-row" type="button">
+                            <span class="vx-project-logo"><img src=${vibexStartupMark} alt="" /></span>
+                            <strong>vibex</strong>
+                            <span class="vx-count-badge">8</span>
+                          </button>
+                          <div class="vx-session-list">
+                            <button class="vx-session-row is-selected" type="button" data-pc-session-row>
+                              <span class="vx-agent-logo"><img src=${openaiLight} alt="" /></span>
+                              <span class="vx-session-name" data-pc-session-name>Check tomorrow's schedule &amp; add release sync</span>
+                              <span class="vx-session-status"><span class="vx-session-state"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time" data-pc-session-time data-i18n="showcase.desktop.sessions.timeNow">Now</span></span>
+                            </button>
+                            <button class="vx-session-row" type="button">
+                              <span class="vx-agent-logo"><img src=${openaiLight} alt="" /></span>
+                              <span class="vx-session-name" data-i18n="showcase.desktop.sessions.timeline">Refactor agent session timeline</span>
+                              <span class="vx-session-status"><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
+                            </button>
+                            <button class="vx-session-row" type="button">
+                              <span class="vx-agent-logo"><img src=${claude} alt="" /></span>
+                              <span class="vx-session-name" data-i18n="showcase.desktop.sessions.worktreeTest">Fix flaky worktree merge test</span>
+                              <span class="vx-session-status"><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
+                            </button>
+                            <button class="vx-session-row" type="button">
+                              <span class="vx-agent-logo"><img src=${gemini} alt="" /></span>
+                              <span class="vx-session-name" data-i18n="showcase.desktop.sessions.composerState">Polish composer empty state</span>
+                              <span class="vx-session-status"><span class="vx-session-time" data-i18n="showcase.desktop.sessions.days3">3 days ago</span></span>
+                            </button>
+                            <button class="vx-session-row" type="button">
+                              <span class="vx-agent-logo"><img src=${antigravity} alt="" /></span>
+                              <span class="vx-session-name" data-i18n="showcase.desktop.sessions.onboarding">Scaffold onboarding walkthrough</span>
+                              <span class="vx-session-status"><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
+                            </button>
+                            <button class="vx-session-row" type="button">
+                              <span class="vx-agent-logo"><img src=${copilotLight} alt="" /></span>
+                              <span class="vx-session-name" data-i18n="showcase.desktop.sessions.releaseNotes">Draft release notes for v0.4</span>
+                              <span class="vx-session-status"><span class="vx-session-time" data-i18n="showcase.desktop.sessions.tuesday">Tuesday</span></span>
+                            </button>
+                          </div>
+                        </div>
+                      </aside>
+                      <main class="vx-center">
+                        <section class="vx-panel is-active">
+                          <div class="vx-timeline" data-pc-desktop-timeline></div>
+                          <div class="vx-composer-wrap">
+                            <div class="vx-status-strip is-idle" data-pc-strip>
+                              <span class="vx-strip-logo"><img src=${openaiLight} alt="" /></span>
+                              <span data-pc-strip-phase>Preparing</span>
+                              <span class="vx-strip-seg"><span class="vx-strip-dot">·</span><span data-pc-strip-elapsed>0s</span></span>
+                              <span class="vx-strip-seg"><span class="vx-strip-dot">·</span><span data-pc-strip-tools>0 tool calls</span></span>
+                            </div>
+                            <div class="vx-composer is-slim">
+                              <button class="vx-icon-btn is-md vx-composer-plus" type="button" aria-label="Add attachments"><i data-lucide="plus"></i></button>
+                              <div class="vx-composer-input">
+                                <span class="vx-composer-placeholder"><span class="vx-hint-overlay"><span class="vx-composer-hint" data-i18n="showcase.desktop.composer.placeholder">Type / for commands, @ for workspace files, $ for skills, ↑/↓ for history</span></span></span>
+                              </div>
+                              <div class="vx-composer-controls">
+                                <button class="vx-chip is-unified" type="button">
+                                  <img class="vx-chip-logo" src=${openaiLight} alt="" />
+                                  <span data-i18n="showcase.desktop.runtime.agent">Agent account / gpt-6-astra</span>
+                                  <span class="vx-chip-effort" data-i18n="showcase.desktop.composer.effortMax">Max</span>
+                                  <i class="vx-chip-caret" data-lucide="chevron-down"></i>
+                                </button>
+                                <button class="vx-send-btn" type="button" data-pc-desktop-send aria-label="Send message"><i class="is-send" data-lucide="arrow-up"></i><i class="is-stop" data-lucide="square"></i></button>
+                              </div>
+                            </div>
+                            <div class="vx-composer-meta">
+                              <span class="vx-composer-proj"><img src=${openaiLight} alt="" /><span>vibex</span></span>
+                              <span class="vx-composer-meta-right">
+                                <button class="vx-icon-btn is-xs" type="button" aria-label="Schedule message"><i data-lucide="clock"></i></button>
+                                <button class="vx-icon-btn is-xs" type="button" aria-label="Terminal"><i data-lucide="square-terminal"></i></button>
+                                <button class="vx-token-btn" type="button" aria-label="Usage"><span class="vx-token-ring"></span></button>
+                              </span>
+                            </div>
+                          </div>
+                        </section>
+                      </main>
+                    </div>
+                  </div>
+
+                  <div class="vx-stage-phone is-vibex">
+                    <div class="vx-stage-bezel">
+                      <div class="vx-stage-screen">
+                        <div class="iphone-status" aria-hidden="true">
+                          <span class="iphone-status-time">9:41</span>
+                          <span class="iphone-status-icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery"></i></span>
+                        </div>
+                        <div class="iphone-app">
+                          <div class="iphone-panes">
+                            <div class="iphone-pane is-active">
+                              <div class="iphone-top-veil" aria-hidden="true"></div>
+                              <header class="iphone-nav-float">
+                                <span class="iphone-nav-circle" aria-hidden="true"><i data-lucide="menu"></i></span>
+                                <span class="iphone-nav-pill">
+                                  <span class="iphone-nav-mark" data-pc-mobile-mark>
+                                    <span class="vx-activity-ring is-success" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                                  </span>
+                                  <strong data-pc-mobile-title>Check tomorrow's schedule &amp; add release sync</strong>
+                                  <i class="iphone-nav-caret" data-lucide="chevron-down"></i>
+                                </span>
+                                <span class="iphone-nav-circle" aria-hidden="true"><i data-lucide="panel-right"></i><span class="iphone-nav-dot"></span></span>
+                              </header>
+                              <div class="iphone-thread" data-pc-mobile-thread></div>
+                              <div class="iphone-composer">
+                                <div class="iphone-composer-card">
+                                  <div class="iphone-composer-field">
+                                    <span class="iphone-composer-hint" data-i18n="remote.phone.composer">/ commands @files &amp; refs $skills</span>
+                                  </div>
+                                  <div class="iphone-composer-row">
+                                    <span class="iphone-composer-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+                                    <span class="iphone-runtime-pill">
+                                      <img src=${openaiLight} alt="" />
+                                      <span>gpt-6-astra</span>
+                                      <em data-i18n="showcase.desktop.composer.effortMax">Max</em>
+                                      <i data-lucide="chevron-down"></i>
+                                    </span>
+                                    <span class="iphone-composer-usage" aria-hidden="true"><span class="iphone-usage-ring"></span></span>
+                                    <span class="iphone-send" data-pc-mobile-send aria-hidden="true"><i class="is-send" data-lucide="arrow-up"></i><i class="is-stop" data-lucide="square"></i></span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="vx-vscreen" data-vscreen-overlay hidden>
+                          <div class="vx-vscreen-bar">
+                            <span class="vx-vscreen-dot" data-vscreen-dot></span>
+                            <span class="vx-vscreen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                          </div>
+                          <div class="vx-vscreen-canvas">
+                            <div class="vx-vscreen-app" data-vscreen-app></div>
+                            <div class="vx-vscreen-fx" data-vscreen-fx></div>
+                            <span class="vx-vscreen-arc is-bl" aria-hidden="true"></span>
+                            <span class="vx-vscreen-arc is-br" aria-hidden="true"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="vx-dual-stage is-external" data-dual-stage="external" hidden>
+                  <div class="vx-stage-phone is-muse">
+                    <div class="vx-stage-bezel is-muse">
+                      <div class="vx-stage-screen is-muse">
+                        <div class="muse-status" aria-hidden="true">
+                          <span class="muse-status-left">
+                            <span class="muse-status-time">15:55</span>
+                          </span>
+                          <span class="muse-status-right">
+                            <i data-lucide="wifi"></i>
+                            <span class="muse-5g">5G</span>
+                            <i data-lucide="signal"></i>
+                            <span class="muse-battery">38</span>
+                          </span>
+                        </div>
+
+                        <header class="muse-header">
+                          <span class="muse-glass-circle" aria-hidden="true"><i data-lucide="equal"></i></span>
+                          <div class="muse-identity">
+                            <span class="muse-avatar" aria-hidden="true">
+                              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                  <radialGradient id="muse-hood" cx="50%" cy="34%" r="65%">
+                                    <stop offset="0%" stop-color="#f7efe4" />
+                                    <stop offset="68%" stop-color="#e5d4c0" />
+                                    <stop offset="100%" stop-color="#c9b49d" />
+                                  </radialGradient>
+                                  <radialGradient id="muse-face" cx="50%" cy="42%" r="55%">
+                                    <stop offset="0%" stop-color="#ffeadb" />
+                                    <stop offset="100%" stop-color="#f2cfb8" />
+                                  </radialGradient>
+                                </defs>
+                                <circle cx="32" cy="32" r="32" fill="#2a241f" />
+                                <path d="M10 64C11 47 16 39 20 35C16 29 17 17 24 12C29 8.5 35 8.5 40 12C47 17 48 29 44 35C48 39 53 47 54 64Z" fill="url(#muse-hood)" />
+                                <ellipse cx="32" cy="28" rx="11.8" ry="10.2" fill="url(#muse-face)" />
+                                <circle cx="27.2" cy="27.6" r="1.65" fill="#1e1714" />
+                                <circle cx="36.8" cy="27.6" r="1.65" fill="#1e1714" />
+                                <path d="M29.4 32.1C30.8 33.4 33.2 33.4 34.6 32.1" stroke="#5b3d30" stroke-width="1.35" stroke-linecap="round" />
+                                <ellipse cx="24.2" cy="30.6" rx="2.1" ry="1.1" fill="#f0a894" fill-opacity="0.45" />
+                                <ellipse cx="39.8" cy="30.6" rx="2.1" ry="1.1" fill="#f0a894" fill-opacity="0.45" />
+                              </svg>
+                            </span>
+                            <span class="muse-name-pill">Muse</span>
+                          </div>
+                          <span class="muse-glass-pill" aria-hidden="true">
+                            <i data-lucide="phone"></i>
+                            <i data-lucide="gift"></i>
+                          </span>
+                        </header>
+
+                        <div class="muse-thread" data-ext-muse-thread></div>
+
+                        <div class="muse-bottom">
+                          <div class="muse-composer" data-ext-muse-composer>
+                            <span class="muse-composer-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+                            <span class="muse-composer-field">
+                              <span class="muse-composer-hint" data-i18n="showcase.desktop.muse.placeholder">Message</span>
+                              <span class="muse-composer-typed" data-ext-muse-typed></span>
+                              <span class="vx-caret-blink"></span>
+                            </span>
+                            <span class="muse-composer-mic" data-ext-muse-send aria-hidden="true">
+                              <i class="is-mic" data-lucide="mic"></i>
+                              <i class="is-send" data-lucide="arrow-up"></i>
+                            </span>
+                          </div>
+                          <nav class="muse-tabbar" aria-hidden="true">
+                            <span class="muse-tab is-active"><i data-lucide="message-circle"></i></span>
+                            <span class="muse-tab"><i data-lucide="newspaper"></i></span>
+                            <span class="muse-tab"><i data-lucide="lightbulb"></i></span>
+                            <span class="muse-tab"><i data-lucide="square-check"></i></span>
+                            <span class="muse-tab">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="7.5" cy="7.5" r="3" />
+                                <path d="M16.5 4.6L19.8 10.4H13.2L16.5 4.6Z" />
+                                <rect x="4.5" y="13.8" width="6" height="6" rx="1.4" />
+                                <rect x="13.5" y="13.8" width="6" height="6" rx="1.4" />
+                              </svg>
+                            </span>
+                          </nav>
+                          <div class="muse-home-bar" aria-hidden="true"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="vx-stage-desktop">
+                    <header class="vx-titlebar">
+                      <div class="vx-titlebar-side">
+                        <button class="vx-chrome-btn" type="button" aria-label="Collapse sidebar"><i data-lucide="panel-left"></i></button>
+                        <div class="vx-titlebar-nav">
+                          <button class="vx-chrome-btn is-disabled" type="button" aria-label="Go back" disabled><i data-lucide="arrow-left"></i></button>
+                          <button class="vx-chrome-btn is-disabled" type="button" aria-label="Go forward" disabled><i data-lucide="arrow-right"></i></button>
+                        </div>
+                      </div>
+                      <div class="vx-titlebar-main">
+                        <div class="vx-titlebar-session">
+                          <span class="vx-session-title" data-ext-desktop-title data-i18n="showcase.desktop.sessions.timeline">Refactor agent session timeline</span>
+                          <button class="vx-chrome-btn is-sm" type="button" aria-label="Session actions"><i data-lucide="ellipsis"></i></button>
+                        </div>
+                      </div>
+                      <div class="vx-titlebar-actions">
+                        <button class="vx-chrome-btn is-lg" type="button" aria-label="Command palette"><i data-lucide="search"></i></button>
+                        <button class="vx-chrome-btn is-lg" type="button" aria-label="Agent runtimes"><i data-lucide="boxes"></i></button>
+                        <button class="vx-chrome-btn is-lg vx-pair" type="button" aria-label="Pair mobile"><span class="vx-pair-glyph" aria-hidden="true"><span class="vx-pair-dot"></span></span></button>
+                        <button class="vx-chrome-btn is-lg" type="button" aria-label="Open settings"><i data-lucide="settings"></i></button>
+                      </div>
+                      <span class="vx-titlebar-hairline" aria-hidden="true"></span>
+                    </header>
+                    <div class="vx-body is-compact-sidebar is-rail-collapsed">
+                      <aside class="vx-sidebar">
+                        <div class="vx-sidebar-actions">
+                          <button class="vx-side-btn" type="button"><i data-lucide="plus"></i><span data-i18n="showcase.desktop.newChat">New chat</span></button>
+                          <button class="vx-side-btn" type="button"><i data-lucide="settings"></i><span data-i18n="showcase.desktop.management">Config Center</span></button>
+                          <button class="vx-side-btn" type="button"><i data-lucide="activity"></i><span data-i18n="showcase.desktop.usage">Usage Statistics</span></button>
+                        </div>
+                        <div class="vx-sidebar-divider"></div>
+                        <div class="vx-projects-head">
+                          <span data-i18n="showcase.desktop.projects">Projects</span>
+                          <div class="vx-projects-tools">
+                            <button class="vx-icon-btn is-xs" type="button" aria-label="More"><i data-lucide="ellipsis"></i></button>
+                            <button class="vx-icon-btn is-xs" type="button" aria-label="New project"><i data-lucide="plus"></i></button>
+                          </div>
+                        </div>
+                        <div class="vx-session-tree">
+                          <button class="vx-project-row" type="button">
+                            <span class="vx-project-logo"><img src=${vibexStartupMark} alt="" /></span>
+                            <strong>vibex</strong>
+                            <span class="vx-count-badge" data-ext-project-count>8</span>
+                          </button>
+                          <div class="vx-session-list" data-ext-session-list>
+                            <button class="vx-session-row is-selected" type="button" data-ext-default-row>
+                              <span class="vx-agent-logo"><img src=${openaiLight} alt="" /></span>
+                              <span class="vx-session-name" data-i18n="showcase.desktop.sessions.timeline">Refactor agent session timeline</span>
+                              <span class="vx-session-status"><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
+                            </button>
+                            <button class="vx-session-row" type="button">
+                              <span class="vx-agent-logo"><img src=${gemini} alt="" /></span>
+                              <span class="vx-session-name" data-i18n="showcase.desktop.sessions.composerState">Polish composer empty state</span>
+                              <span class="vx-session-status"><span class="vx-session-time" data-i18n="showcase.desktop.sessions.days3">3 days ago</span></span>
+                            </button>
+                            <button class="vx-session-row" type="button">
+                              <span class="vx-agent-logo"><img src=${antigravity} alt="" /></span>
+                              <span class="vx-session-name" data-i18n="showcase.desktop.sessions.onboarding">Scaffold onboarding walkthrough</span>
+                              <span class="vx-session-status"><span class="vx-session-time" data-i18n="showcase.desktop.sessions.yesterday">Yesterday</span></span>
+                            </button>
+                            <button class="vx-session-row" type="button">
+                              <span class="vx-agent-logo"><img src=${copilotLight} alt="" /></span>
+                              <span class="vx-session-name" data-i18n="showcase.desktop.sessions.releaseNotes">Draft release notes for v0.4</span>
+                              <span class="vx-session-status"><span class="vx-session-time" data-i18n="showcase.desktop.sessions.tuesday">Tuesday</span></span>
+                            </button>
+                            <button class="vx-session-row" type="button">
+                              <span class="vx-agent-logo"><img src=${opencode} alt="" /></span>
+                              <span class="vx-session-name" data-i18n="showcase.desktop.sessions.tomlStore">Migrate settings store to TOML</span>
+                              <span class="vx-session-status"><span class="vx-session-time" data-i18n="showcase.desktop.sessions.monday">Monday</span></span>
+                            </button>
+                          </div>
+                        </div>
+                      </aside>
+                      <main class="vx-center">
+                        <section class="vx-panel is-active">
+                          <div class="vx-timeline" data-ext-desktop-timeline></div>
+                          <div class="vx-composer-wrap">
+                            <div class="vx-status-strip is-idle" data-ext-strip>
+                              <span class="vx-strip-logo"><img src=${claude} alt="" /></span>
+                              <span data-ext-strip-phase>Idle</span>
+                              <span class="vx-strip-seg"><span class="vx-strip-dot">·</span><span data-ext-strip-elapsed>0s</span></span>
+                              <span class="vx-strip-seg"><span class="vx-strip-dot">·</span><span data-ext-strip-tools>0 tool calls</span></span>
+                            </div>
+                            <div class="vx-composer is-slim">
+                              <button class="vx-icon-btn is-md vx-composer-plus" type="button" aria-label="Add attachments"><i data-lucide="plus"></i></button>
+                              <div class="vx-composer-input">
+                                <span class="vx-composer-placeholder"><span class="vx-hint-overlay"><span class="vx-composer-hint" data-i18n="showcase.desktop.composer.placeholder">Type / for commands, @ for workspace files, $ for skills, ↑/↓ for history</span></span></span>
+                              </div>
+                              <div class="vx-composer-controls">
+                                <button class="vx-chip is-unified" type="button">
+                                  <img class="vx-chip-logo" src=${claude} alt="" />
+                                  <span data-i18n="showcase.desktop.runtime.claude">Agent account / claude-sonnet-4.5</span>
+                                  <span class="vx-chip-effort" data-i18n="showcase.desktop.composer.effortMax">Max</span>
+                                  <i class="vx-chip-caret" data-lucide="chevron-down"></i>
+                                </button>
+                                <button class="vx-send-btn" type="button" data-ext-desktop-send aria-label="Send message"><i class="is-send" data-lucide="arrow-up"></i><i class="is-stop" data-lucide="square"></i></button>
+                              </div>
+                            </div>
+                            <div class="vx-composer-meta">
+                              <span class="vx-composer-proj"><img src=${claude} alt="" /><span>vibex</span></span>
+                              <span class="vx-composer-meta-right">
+                                <button class="vx-icon-btn is-xs" type="button" aria-label="Schedule message"><i data-lucide="clock"></i></button>
+                                <button class="vx-icon-btn is-xs" type="button" aria-label="Terminal"><i data-lucide="square-terminal"></i></button>
+                                <button class="vx-token-btn" type="button" aria-label="Usage"><span class="vx-token-ring"></span></button>
+                              </span>
+                            </div>
+                          </div>
+                        </section>
+                      </main>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2743,6 +3130,14 @@ function renderIcons() {
     Route,
     Server,
     Share,
+    Calendar,
+    Equal,
+    Gift,
+    Lightbulb,
+    MessageCircle,
+    Newspaper,
+    Phone,
+    SquareCheck,
   },
   });
 }
@@ -2762,7 +3157,8 @@ const textBindings = [
   ["[data-desktop-tab=\"files\"]", "showcase.desktop.files"],
   ["[data-desktop-tab=\"management\"]", "showcase.desktop.management"],
   ["[data-desktop-tab=\"usage\"]", "showcase.desktop.usage"],
-  ["[data-desktop-tab=\"pair\"]", "showcase.desktop.pairMobile"],
+  ["[data-desktop-tab=\"phone\"]", "showcase.desktop.phoneControl"],
+  ["[data-desktop-tab=\"external\"]", "showcase.desktop.externalControl"],
   [".hero-lede", "hero.lede"],
   ["[data-hero-docs]", "hero.docs"],
   [".workbench-heading p", "workbench.copy"],
@@ -2947,6 +3343,7 @@ updateHeader();
 const desktopShowcase = document.querySelector("[data-desktop-showcase]");
 const desktopViewport = desktopShowcase?.querySelector("[data-desktop-viewport]");
 const desktopCanvas = desktopShowcase?.querySelector("[data-desktop-canvas]");
+const desktopApp = desktopCanvas?.querySelector(".desktop-app");
 const DESKTOP_CANVAS_WIDTH = 1280;
 const DESKTOP_CANVAS_HEIGHT = 800;
 
@@ -2962,7 +3359,7 @@ if (desktopViewport && desktopCanvas) {
   new ResizeObserver(resizeDesktopShowcase).observe(desktopViewport);
 }
 
-const DESKTOP_VIEWS = ["agent", "files", "management", "usage", "pair"];
+const DESKTOP_VIEWS = ["agent", "files", "management", "usage", "phone", "external"];
 const RAIL_LABEL_KEYS = {
   files: "showcase.desktop.railFiles",
   git: "showcase.desktop.railGit",
@@ -3116,6 +3513,24 @@ function selectMgmtAgent(agentKey) {
   if (desc) desc.textContent = meta.desc;
 }
 
+function hideDualStages() {
+  const scope = desktopApp ?? desktopShowcase;
+  if (!scope) return;
+  scope.classList.remove("is-dual-active");
+  scope.querySelectorAll("[data-dual-stage]").forEach((stage) => {
+    stage.hidden = true;
+  });
+}
+
+function showDualStage(stageKey) {
+  const scope = desktopApp ?? desktopShowcase;
+  if (!scope) return;
+  scope.classList.add("is-dual-active");
+  scope.querySelectorAll("[data-dual-stage]").forEach((stage) => {
+    stage.hidden = stage.dataset.dualStage !== stageKey;
+  });
+}
+
 function setDesktopView(viewKey, { restore = false } = {}) {
   if (!desktopShowcase) return;
   const view = DESKTOP_VIEWS.includes(viewKey) ? viewKey : "agent";
@@ -3126,9 +3541,12 @@ function setDesktopView(viewKey, { restore = false } = {}) {
   });
   // Each view is a full demo sequence: the agent view walks the new-session
   // flow into a running turn, the Files & Git view drives the integrated
-  // tools, and Config Center / Usage Statistics swap the whole center surface
-  // (no preview dock, no right rail, no activity bar — like the real app).
+  // tools, Config Center / Usage Statistics swap the whole center surface,
+  // and Phone Control / External Control open the dual-device stages.
   hidePairingDialog();
+  if (view !== "phone" && view !== "external") {
+    hideDualStages();
+  }
   switch (view) {
     case "agent":
       // The demo restarts every time (also after a language switch, so the
@@ -3144,10 +3562,11 @@ function setDesktopView(viewKey, { restore = false } = {}) {
     case "usage":
       startUsageDemo();
       break;
-    case "pair":
-      // The pairing demo opens the remote-access dialog on top of the app;
-      // the tab stays highlighted until the dialog closes.
-      startPairingDemo();
+    case "phone":
+      startPhoneControlDemo();
+      break;
+    case "external":
+      startExternalControlDemo();
       break;
   }
   syncTitleSection(view);
@@ -3744,6 +4163,7 @@ function hidePairingDialog() {
 
 function startPairingDemo() {
   if (!desktopShowcase) return;
+  hideDualStages();
   scriptStop();
   replayStop();
   replayGeneration += 1;
@@ -5441,7 +5861,7 @@ function syncSessionTitleText() {
   const agentActive = Boolean(desktopShowcase?.querySelector('[data-desktop-panel="agent"].is-active'));
   // The app titles the bar with the session it has open, so the heading reads
   // the selected row's name rather than a fixed string.
-  const selected = desktopShowcase?.querySelector(".vx-session-row.is-selected .vx-session-name");
+  const selected = desktopShowcase?.querySelector("[data-desktop-shell] .vx-session-row.is-selected .vx-session-name");
   title.textContent = agentActive
     ? (selected?.textContent?.trim() || replayCopy().sessionTitle)
     : translate(currentLanguage, "showcase.desktop.home.newSession");
@@ -5450,7 +5870,7 @@ function syncSessionTitleText() {
 // Exactly one sidebar row carries the selection, the way the app paints the
 // session it has open. Moving it also retitles the chrome.
 function selectSessionRow(row) {
-  desktopShowcase?.querySelectorAll(".vx-session-row").forEach((other) => {
+  desktopShowcase?.querySelectorAll("[data-desktop-shell] .vx-session-row").forEach((other) => {
     other.classList.toggle("is-selected", other === row);
   });
   syncSessionTitleText();
@@ -5858,6 +6278,1080 @@ async function runUsageDemo(gen) {
   script.running = false;
 }
 
+// ---------------------------------------------------------------------------
+// Phone Control demo: Desktop and Mobile sit in the exact same session,
+// streaming in lockstep. Desktop invokes Phone-virtual-screen MCP tools, the
+// Android VScreenOverlay floating window appears over the mobile app to show
+// live taps & swipes, Desktop renders the 1:1 MCP timeline + phone frame cards
+// (timeline_activity.rs / timeline_phone.rs), then the overlay closes and both
+// devices settle on the final summary.
+// ---------------------------------------------------------------------------
+const PHONE_CONTROL_COPY = {
+  en: {
+    sessionTitle: "Check tomorrow's schedule & add release sync",
+    user: "Check tomorrow's schedule on my phone and add a 10:30 AM \"Vibex v0.5 Release Sync\" with a 15m reminder.",
+    userTime: "09:41",
+    workingFor: (s) => `Working ${s}s`,
+    workedFor: "Worked for 38s",
+    phaseWorking: "Working",
+    phasePhone: "Controlling phone",
+    phaseDone: "Completed",
+    toolCalls: (n) => `${n} tool ${n === 1 ? "call" : "calls"}`,
+    reasoning: "Checking the paired phone virtual screen, reading tomorrow's calendar, then creating the 10:30 AM release sync.",
+    mcpAction: "MCP",
+    screenAction: "Screen",
+    tapAction: "Tap",
+    swipeAction: "Swipe",
+    devTarget: "Phone-virtual-screen · phone_list_devices",
+    devMeta: "Pixel 9 Pro · virtual screen ready",
+    launchTarget: "Phone-virtual-screen · phone_launch_app",
+    launchMeta: "Calendar (com.google.android.calendar)",
+    observeTarget: "(Phone-virtual-screen · phone_observe)",
+    actTarget: "(Phone-virtual-screen · phone_act)",
+    endTarget: "Phone-virtual-screen · phone_session_end",
+    endMeta: "Virtual screen closed",
+    mobileObserve: "Observed tomorrow's schedule",
+    mobileTapAdd: "Tapped + New event",
+    mobileSwipe: "Set 10:30 AM & 15m reminder",
+    mobileTapSave: "Tapped Save",
+    calHeader: "Tomorrow · Thu",
+    calEv1Time: "09:00",
+    calEv1Title: "Design review",
+    calEv2Time: "14:00",
+    calEv2Title: "Infra sync",
+    calNewTime: "10:30",
+    calNewTitle: "Vibex v0.5 Release Sync",
+    calNewTitleHeader: "New event",
+    calSave: "Save",
+    calTimeSlot: "10:30 – 11:00",
+    calReminder: "15 min before",
+    answerLead: "Tomorrow's calendar has been checked and updated on Pixel 9 Pro:",
+    answerBullets: [
+      "Existing events: 09:00 Design review, 14:00 Infra sync (10:30 slot was open).",
+      "Added 10:30 – 11:00 Vibex v0.5 Release Sync with a 15-minute reminder.",
+      "Closed the virtual screen session once the saved event was confirmed.",
+    ],
+    mobileAnswer: "Checked tomorrow's schedule (09:00 Design review, 14:00 Infra sync) and added 10:30 Vibex v0.5 Release Sync with a 15m reminder. Virtual screen closed.",
+    attribution: "Agent account · gpt-6-astra",
+  },
+  zh: {
+    sessionTitle: "查看明日日程并添加发版同步会",
+    user: "看下我手机明天的日程，在上午 10:30 加一个「Vibex v0.5 发版同步」，提前 15 分钟提醒。",
+    userTime: "09:41",
+    workingFor: (s) => `正在工作 ${s}s`,
+    workedFor: "工作了 38s",
+    phaseWorking: "运行中",
+    phasePhone: "正在控制手机",
+    phaseDone: "已完成",
+    toolCalls: (n) => `${n} 次工具调用`,
+    reasoning: "先检查已配对手机的副屏状态，打开日历读取明日安排，再创建 10:30 的发版同步会并设置提醒。",
+    mcpAction: "MCP",
+    screenAction: "画面",
+    tapAction: "点击",
+    swipeAction: "滑动",
+    devTarget: "Phone-virtual-screen · phone_list_devices",
+    devMeta: "Pixel 9 Pro · 虚拟副屏就绪",
+    launchTarget: "Phone-virtual-screen · phone_launch_app",
+    launchMeta: "日历 (com.google.android.calendar)",
+    observeTarget: "(Phone-virtual-screen · phone_observe)",
+    actTarget: "(Phone-virtual-screen · phone_act)",
+    endTarget: "Phone-virtual-screen · phone_session_end",
+    endMeta: "已关闭虚拟副屏",
+    mobileObserve: "读取明日日程列表",
+    mobileTapAdd: "点击新建日程按钮",
+    mobileSwipe: "填写 10:30 并开启 15 分钟提醒",
+    mobileTapSave: "点击保存",
+    calHeader: "明天 · 周四",
+    calEv1Time: "09:00",
+    calEv1Title: "设计评审",
+    calEv2Time: "14:00",
+    calEv2Title: "基础设施同步",
+    calNewTime: "10:30",
+    calNewTitle: "Vibex v0.5 发版同步",
+    calNewTitleHeader: "新建日程",
+    calSave: "保存",
+    calTimeSlot: "10:30 – 11:00",
+    calReminder: "提前 15 分钟",
+    answerLead: "已在 Pixel 9 Pro 上核对明日日程并完成添加：",
+    answerBullets: [
+      "原有日程：09:00 设计评审、14:00 基础设施同步，10:30 时段空闲。",
+      "已新增 10:30 – 11:00「Vibex v0.5 发版同步」，并开启提前 15 分钟提醒。",
+      "确认保存成功后已自动关闭手机虚拟副屏。",
+    ],
+    mobileAnswer: "已核对明日日程（09:00 设计评审、14:00 基础设施同步），新增 10:30「Vibex v0.5 发版同步」并设 15 分钟提醒，虚拟副屏已关闭。",
+    attribution: "Agent 账户 · gpt-6-astra",
+  },
+};
+const phoneControlCopy = () => PHONE_CONTROL_COPY[currentLanguage] ?? PHONE_CONTROL_COPY.en;
+
+function vscreenCalendarMarkup(mode, c) {
+  if (mode === "editor" || mode === "editor-filled") {
+    const filled = mode === "editor-filled";
+    return `
+      <div class="vx-cal-screen is-editor">
+        <div class="vx-cal-top">
+          <span class="vx-cal-close">×</span>
+          <span class="vx-cal-top-title">${c.calNewTitleHeader}</span>
+          <span class="vx-cal-save">${c.calSave}</span>
+        </div>
+        <div class="vx-cal-field ${filled ? "is-filled" : ""}">${filled ? c.calNewTitle : ""}</div>
+        <div class="vx-cal-row">
+          <span class="vx-cal-dot is-blue"></span>
+          <span>${c.calHeader} · ${c.calTimeSlot}</span>
+        </div>
+        <div class="vx-cal-row ${filled ? "is-highlight" : ""}">
+          <span class="vx-cal-dot is-amber"></span>
+          <span>${c.calReminder}</span>
+          <span class="vx-cal-toggle ${filled ? "is-on" : ""}"></span>
+        </div>
+      </div>`;
+  }
+  const hasNew = mode === "saved";
+  return `
+    <div class="vx-cal-screen">
+      <div class="vx-cal-top">
+        <span class="vx-cal-top-title">${c.calHeader}</span>
+        <span class="vx-cal-badge">${hasNew ? "3" : "2"}</span>
+      </div>
+      <div class="vx-cal-list">
+        <div class="vx-cal-event is-sky">
+          <small>${c.calEv1Time}</small>
+          <strong>${c.calEv1Title}</strong>
+        </div>
+        ${hasNew ? `
+        <div class="vx-cal-event is-added">
+          <small>${c.calNewTime}</small>
+          <strong>${c.calNewTitle}</strong>
+        </div>` : ""}
+        <div class="vx-cal-event is-violet">
+          <small>${c.calEv2Time}</small>
+          <strong>${c.calEv2Title}</strong>
+        </div>
+      </div>
+      <span class="vx-cal-fab">+</span>
+    </div>`;
+}
+
+// 1:1 Desktop timeline_phone.rs frame card: screenshot + blue tap dot or
+// dotted swipe trail (DOT = 14px, trail dots 6px spaced along path).
+function desktopPhoneFrameCardHtml(screenMode, gesture, c) {
+  let overlay = "";
+  if (gesture?.kind === "tap") {
+    overlay = `<span class="vx-gesture-tap" style="left:${gesture.x}%;top:${gesture.y}%"></span>`;
+  } else if (gesture?.kind === "swipe") {
+    const steps = 4;
+    const dots = [];
+    for (let i = 1; i < steps; i += 1) {
+      const t = i / steps;
+      const dx = gesture.x1 + (gesture.x2 - gesture.x1) * t;
+      const dy = gesture.y1 + (gesture.y2 - gesture.y1) * t;
+      dots.push(`<span class="vx-gesture-trail" style="left:${dx}%;top:${dy}%"></span>`);
+    }
+    overlay = `
+      <span class="vx-gesture-start" style="left:${gesture.x1}%;top:${gesture.y1}%"></span>
+      ${dots.join("")}
+      <span class="vx-gesture-tap" style="left:${gesture.x2}%;top:${gesture.y2}%"></span>`;
+  }
+  return `
+    <div class="vx-phone-frame-card">
+      <div class="vx-phone-frame-inner">
+        ${vscreenCalendarMarkup(screenMode, c)}
+        ${overlay}
+      </div>
+    </div>`;
+}
+
+function desktopMcpRailRowHtml({ icon, action, target, meta, live = false, frameHtml = "" }) {
+  return `
+    <div class="vx-mcp-row ${live ? "is-live" : ""} ${frameHtml ? "has-frame" : ""}">
+      <span class="vx-mcp-rail"><i data-lucide="${icon}"></i></span>
+      <div class="vx-mcp-main">
+        <div class="vx-mcp-head">
+          <span class="vx-mcp-action">${action}</span>
+          <span class="vx-mcp-target">${target}</span>
+          ${meta ? `<span class="vx-mcp-meta">${meta}</span>` : ""}
+          ${frameHtml ? `<i class="vx-mcp-chev" data-lucide="chevron-down"></i>` : ""}
+        </div>
+        ${frameHtml}
+      </div>
+    </div>`;
+}
+
+function mobileSyncedStepHtml({ icon, action, target, live = false }) {
+  return `
+    <div class="iphone-step ${live ? "is-live" : ""}">
+      <span class="iphone-step-rail"><i data-lucide="${icon}"></i></span>
+      <div class="iphone-step-body">
+        ${action ? `<span class="iphone-activity-action">${action}</span>` : ""}
+        <span class="iphone-activity-target">${target}</span>
+      </div>
+    </div>`;
+}
+
+function setVScreenState(stage, { visible, mode = "thinking", screen = "agenda", fx = "" }, c) {
+  const overlay = stage.querySelector("[data-vscreen-overlay]");
+  const app = stage.querySelector("[data-vscreen-app]");
+  const fxEl = stage.querySelector("[data-vscreen-fx]");
+  if (!overlay) return;
+  if (!visible) {
+    overlay.classList.add("is-closing");
+    overlay.classList.remove("is-open");
+    script.timers.push(window.setTimeout(() => {
+      if (overlay.classList.contains("is-closing")) {
+        overlay.hidden = true;
+        overlay.classList.remove("is-closing");
+      }
+    }, 240));
+    return;
+  }
+  overlay.classList.remove("is-closing");
+  overlay.hidden = false;
+  overlay.classList.toggle("is-active", mode === "active");
+  overlay.classList.toggle("is-thinking", mode === "thinking");
+  if (app) app.innerHTML = vscreenCalendarMarkup(screen, c);
+  if (fxEl) fxEl.innerHTML = fx;
+  // Trigger open animation cleanly on next frame.
+  window.requestAnimationFrame(() => overlay.classList.add("is-open"));
+}
+
+function scrollToBottom(el) {
+  if (!el) return;
+  el.scrollTop = el.scrollHeight;
+}
+
+function syncPhoneControlRunning(stage, running, { phase, elapsed, tools } = {}, c) {
+  const row = stage.querySelector("[data-pc-session-row]");
+  const strip = stage.querySelector("[data-pc-strip]");
+  const phaseEl = stage.querySelector("[data-pc-strip-phase]");
+  const elapsedEl = stage.querySelector("[data-pc-strip-elapsed]");
+  const toolsEl = stage.querySelector("[data-pc-strip-tools]");
+  const deskSend = stage.querySelector("[data-pc-desktop-send]");
+  const mobMark = stage.querySelector("[data-pc-mobile-mark]");
+  const mobSend = stage.querySelector("[data-pc-mobile-send]");
+  row?.classList.toggle("is-running", running);
+  strip?.classList.toggle("is-idle", !running);
+  if (phaseEl && phase) phaseEl.textContent = phase;
+  if (elapsedEl && elapsed != null) elapsedEl.textContent = `${elapsed}s`;
+  if (toolsEl && tools != null) toolsEl.textContent = c.toolCalls(tools);
+  deskSend?.classList.toggle("is-running", running);
+  mobMark?.classList.toggle("is-running", running);
+  mobSend?.classList.toggle("is-running", running);
+}
+
+function renderPhoneControlSettled(stage, c) {
+  const desktopTl = stage.querySelector("[data-pc-desktop-timeline]");
+  const mobileTl = stage.querySelector("[data-pc-mobile-thread]");
+  const overlay = stage.querySelector("[data-vscreen-overlay]");
+  if (overlay) {
+    overlay.hidden = true;
+    overlay.classList.remove("is-open", "is-closing", "is-active", "is-thinking");
+  }
+  if (desktopTl) {
+    desktopTl.innerHTML = `
+      <div class="vx-user-row"><div class="vx-user-bubble">${c.user}</div></div>
+      <div class="vx-turn">
+        <div class="vx-turn-head">
+          <div class="vx-turn-headline">
+            <span class="vx-turn-agent"><img src=${openaiLight} alt="" /></span>
+            <button class="vx-turn-toggle" type="button"><span>${c.workedFor}</span><i data-lucide="chevron-down"></i></button>
+          </div>
+          <span class="vx-turn-runtime">${c.attribution}</span>
+        </div>
+        <div class="vx-mcp-timeline">
+          ${desktopMcpRailRowHtml({ icon: "brain", action: "", target: c.reasoning })}
+          ${desktopMcpRailRowHtml({ icon: "plug-zap", action: c.mcpAction, target: c.devTarget, meta: c.devMeta })}
+          ${desktopMcpRailRowHtml({ icon: "plug-zap", action: c.mcpAction, target: c.launchTarget, meta: c.launchMeta })}
+          ${desktopMcpRailRowHtml({
+            icon: "zap",
+            action: c.tapAction,
+            target: c.actTarget,
+            frameHtml: desktopPhoneFrameCardHtml("agenda", { kind: "tap", x: 84, y: 83 }, c),
+          })}
+          ${desktopMcpRailRowHtml({
+            icon: "zap",
+            action: c.swipeAction,
+            target: c.actTarget,
+            frameHtml: desktopPhoneFrameCardHtml("editor-filled", { kind: "swipe", x1: 52, y1: 72, x2: 52, y2: 40 }, c),
+          })}
+          ${desktopMcpRailRowHtml({ icon: "plug-zap", action: c.mcpAction, target: c.endTarget, meta: c.endMeta })}
+        </div>
+        <div class="vx-answer">
+          <p>${c.answerLead}</p>
+          <ul>${c.answerBullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+  }
+  if (mobileTl) {
+    mobileTl.innerHTML = `
+      <div class="iphone-user">
+        <span class="iphone-user-time">${c.userTime}</span>
+        <div class="iphone-msg-wrap">
+          <div class="iphone-msg is-user"><p>${c.user}</p></div>
+          <span class="iphone-user-reaction" aria-hidden="true">👀</span>
+        </div>
+      </div>
+      <div class="iphone-steps">
+        <div class="iphone-step">
+          <span class="iphone-step-rail"><img src=${openaiLight} alt="" /></span>
+          <div class="iphone-step-body"><span class="iphone-turn-label">${c.workedFor}</span></div>
+        </div>
+        ${mobileSyncedStepHtml({ icon: "plug-zap", action: c.mcpAction, target: c.launchMeta })}
+        ${mobileSyncedStepHtml({ icon: "zap", action: c.tapAction, target: c.mobileTapAdd })}
+        ${mobileSyncedStepHtml({ icon: "zap", action: c.swipeAction, target: c.mobileSwipe })}
+        ${mobileSyncedStepHtml({ icon: "plug-zap", action: c.mcpAction, target: c.endMeta })}
+      </div>
+      <div class="iphone-msg is-agent"><p>${c.mobileAnswer}</p></div>`;
+  }
+  syncPhoneControlRunning(stage, false, { phase: c.phaseDone, elapsed: 38, tools: 6 }, c);
+  renderIcons();
+  scrollToBottom(desktopTl);
+  scrollToBottom(mobileTl);
+}
+
+function startPhoneControlDemo() {
+  if (!desktopShowcase) return;
+  scriptStop();
+  replayStop();
+  replayGeneration += 1;
+  replay.running = false;
+  homeDemoActive = false;
+  showDualStage("phone");
+  const scope = desktopApp ?? desktopShowcase;
+  const stage = scope.querySelector('[data-dual-stage="phone"]');
+  if (!stage) return;
+  const c = phoneControlCopy();
+  stage.querySelectorAll("[data-pc-desktop-title], [data-pc-session-name], [data-pc-mobile-title]").forEach((el) => {
+    el.textContent = c.sessionTitle;
+  });
+  const gen = scriptGeneration;
+  if (prefersReducedMotion) {
+    renderPhoneControlSettled(stage, c);
+    return;
+  }
+  script.running = true;
+  runPhoneControlDemo(stage, gen, c);
+}
+
+async function runPhoneControlDemo(stage, gen, c) {
+  const alive = () => gen === scriptGeneration;
+  const desktopTl = stage.querySelector("[data-pc-desktop-timeline]");
+  const mobileTl = stage.querySelector("[data-pc-mobile-thread]");
+  const overlay = stage.querySelector("[data-vscreen-overlay]");
+  if (!desktopTl || !mobileTl) return;
+
+  if (overlay) {
+    overlay.hidden = true;
+    overlay.classList.remove("is-open", "is-closing", "is-active", "is-thinking");
+  }
+
+  // Beat 0: Both Desktop & Mobile sit in the same live session, starting generation in sync.
+  desktopTl.innerHTML = `
+    <div class="vx-user-row"><div class="vx-user-bubble">${c.user}</div></div>
+    <div class="vx-turn">
+      <div class="vx-turn-head">
+        <div class="vx-turn-headline">
+          <span class="vx-turn-agent"><img src=${openaiLight} alt="" /></span>
+          <button class="vx-turn-toggle" type="button"><span data-pc-d-turn>${c.workingFor(1)}</span><i data-lucide="chevron-down"></i></button>
+        </div>
+        <span class="vx-turn-runtime">${c.attribution}</span>
+      </div>
+      <div class="vx-mcp-timeline" data-pc-d-steps></div>
+      <div data-pc-d-answer></div>
+    </div>`;
+
+  mobileTl.innerHTML = `
+    <div class="iphone-user">
+      <span class="iphone-user-time">${c.userTime}</span>
+      <div class="iphone-msg-wrap">
+        <div class="iphone-msg is-user"><p>${c.user}</p></div>
+        <span class="iphone-user-reaction" aria-hidden="true">👀</span>
+      </div>
+    </div>
+    <div class="iphone-steps" data-pc-m-steps>
+      <div class="iphone-step is-live">
+        <span class="iphone-step-rail"><img src=${openaiLight} alt="" /></span>
+        <div class="iphone-step-body"><span class="iphone-turn-label" data-pc-m-turn>${c.workingFor(1)}</span></div>
+      </div>
+    </div>
+    <div data-pc-m-answer></div>`;
+
+  renderIcons();
+  syncPhoneControlRunning(stage, true, { phase: c.phaseWorking, elapsed: 1, tools: 0 }, c);
+
+  const dSteps = desktopTl.querySelector("[data-pc-d-steps]");
+  const mSteps = mobileTl.querySelector("[data-pc-m-steps]");
+  const dTurn = desktopTl.querySelector("[data-pc-d-turn]");
+  const mTurn = mobileTl.querySelector("[data-pc-m-turn]");
+
+  const updateTick = (sec, tools, phase = c.phaseWorking) => {
+    if (dTurn) dTurn.textContent = c.workingFor(sec);
+    if (mTurn) mTurn.textContent = c.workingFor(sec);
+    syncPhoneControlRunning(stage, true, { phase, elapsed: sec, tools }, c);
+  };
+
+  const clearLive = () => {
+    dSteps?.querySelectorAll(".is-live").forEach((n) => n.classList.remove("is-live"));
+    mSteps?.querySelectorAll(".is-live").forEach((n) => n.classList.remove("is-live"));
+  };
+
+  // Beat 1: Reasoning streams in lockstep on Desktop & Mobile.
+  await scriptSleep(750); if (!alive()) return;
+  updateTick(3, 0, c.phaseWorking);
+  dSteps?.insertAdjacentHTML("beforeend", desktopMcpRailRowHtml({ icon: "brain", action: "", target: c.reasoning, live: true }));
+  mSteps?.insertAdjacentHTML("beforeend", mobileSyncedStepHtml({ icon: "brain", action: "", target: c.reasoning, live: true }));
+  renderIcons();
+  scrollToBottom(desktopTl);
+  scrollToBottom(mobileTl);
+
+  // Beat 2: Desktop discovers paired phone via phone_list_devices.
+  await scriptSleep(1200); if (!alive()) return;
+  clearLive();
+  updateTick(6, 1, c.phasePhone);
+  dSteps?.insertAdjacentHTML("beforeend", desktopMcpRailRowHtml({
+    icon: "plug-zap",
+    action: c.mcpAction,
+    target: c.devTarget,
+    meta: c.devMeta,
+    live: true,
+  }));
+  mSteps?.insertAdjacentHTML("beforeend", mobileSyncedStepHtml({
+    icon: "plug-zap",
+    action: c.mcpAction,
+    target: c.devMeta,
+    live: true,
+  }));
+  renderIcons();
+  scrollToBottom(desktopTl);
+  scrollToBottom(mobileTl);
+
+  // Beat 3: phone_launch_app -> Android VScreenOverlay 副屏浮窗 pops up over mobile app!
+  await scriptSleep(1250); if (!alive()) return;
+  clearLive();
+  updateTick(10, 2, c.phasePhone);
+  dSteps?.insertAdjacentHTML("beforeend", desktopMcpRailRowHtml({
+    icon: "plug-zap",
+    action: c.mcpAction,
+    target: c.launchTarget,
+    meta: c.launchMeta,
+    live: true,
+  }));
+  mSteps?.insertAdjacentHTML("beforeend", mobileSyncedStepHtml({
+    icon: "plug-zap",
+    action: c.mcpAction,
+    target: c.launchMeta,
+    live: true,
+  }));
+  setVScreenState(stage, { visible: true, mode: "thinking", screen: "agenda" }, c);
+  renderIcons();
+  scrollToBottom(desktopTl);
+  scrollToBottom(mobileTl);
+
+  // Beat 4: phone_observe -> Desktop renders 1:1 Screen frame card; overlay turns AI_ACTIVE blue.
+  await scriptSleep(1450); if (!alive()) return;
+  clearLive();
+  updateTick(15, 3, c.phasePhone);
+  setVScreenState(stage, { visible: true, mode: "active", screen: "agenda" }, c);
+  dSteps?.insertAdjacentHTML("beforeend", desktopMcpRailRowHtml({
+    icon: "zap",
+    action: c.screenAction,
+    target: c.observeTarget,
+    live: true,
+    frameHtml: desktopPhoneFrameCardHtml("agenda", null, c),
+  }));
+  mSteps?.insertAdjacentHTML("beforeend", mobileSyncedStepHtml({
+    icon: "zap",
+    action: c.screenAction,
+    target: c.mobileObserve,
+    live: true,
+  }));
+  renderIcons();
+  scrollToBottom(desktopTl);
+  scrollToBottom(mobileTl);
+
+  // Beat 5: phone_act (Tap + FAB) -> blue ripple on 副屏浮窗 + Desktop Tap frame card!
+  await scriptSleep(1800); if (!alive()) return;
+  clearLive();
+  updateTick(21, 4, c.phasePhone);
+  setVScreenState(stage, {
+    visible: true,
+    mode: "active",
+    screen: "agenda",
+    fx: `<span class="vx-vscreen-ripple" style="left:84%;top:83%"></span>`,
+  }, c);
+  dSteps?.insertAdjacentHTML("beforeend", desktopMcpRailRowHtml({
+    icon: "zap",
+    action: c.tapAction,
+    target: c.actTarget,
+    live: true,
+    frameHtml: desktopPhoneFrameCardHtml("agenda", { kind: "tap", x: 84, y: 83 }, c),
+  }));
+  mSteps?.insertAdjacentHTML("beforeend", mobileSyncedStepHtml({
+    icon: "zap",
+    action: c.tapAction,
+    target: c.mobileTapAdd,
+    live: true,
+  }));
+  renderIcons();
+  scrollToBottom(desktopTl);
+  scrollToBottom(mobileTl);
+
+  await scriptSleep(650); if (!alive()) return;
+  setVScreenState(stage, { visible: true, mode: "active", screen: "editor" }, c);
+
+  // Beat 6: phone_act (Fill & Swipe reminder) -> blue swipe trail on 副屏浮窗 + Desktop Swipe frame card!
+  await scriptSleep(1300); if (!alive()) return;
+  clearLive();
+  updateTick(28, 5, c.phasePhone);
+  setVScreenState(stage, {
+    visible: true,
+    mode: "active",
+    screen: "editor-filled",
+    fx: `<span class="vx-vscreen-swipe"></span>`,
+  }, c);
+  dSteps?.insertAdjacentHTML("beforeend", desktopMcpRailRowHtml({
+    icon: "zap",
+    action: c.swipeAction,
+    target: c.actTarget,
+    live: true,
+    frameHtml: desktopPhoneFrameCardHtml("editor-filled", { kind: "swipe", x1: 52, y1: 72, x2: 52, y2: 40 }, c),
+  }));
+  mSteps?.insertAdjacentHTML("beforeend", mobileSyncedStepHtml({
+    icon: "zap",
+    action: c.swipeAction,
+    target: c.mobileSwipe,
+    live: true,
+  }));
+  renderIcons();
+  scrollToBottom(desktopTl);
+  scrollToBottom(mobileTl);
+
+  // Beat 7: phone_act (Tap Save) -> blue ripple on Save -> Calendar updates with the new event!
+  await scriptSleep(1800); if (!alive()) return;
+  clearLive();
+  updateTick(33, 6, c.phasePhone);
+  setVScreenState(stage, {
+    visible: true,
+    mode: "active",
+    screen: "editor-filled",
+    fx: `<span class="vx-vscreen-ripple" style="left:84%;top:12%"></span>`,
+  }, c);
+  mSteps?.insertAdjacentHTML("beforeend", mobileSyncedStepHtml({
+    icon: "zap",
+    action: c.tapAction,
+    target: c.mobileTapSave,
+    live: true,
+  }));
+  renderIcons();
+  scrollToBottom(mobileTl);
+
+  await scriptSleep(650); if (!alive()) return;
+  setVScreenState(stage, { visible: true, mode: "thinking", screen: "saved" }, c);
+
+  // Beat 8: phone_session_end -> 副屏浮窗 disappears cleanly!
+  await scriptSleep(1550); if (!alive()) return;
+  clearLive();
+  updateTick(36, 7, c.phaseWorking);
+  setVScreenState(stage, { visible: false }, c);
+  dSteps?.insertAdjacentHTML("beforeend", desktopMcpRailRowHtml({
+    icon: "plug-zap",
+    action: c.mcpAction,
+    target: c.endTarget,
+    meta: c.endMeta,
+  }));
+  mSteps?.insertAdjacentHTML("beforeend", mobileSyncedStepHtml({
+    icon: "plug-zap",
+    action: c.mcpAction,
+    target: c.endMeta,
+  }));
+  renderIcons();
+  scrollToBottom(desktopTl);
+  scrollToBottom(mobileTl);
+
+  // Beat 9: Session finishes and summarizes on both Desktop & Mobile!
+  await scriptSleep(1100); if (!alive()) return;
+  if (dTurn) dTurn.textContent = c.workedFor;
+  if (mTurn) mTurn.textContent = c.workedFor;
+  const dAnswer = desktopTl.querySelector("[data-pc-d-answer]");
+  const mAnswer = mobileTl.querySelector("[data-pc-m-answer]");
+  if (dAnswer) {
+    dAnswer.innerHTML = `
+      <div class="vx-answer">
+        <p>${c.answerLead}</p>
+        <ul>${c.answerBullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+      </div>`;
+  }
+  if (mAnswer) {
+    mAnswer.innerHTML = `<div class="iphone-msg is-agent"><p>${c.mobileAnswer}</p></div>`;
+  }
+  syncPhoneControlRunning(stage, false, { phase: c.phaseDone, elapsed: 38, tools: 7 }, c);
+  renderIcons();
+  scrollToBottom(desktopTl);
+  scrollToBottom(mobileTl);
+  await scriptSleep(3600); if (!alive()) return;
+  script.running = false;
+}
+
+// ---------------------------------------------------------------------------
+// External Control demo: Muse (external personal AI agent) controls Vibex
+// Desktop via Operator MCP end-to-end — creating a session, dispatching a
+// Claude Code task, approving a pending test permission remotely, and
+// reporting the final diff & test summary back inside Muse.
+// ---------------------------------------------------------------------------
+const EXTERNAL_CONTROL_COPY = {
+  en: {
+    musePrior: "dev-home Vibex Operator MCP is online (127.0.0.1:8766 · 1 workspace, 8 sessions).",
+    userPrompt: "Ask Vibex on dev-home to fix the flaky worktree merge test, approve the test command if needed, and report back.",
+    sessionTitle: "Fix flaky worktree merge test",
+    desktopPrompt: "Fix the flaky worktree merge test and verify with cargo test -p vibex-core worktree.",
+    museDispatchLead: "Connected to Vibex on <code>dev-home</code>. Created a Claude Code session in <code>vibex</code> and sent the task:",
+    museToolCreate: "vibex_create_session",
+    museToolCreateArg: "vibex · Claude Code",
+    museToolSend: "vibex_send_message",
+    museToolSendArg: "prompt dispatched",
+    museToolWait: "vibex_wait",
+    museToolWaitArg: "watching turn events…",
+    museApprovalNote: "Vibex paused for permission to run <code>cargo test -p vibex-core worktree</code>. Approving via <code>vibex_decide_approval</code>.",
+    museToolApprove: "vibex_decide_approval",
+    museToolApproveArg: "approved · run_command",
+    museFinalLead: "Done on <code>dev-home</code> — Claude Code fixed the race in <code>crates/core/src/worktree.rs</code> by serializing checkout lock acquisition before merge replay.",
+    museFinalResult: "<code>cargo test -p vibex-core worktree</code> → 14 passed, 0 failed · 2 files changed (+24 / -9).",
+    idleSessionUser: "Summarize the timeline refactor state before we merge.",
+    idleSessionAnswer: "Timeline replay is clean and ready; waiting for the next task.",
+    workingFor: (s) => `Working ${s}s`,
+    workedFor: "Worked for 41s",
+    phaseIdle: "Idle",
+    phaseWorking: "Working",
+    phaseWaiting: "Waiting for approval",
+    phaseDone: "Completed",
+    toolCalls: (n) => `${n} tool ${n === 1 ? "call" : "calls"}`,
+    reasoning: "Inspecting worktree merge lock ordering and reproducing the intermittent test failure.",
+    readAction: "Read",
+    editAction: "Edit",
+    permTitle: "Run command",
+    permCmdLabel: "Command",
+    permCwdLabel: "Working directory",
+    permCmd: "cargo test -p vibex-core worktree",
+    permDeny: "Deny",
+    permAlways: "Always allow",
+    permApprove: "Approve",
+    permApprovedBadge: "Approved via Operator MCP",
+    cmdTitle: "cargo test -p vibex-core worktree",
+    cmdOut1: "running 14 tests",
+    cmdOut2: "test result: ok. 14 passed; 0 failed; 0 ignored",
+    desktopAnswer: "Serialized worktree lock acquisition before merge backfill so concurrent tests no longer race on <code>.git/worktrees</code> metadata. All 14 worktree tests pass.",
+    filesChanged: "2 files changed",
+    attribution: "Agent account · claude-sonnet-4.5",
+  },
+  zh: {
+    musePrior: "dev-home 的 Vibex Operator MCP 已在线（127.0.0.1:8766 · 1 个工作区，8 个会话）。",
+    userPrompt: "让 dev-home 上的 Vibex 修复 worktree 合并测试的偶发失败，有测试审批直接帮我通过，做完把结果告诉我。",
+    sessionTitle: "修复 worktree 合并测试的偶发失败",
+    desktopPrompt: "修复 worktree 合并测试的偶发失败，并运行 cargo test -p vibex-core worktree 验证。",
+    museDispatchLead: "已连接到 <code>dev-home</code> 的 Vibex，在 <code>vibex</code> 项目新建了 Claude Code 会话并下发任务：",
+    museToolCreate: "vibex_create_session",
+    museToolCreateArg: "vibex · Claude Code",
+    museToolSend: "vibex_send_message",
+    museToolSendArg: "已发送任务提示词",
+    museToolWait: "vibex_wait",
+    museToolWaitArg: "正在监听会话事件…",
+    museApprovalNote: "Vibex 触发了命令执行审批：<code>cargo test -p vibex-core worktree</code>，已调用 <code>vibex_decide_approval</code> 自动批准。",
+    museToolApprove: "vibex_decide_approval",
+    museToolApproveArg: "已批准 · run_command",
+    museFinalLead: "<code>dev-home</code> 任务已完成：Claude Code 已修复 <code>crates/core/src/worktree.rs</code> 的并发锁竞态问题，在合并回放前串行获取 worktree 锁。",
+    museFinalResult: "<code>cargo test -p vibex-core worktree</code> → 14 passed, 0 failed · 2 个文件变更 (+24 / -9)。",
+    idleSessionUser: "合并前帮我核对一下时间线重构的当前状态。",
+    idleSessionAnswer: "时间线回放路径已收紧就绪，等待下一项任务。",
+    workingFor: (s) => `正在工作 ${s}s`,
+    workedFor: "工作了 41s",
+    phaseIdle: "空闲",
+    phaseWorking: "运行中",
+    phaseWaiting: "等待审批",
+    phaseDone: "已完成",
+    toolCalls: (n) => `${n} 次工具调用`,
+    reasoning: "排查 worktree 合并时的锁获取顺序，复现并发场景下元数据竞态导致的偶发失败。",
+    readAction: "读取",
+    editAction: "编辑",
+    permTitle: "运行命令",
+    permCmdLabel: "命令",
+    permCwdLabel: "工作目录",
+    permCmd: "cargo test -p vibex-core worktree",
+    permDeny: "拒绝",
+    permAlways: "始终允许",
+    permApprove: "批准",
+    permApprovedBadge: "已通过 Operator MCP 批准",
+    cmdTitle: "cargo test -p vibex-core worktree",
+    cmdOut1: "running 14 tests",
+    cmdOut2: "test result: ok. 14 passed; 0 failed; 0 ignored",
+    desktopAnswer: "已在合并回放前串行化 worktree 锁获取，消除了并发测试对 <code>.git/worktrees</code> 元数据的竞态。14 项 worktree 测试全部通过。",
+    filesChanged: "2 个文件变更",
+    attribution: "Agent 账户 · claude-sonnet-4.5",
+  },
+};
+const externalControlCopy = () => EXTERNAL_CONTROL_COPY[currentLanguage] ?? EXTERNAL_CONTROL_COPY.en;
+
+function museToolRowHtml(name, detail, done = false) {
+  return `
+    <div class="muse-mcp-chip ${done ? "is-done" : "is-live"}">
+      <i data-lucide="${done ? "check" : "plug-zap"}"></i>
+      <code>${name}</code>
+      <span>${detail}</span>
+    </div>`;
+}
+
+function setExternalDesktopStatus(stage, running, { phase, elapsed, tools } = {}, c) {
+  const strip = stage.querySelector("[data-ext-strip]");
+  const phaseEl = stage.querySelector("[data-ext-strip-phase]");
+  const elapsedEl = stage.querySelector("[data-ext-strip-elapsed]");
+  const toolsEl = stage.querySelector("[data-ext-strip-tools]");
+  const sendBtn = stage.querySelector("[data-ext-desktop-send]");
+  const newRow = stage.querySelector("[data-ext-created-row]");
+  strip?.classList.toggle("is-idle", !running);
+  if (phaseEl && phase) phaseEl.textContent = phase;
+  if (elapsedEl && elapsed != null) elapsedEl.textContent = `${elapsed}s`;
+  if (toolsEl && tools != null) toolsEl.textContent = c.toolCalls(tools);
+  sendBtn?.classList.toggle("is-running", running);
+  newRow?.classList.toggle("is-running", running);
+}
+
+function resetExternalDesktopSidebar(stage) {
+  stage.querySelector("[data-ext-created-row]")?.remove();
+  const count = stage.querySelector("[data-ext-project-count]");
+  if (count) count.textContent = "8";
+  const defRow = stage.querySelector("[data-ext-default-row]");
+  stage.querySelectorAll("[data-ext-session-list] .vx-session-row").forEach((r) => {
+    r.classList.toggle("is-selected", r === defRow);
+  });
+  const title = stage.querySelector("[data-ext-desktop-title]");
+  if (title) title.textContent = translate(currentLanguage, "showcase.desktop.sessions.timeline");
+}
+
+function insertExternalSessionRow(stage, c, running) {
+  const list = stage.querySelector("[data-ext-session-list]");
+  if (!list) return;
+  stage.querySelector("[data-ext-created-row]")?.remove();
+  list.querySelectorAll(".vx-session-row").forEach((r) => r.classList.remove("is-selected"));
+  list.insertAdjacentHTML(
+    "afterbegin",
+    `<button class="vx-session-row is-selected ${running ? "is-running" : ""} is-new" type="button" data-ext-created-row>
+      <span class="vx-agent-logo"><img src=${claude} alt="" /></span>
+      <span class="vx-session-name">${c.sessionTitle}</span>
+      <span class="vx-session-status"><span class="vx-session-state"><span class="vx-activity-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="vx-session-time">${translate(currentLanguage, "showcase.desktop.sessions.timeNow")}</span></span>
+    </button>`,
+  );
+  const count = stage.querySelector("[data-ext-project-count]");
+  if (count) count.textContent = "9";
+  const title = stage.querySelector("[data-ext-desktop-title]");
+  if (title) title.textContent = c.sessionTitle;
+}
+
+function externalChangesCardHtml(c) {
+  return `
+    <div class="vx-changes-card">
+      <div class="vx-changes-head"><i data-lucide="file"></i><strong>${c.filesChanged}</strong><span class="vx-changes-nums"><b class="vx-diff-del">-9</b><b class="vx-diff-add">+24</b></span></div>
+      <button class="vx-changes-row" type="button"><i data-lucide="file-text"></i><code>crates/core/src/worktree.rs</code><span class="vx-diff-del">-7</span><span class="vx-diff-add">+18</span></button>
+      <button class="vx-changes-row" type="button"><i data-lucide="file-text"></i><code>crates/core/tests/worktree_merge.rs</code><span class="vx-diff-del">-2</span><span class="vx-diff-add">+6</span></button>
+    </div>`;
+}
+
+function renderExternalControlSettled(stage, c) {
+  const museThread = stage.querySelector("[data-ext-muse-thread]");
+  const desktopTl = stage.querySelector("[data-ext-desktop-timeline]");
+  const composer = stage.querySelector("[data-ext-muse-composer]");
+  const typed = stage.querySelector("[data-ext-muse-typed]");
+  composer?.classList.remove("is-typing");
+  if (typed) typed.textContent = "";
+  insertExternalSessionRow(stage, c, false);
+
+  if (museThread) {
+    museThread.innerHTML = `
+      <div class="muse-bubble is-assistant"><p>${c.musePrior}</p></div>
+      <div class="muse-bubble is-user"><p>${c.userPrompt}</p></div>
+      <div class="muse-bubble is-assistant">
+        <p>${c.museDispatchLead}</p>
+        <div class="muse-mcp-stack">
+          ${museToolRowHtml(c.museToolCreate, c.museToolCreateArg, true)}
+          ${museToolRowHtml(c.museToolSend, c.museToolSendArg, true)}
+        </div>
+      </div>
+      <div class="muse-bubble is-assistant">
+        <p>${c.museApprovalNote}</p>
+        <div class="muse-mcp-stack">${museToolRowHtml(c.museToolApprove, c.museToolApproveArg, true)}</div>
+      </div>
+      <div class="muse-bubble is-assistant">
+        <p>${c.museFinalLead}</p>
+        <p class="muse-result-line">${c.museFinalResult}</p>
+      </div>`;
+  }
+  if (desktopTl) {
+    desktopTl.innerHTML = `
+      <div class="vx-user-row"><div class="vx-user-bubble">${c.desktopPrompt}</div></div>
+      <div class="vx-turn">
+        <div class="vx-turn-head">
+          <div class="vx-turn-headline">
+            <span class="vx-turn-agent"><img src=${claude} alt="" /></span>
+            <button class="vx-turn-toggle" type="button"><span>${c.workedFor}</span><i data-lucide="chevron-down"></i></button>
+          </div>
+          <span class="vx-turn-runtime">${c.attribution}</span>
+        </div>
+        <div class="vx-mcp-timeline">
+          ${desktopMcpRailRowHtml({ icon: "brain", action: "", target: c.reasoning })}
+          ${desktopMcpRailRowHtml({ icon: "file-text", action: c.readAction, target: "crates/core/src/worktree.rs" })}
+          ${desktopMcpRailRowHtml({ icon: "pencil", action: c.editAction, target: "crates/core/src/worktree.rs", meta: "+18 −7" })}
+        </div>
+        <div class="vx-permission-card is-approved">
+          <div class="vx-permission-head"><i data-lucide="shield-check"></i><span>${c.permTitle}</span><span class="vx-ext-approved-pill">${c.permApprovedBadge}</span></div>
+          <div class="vx-permission-body"><code>${c.permCmd}</code></div>
+        </div>
+        <div class="vx-command-card">
+          <div class="vx-command-head"><i data-lucide="square-terminal"></i><code>${c.cmdTitle}</code><span class="vx-cmd-ok"><i data-lucide="check"></i></span></div>
+          <pre class="vx-command-out">${c.cmdOut1}\n${c.cmdOut2}</pre>
+        </div>
+        <div class="vx-answer"><p>${c.desktopAnswer}</p></div>
+        ${externalChangesCardHtml(c)}
+      </div>`;
+  }
+  setExternalDesktopStatus(stage, false, { phase: c.phaseDone, elapsed: 41, tools: 4 }, c);
+  renderIcons();
+  scrollToBottom(museThread);
+  scrollToBottom(desktopTl);
+}
+
+function startExternalControlDemo() {
+  if (!desktopShowcase) return;
+  scriptStop();
+  replayStop();
+  replayGeneration += 1;
+  replay.running = false;
+  homeDemoActive = false;
+  showDualStage("external");
+  const scope = desktopApp ?? desktopShowcase;
+  const stage = scope.querySelector('[data-dual-stage="external"]');
+  if (!stage) return;
+  const c = externalControlCopy();
+  const gen = scriptGeneration;
+  if (prefersReducedMotion) {
+    renderExternalControlSettled(stage, c);
+    return;
+  }
+  script.running = true;
+  runExternalControlDemo(stage, gen, c);
+}
+
+async function runExternalControlDemo(stage, gen, c) {
+  const alive = () => gen === scriptGeneration;
+  const museThread = stage.querySelector("[data-ext-muse-thread]");
+  const desktopTl = stage.querySelector("[data-ext-desktop-timeline]");
+  const composer = stage.querySelector("[data-ext-muse-composer]");
+  const typed = stage.querySelector("[data-ext-muse-typed]");
+  const museSend = stage.querySelector("[data-ext-muse-send]");
+  if (!museThread || !desktopTl) return;
+
+  // Beat 0: Reset Muse + Vibex Desktop to initial resting state.
+  resetExternalDesktopSidebar(stage);
+  composer?.classList.remove("is-typing");
+  if (typed) typed.textContent = "";
+  museThread.innerHTML = `<div class="muse-bubble is-assistant"><p>${c.musePrior}</p></div>`;
+  desktopTl.innerHTML = `
+    <div class="vx-user-row"><div class="vx-user-bubble">${c.idleSessionUser}</div></div>
+    <div class="vx-answer"><p>${c.idleSessionAnswer}</p></div>`;
+  setExternalDesktopStatus(stage, false, { phase: c.phaseIdle, elapsed: 0, tools: 0 }, c);
+  renderIcons();
+
+  // Beat 1: User types request in Muse composer and sends it.
+  await scriptSleep(650); if (!alive()) return;
+  composer?.classList.add("is-typing");
+  if (typed) await typeInto(typed, c.userPrompt, 1850, alive);
+  if (!alive()) return;
+  await scriptSleep(350); if (!alive()) return;
+  pulseNode(museSend);
+  await scriptSleep(260); if (!alive()) return;
+  composer?.classList.remove("is-typing");
+  if (typed) typed.textContent = "";
+  museThread.insertAdjacentHTML("beforeend", `<div class="muse-bubble is-user"><p>${c.userPrompt}</p></div>`);
+  scrollToBottom(museThread);
+
+  // Beat 2: Muse calls vibex_create_session -> Vibex Desktop creates & selects Claude Code session!
+  await scriptSleep(900); if (!alive()) return;
+  museThread.insertAdjacentHTML(
+    "beforeend",
+    `<div class="muse-bubble is-assistant" data-ext-muse-dispatch>
+      <p>${c.museDispatchLead}</p>
+      <div class="muse-mcp-stack" data-ext-muse-tools>
+        ${museToolRowHtml(c.museToolCreate, c.museToolCreateArg, false)}
+      </div>
+    </div>`,
+  );
+  renderIcons();
+  scrollToBottom(museThread);
+
+  await scriptSleep(700); if (!alive()) return;
+  insertExternalSessionRow(stage, c, true);
+  setExternalDesktopStatus(stage, true, { phase: c.phaseWorking, elapsed: 1, tools: 0 }, c);
+  desktopTl.innerHTML = "";
+  const toolsBox = museThread.querySelector("[data-ext-muse-tools]");
+  if (toolsBox) {
+    toolsBox.innerHTML = `
+      ${museToolRowHtml(c.museToolCreate, c.museToolCreateArg, true)}
+      ${museToolRowHtml(c.museToolSend, c.museToolSendArg, false)}`;
+    renderIcons();
+  }
+
+  // Beat 3: Muse calls vibex_send_message -> prompt lands on Vibex Desktop & Claude Code starts working.
+  await scriptSleep(800); if (!alive()) return;
+  if (toolsBox) {
+    toolsBox.innerHTML = `
+      ${museToolRowHtml(c.museToolCreate, c.museToolCreateArg, true)}
+      ${museToolRowHtml(c.museToolSend, c.museToolSendArg, true)}
+      ${museToolRowHtml(c.museToolWait, c.museToolWaitArg, false)}`;
+    renderIcons();
+    scrollToBottom(museThread);
+  }
+  desktopTl.innerHTML = `
+    <div class="vx-user-row"><div class="vx-user-bubble">${c.desktopPrompt}</div></div>
+    <div class="vx-turn">
+      <div class="vx-turn-head">
+        <div class="vx-turn-headline">
+          <span class="vx-turn-agent"><img src=${claude} alt="" /></span>
+          <button class="vx-turn-toggle" type="button"><span data-ext-d-turn>${c.workingFor(4)}</span><i data-lucide="chevron-down"></i></button>
+        </div>
+        <span class="vx-turn-runtime">${c.attribution}</span>
+      </div>
+      <div class="vx-mcp-timeline" data-ext-d-steps>
+        ${desktopMcpRailRowHtml({ icon: "brain", action: "", target: c.reasoning, live: true })}
+      </div>
+      <div data-ext-d-perm></div>
+      <div data-ext-d-cmd></div>
+      <div data-ext-d-final></div>
+    </div>`;
+  setExternalDesktopStatus(stage, true, { phase: c.phaseWorking, elapsed: 4, tools: 1 }, c);
+  renderIcons();
+
+  const dTurn = desktopTl.querySelector("[data-ext-d-turn]");
+  const dSteps = desktopTl.querySelector("[data-ext-d-steps]");
+  const dPerm = desktopTl.querySelector("[data-ext-d-perm]");
+  const dCmd = desktopTl.querySelector("[data-ext-d-cmd]");
+  const dFinal = desktopTl.querySelector("[data-ext-d-final]");
+
+  // Read & Edit files in Vibex Desktop.
+  await scriptSleep(1100); if (!alive()) return;
+  dSteps?.querySelectorAll(".is-live").forEach((n) => n.classList.remove("is-live"));
+  dSteps?.insertAdjacentHTML("beforeend", desktopMcpRailRowHtml({ icon: "file-text", action: c.readAction, target: "crates/core/src/worktree.rs", live: true }));
+  if (dTurn) dTurn.textContent = c.workingFor(11);
+  setExternalDesktopStatus(stage, true, { phase: c.phaseWorking, elapsed: 11, tools: 2 }, c);
+  renderIcons();
+
+  await scriptSleep(1150); if (!alive()) return;
+  dSteps?.querySelectorAll(".is-live").forEach((n) => n.classList.remove("is-live"));
+  dSteps?.insertAdjacentHTML("beforeend", desktopMcpRailRowHtml({ icon: "pencil", action: c.editAction, target: "crates/core/src/worktree.rs", meta: "+18 −7", live: true }));
+  if (dTurn) dTurn.textContent = c.workingFor(19);
+  setExternalDesktopStatus(stage, true, { phase: c.phaseWorking, elapsed: 19, tools: 3 }, c);
+  renderIcons();
+
+  // Beat 4: Permission gate lands on Vibex Desktop -> Muse detects & calls vibex_decide_approval!
+  await scriptSleep(1200); if (!alive()) return;
+  dSteps?.querySelectorAll(".is-live").forEach((n) => n.classList.remove("is-live"));
+  if (dPerm) {
+    dPerm.innerHTML = `
+      <div class="vx-permission-card" data-ext-perm-card>
+        <div class="vx-permission-head"><i data-lucide="shield-alert"></i><span>${c.permTitle}</span></div>
+        <div class="vx-permission-body">
+          <div class="vx-perm-kv"><span>${c.permCmdLabel}</span><code>${c.permCmd}</code></div>
+          <div class="vx-perm-kv"><span>${c.permCwdLabel}</span><code>/workspace/vibex</code></div>
+        </div>
+        <div class="vx-permission-actions">
+          <button class="vx-perm-btn" type="button">${c.permDeny}</button>
+          <button class="vx-perm-btn" type="button">${c.permAlways}</button>
+          <button class="vx-perm-btn is-primary" type="button" data-ext-perm-approve>${c.permApprove}</button>
+        </div>
+      </div>`;
+  }
+  if (dTurn) dTurn.textContent = c.workingFor(24);
+  setExternalDesktopStatus(stage, true, { phase: c.phaseWaiting, elapsed: 24, tools: 3 }, c);
+  renderIcons();
+  scrollToBottom(desktopTl);
+
+  await scriptSleep(1250); if (!alive()) return;
+  museThread.insertAdjacentHTML(
+    "beforeend",
+    `<div class="muse-bubble is-assistant">
+      <p>${c.museApprovalNote}</p>
+      <div class="muse-mcp-stack" data-ext-muse-approve-box>
+        ${museToolRowHtml(c.museToolApprove, c.museToolApproveArg, false)}
+      </div>
+    </div>`,
+  );
+  renderIcons();
+  scrollToBottom(museThread);
+
+  // Beat 5: Permission gets approved remotely -> command executes on Vibex Desktop!
+  await scriptSleep(1100); if (!alive()) return;
+  pulseNode(desktopTl.querySelector("[data-ext-perm-approve]"));
+  await scriptSleep(450); if (!alive()) return;
+  const approveBox = museThread.querySelector("[data-ext-muse-approve-box]");
+  if (approveBox) {
+    approveBox.innerHTML = museToolRowHtml(c.museToolApprove, c.museToolApproveArg, true);
+    renderIcons();
+  }
+  if (dPerm) {
+    dPerm.innerHTML = `
+      <div class="vx-permission-card is-approved">
+        <div class="vx-permission-head"><i data-lucide="shield-check"></i><span>${c.permTitle}</span><span class="vx-ext-approved-pill">${c.permApprovedBadge}</span></div>
+        <div class="vx-permission-body"><code>${c.permCmd}</code></div>
+      </div>`;
+  }
+  if (dCmd) {
+    dCmd.innerHTML = `
+      <div class="vx-command-card">
+        <div class="vx-command-head"><i data-lucide="square-terminal"></i><code>${c.cmdTitle}</code><span class="vx-cmd-live"><i data-lucide="loader-circle"></i></span></div>
+        <pre class="vx-command-out">${c.cmdOut1}</pre>
+      </div>`;
+  }
+  if (dTurn) dTurn.textContent = c.workingFor(32);
+  setExternalDesktopStatus(stage, true, { phase: c.phaseWorking, elapsed: 32, tools: 4 }, c);
+  renderIcons();
+  scrollToBottom(desktopTl);
+
+  // Beat 6: Tests pass -> Vibex Desktop finishes turn & shows diff card.
+  await scriptSleep(1600); if (!alive()) return;
+  if (dCmd) {
+    dCmd.innerHTML = `
+      <div class="vx-command-card">
+        <div class="vx-command-head"><i data-lucide="square-terminal"></i><code>${c.cmdTitle}</code><span class="vx-cmd-ok"><i data-lucide="check"></i></span></div>
+        <pre class="vx-command-out">${c.cmdOut1}\n${c.cmdOut2}</pre>
+      </div>`;
+  }
+  if (dTurn) dTurn.textContent = c.workedFor;
+  if (dFinal) {
+    dFinal.innerHTML = `
+      <div class="vx-answer"><p>${c.desktopAnswer}</p></div>
+      ${externalChangesCardHtml(c)}`;
+  }
+  setExternalDesktopStatus(stage, false, { phase: c.phaseDone, elapsed: 41, tools: 4 }, c);
+  stage.querySelector("[data-ext-created-row]")?.classList.remove("is-new");
+  renderIcons();
+  scrollToBottom(desktopTl);
+
+  // Beat 7: Muse resolves vibex_wait & presents the final structured result!
+  await scriptSleep(950); if (!alive()) return;
+  if (toolsBox) {
+    toolsBox.innerHTML = `
+      ${museToolRowHtml(c.museToolCreate, c.museToolCreateArg, true)}
+      ${museToolRowHtml(c.museToolSend, c.museToolSendArg, true)}
+      ${museToolRowHtml(c.museToolWait, c.phaseDone, true)}`;
+  }
+  museThread.insertAdjacentHTML(
+    "beforeend",
+    `<div class="muse-bubble is-assistant">
+      <p>${c.museFinalLead}</p>
+      <p class="muse-result-line">${c.museFinalResult}</p>
+    </div>`,
+  );
+  renderIcons();
+  scrollToBottom(museThread);
+  await scriptSleep(3600); if (!alive()) return;
+  script.running = false;
+}
+
 // Reasoning rows expand to their full text on click, like the app's
 // expandable thinking stream. The live (streaming) row expands too; while
 // expanded the replay stops overwriting its label.
@@ -5881,7 +7375,8 @@ const VIEW_DURATIONS = {
   files: 26000,
   management: 28000,
   usage: 16000,
-  pair: 18000,
+  phone: 24000,
+  external: 23000,
 };
 const ROTATE_MAX_TICK = 250; // clamp stalls (background tab) so returning never skips views
 let rotateElapsed = 0;
@@ -5931,7 +7426,6 @@ function startShowcaseRotation() {
 // The mirror replays every DOM change the demos make; interactions always
 // land on the real (dark) app underneath.
 // ---------------------------------------------------------------------------
-const desktopApp = desktopCanvas?.querySelector(".desktop-app");
 let sweepCloneRefs = new WeakMap();
 
 // Mock inputs keep typed text in .value, which is invisible to
@@ -5985,11 +7479,14 @@ if (desktopApp && desktopCanvas) {
     [vibexStartupMark]: vibexStartupMarkDark,
     [vibexMark]: vibexMarkDark,
   });
-  const lightAssetSrc = (src) => (src && LIGHT_ASSET_SRC[src]) || src;
-  const applyLightAssets = (root) => {
+  const isDarkPhoneNode = (node) => node?.nodeType === 1 && Boolean(node.closest?.(".vx-stage-phone"));
+  const lightAssetSrc = (src, el) => (src && !isDarkPhoneNode(el) && LIGHT_ASSET_SRC[src]) || src;
+  const applyLightAssets = (root, inDarkPhone = false) => {
     if (root.nodeType !== 1) return;
+    if (inDarkPhone || isDarkPhoneNode(root)) return;
     if (root.tagName === "IMG") root.setAttribute("src", lightAssetSrc(root.getAttribute("src")));
     root.querySelectorAll("img").forEach((img) => {
+      if (isDarkPhoneNode(img)) return;
       img.setAttribute("src", lightAssetSrc(img.getAttribute("src")));
     });
   };
@@ -6012,10 +7509,11 @@ if (desktopApp && desktopCanvas) {
       }
       if (same) return;
     }
+    const inDarkPhone = isDarkPhoneNode(orig);
     const copies = Array.from(from).map((child) => {
       const copy = child.cloneNode(true);
       stripIconMarkers(copy);
-      applyLightAssets(copy);
+      applyLightAssets(copy, inDarkPhone);
       return copy;
     });
     clone.replaceChildren(...copies);
@@ -6059,7 +7557,7 @@ if (desktopApp && desktopCanvas) {
       if (orig.hasAttribute(name)) {
         // An asset the light side repaints (an Agent logo the demo switched)
         // is replayed through the same swap the clones went through.
-        clone.setAttribute(name, name === "src" ? lightAssetSrc(orig.getAttribute(name)) : orig.getAttribute(name));
+        clone.setAttribute(name, name === "src" ? lightAssetSrc(orig.getAttribute(name), orig) : orig.getAttribute(name));
       } else {
         clone.removeAttribute(name);
       }
@@ -6076,13 +7574,14 @@ if (desktopApp && desktopCanvas) {
         } else if (record.type === "childList") {
           const parent = sweepCloneRefs.get(record.target);
           if (!parent) continue;
+          const inDarkPhone = isDarkPhoneNode(record.target);
           record.removedNodes.forEach((node) => sweepCloneRefs.get(node)?.remove());
           for (const node of record.addedNodes) {
             // A moved node may still hold a stale mirror; drop it first.
             sweepCloneRefs.get(node)?.remove();
             const clone = node.cloneNode(true);
             stripIconMarkers(clone);
-            applyLightAssets(clone);
+            applyLightAssets(clone, inDarkPhone);
             const anchor = record.nextSibling ? sweepCloneRefs.get(record.nextSibling) : null;
             // The anchor can go stale within one record batch (removed by an
             // earlier record); fall back to appending so replay never throws.
@@ -6121,7 +7620,7 @@ if (desktopApp && desktopCanvas) {
         if (!copy || copy.nodeType !== 1) return;
         for (const attr of el.attributes) {
           if (attr.name === "data-lucide") continue;
-          const value = attr.name === "src" ? lightAssetSrc(attr.value) : attr.value;
+          const value = attr.name === "src" ? lightAssetSrc(attr.value, el) : attr.value;
           if (copy.getAttribute(attr.name) !== value) copy.setAttribute(attr.name, value);
         }
         for (const attr of Array.from(copy.attributes)) {

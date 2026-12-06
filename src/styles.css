@@ -687,7 +687,7 @@ h3 {
   max-width: 100%;
   align-items: stretch;
   justify-content: center;
-  gap: 30px;
+  gap: 24px;
   margin: 0 auto 16px;
   padding: 0;
   border: 0;
@@ -14060,6 +14060,1286 @@ h3 {
     margin-top: 0;
   }
 
+}
+
+/* ---------------------------------------------------------------------------
+   Dual-device showcase stages: Phone Control (Desktop + Vibex Mobile + 1:1
+   Android VScreenOverlay) and External Control (Muse + Vibex Desktop).
+   --------------------------------------------------------------------------- */
+
+@keyframes vx-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vx-dual-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  align-items: stretch;
+  gap: 18px;
+  padding: 16px 20px;
+  background:
+    radial-gradient(circle at 22% 14%, rgba(255, 255, 255, 0.035), transparent 52%),
+    radial-gradient(circle at 84% 84%, rgba(59, 130, 246, 0.06), transparent 48%),
+    #070709;
+}
+
+.vx-dual-stage[hidden] {
+  display: none;
+}
+
+.vx-dual-stage.is-phone {
+  grid-template-columns: minmax(0, 1fr) 344px;
+}
+
+.vx-dual-stage.is-external {
+  grid-template-columns: 344px minmax(0, 1fr);
+}
+
+.vx-stage-desktop {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--vx-border);
+  border-radius: 12px;
+  background: var(--vx-bg);
+  box-shadow: 0 26px 64px -26px rgba(0, 0, 0, 0.88);
+}
+
+.vx-stage-desktop .vx-titlebar-side {
+  width: 222px;
+}
+
+.vx-stage-desktop .vx-body.is-compact-sidebar .vx-sidebar {
+  width: 222px;
+}
+
+.vx-stage-desktop .vx-timeline {
+  padding: 16px 20px 14px;
+  gap: 11px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.vx-stage-desktop .vx-timeline::-webkit-scrollbar {
+  display: none;
+}
+
+.vx-stage-desktop .vx-composer-wrap {
+  padding: 0 20px 12px;
+}
+
+.vx-pair.is-connected .vx-pair-glyph {
+  box-shadow: inset 0 0 0 1.67px rgba(0, 201, 80, 0.85);
+}
+
+.vx-pair.is-connected .vx-pair-dot {
+  background: #00c950;
+}
+
+.vx-stage-desktop .vx-send-btn .is-stop {
+  display: none;
+}
+
+.vx-stage-desktop .vx-send-btn.is-running .is-send {
+  display: none;
+}
+
+.vx-stage-desktop .vx-send-btn.is-running .is-stop {
+  display: block;
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+
+/* 1:1 Desktop MCP Activity Timeline (timeline_activity.rs + timeline_phone.rs) */
+.vx-mcp-timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 2px 0;
+}
+
+.vx-mcp-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 3px 0;
+  animation: vx-fade-up 180ms ease both;
+}
+
+.vx-mcp-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 13.5px;
+  width: 1px;
+  background: color-mix(in srgb, var(--vx-border) 95%, transparent);
+}
+
+.vx-mcp-row:first-child::before {
+  top: 15px;
+}
+
+.vx-mcp-row:last-child::before {
+  bottom: calc(100% - 15px);
+}
+
+.vx-mcp-row:only-child::before {
+  display: none;
+}
+
+.vx-mcp-rail {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  flex: none;
+  color: var(--vx-muted-fg);
+}
+
+.vx-mcp-rail::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--vx-bg);
+  z-index: -1;
+}
+
+.vx-mcp-rail svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vx-mcp-row.is-live .vx-mcp-rail {
+  color: #51a2ff;
+}
+
+.vx-mcp-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.vx-mcp-head {
+  display: flex;
+  min-height: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.vx-mcp-action {
+  color: var(--vx-fg);
+  font-weight: 500;
+}
+
+.vx-mcp-action:empty {
+  display: none;
+}
+
+.vx-mcp-target {
+  color: var(--vx-muted-fg);
+  font-size: 11.75px;
+}
+
+.vx-mcp-meta {
+  color: var(--vx-faint);
+  font-family: var(--vx-mono);
+  font-size: 11px;
+}
+
+.vx-mcp-chev {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  color: var(--vx-faint);
+}
+
+/* 1:1 Desktop timeline_phone.rs frame card */
+.vx-phone-frame-card {
+  width: 136px;
+  margin: 5px 0 6px;
+  padding: 4px;
+  border: 1px solid var(--vx-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--vx-card) 86%, var(--vx-bg));
+}
+
+.vx-phone-frame-inner {
+  position: relative;
+  aspect-ratio: 9 / 14.5;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #0b0f17;
+}
+
+.vx-gesture-tap {
+  position: absolute;
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #3b82f6;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.55);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
+}
+
+.vx-gesture-start {
+  position: absolute;
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #3b82f6;
+  border-radius: 999px;
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+
+.vx-gesture-trail {
+  position: absolute;
+  z-index: 4;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid #3b82f6;
+  border-radius: 999px;
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+
+/* Mini Android Calendar UI shared by Desktop phone-frame cards and VScreenOverlay */
+.vx-cal-screen {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 7px;
+  background: linear-gradient(180deg, #101622 0%, #0b0f17 100%);
+  color: #e4e8f1;
+  font-size: 9px;
+}
+
+.vx-cal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.vx-cal-top-title {
+  color: #f1f5f9;
+  font-size: 9.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vx-cal-badge {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.vx-cal-close {
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.vx-cal-save {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.vx-cal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vx-cal-event {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 6px;
+  border-left: 2.5px solid #38bdf8;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.vx-cal-event.is-violet {
+  border-left-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.12);
+}
+
+.vx-cal-event.is-added {
+  border-left-color: #22c55e;
+  background: rgba(34, 197, 94, 0.16);
+  animation: vx-fade-up 220ms ease both;
+}
+
+.vx-cal-event small {
+  color: #94a3b8;
+  font-size: 7.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vx-cal-event strong {
+  color: #f8fafc;
+  font-size: 8.8px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.vx-cal-fab {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.45);
+}
+
+.vx-cal-field {
+  min-height: 24px;
+  padding: 5px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+  font-size: 8.8px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.vx-cal-field.is-filled {
+  border-color: rgba(59, 130, 246, 0.55);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.vx-cal-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-size: 8.2px;
+}
+
+.vx-cal-row.is-highlight {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fef3c7;
+}
+
+.vx-cal-dot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 999px;
+}
+
+.vx-cal-dot.is-blue {
+  background: #3b82f6;
+}
+
+.vx-cal-dot.is-amber {
+  background: #f59e0b;
+}
+
+.vx-cal-toggle {
+  position: relative;
+  width: 18px;
+  height: 10px;
+  margin-left: auto;
+  flex: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.vx-cal-toggle::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: transform 180ms ease;
+}
+
+.vx-cal-toggle.is-on {
+  background: #3b82f6;
+}
+
+.vx-cal-toggle.is-on::after {
+  transform: translateX(8px);
+}
+
+/* Embedded phone shell inside dual-device stages */
+.vx-stage-phone {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.vx-stage-bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  border: 1px solid #3f433b;
+  border-radius: 44px;
+  background: linear-gradient(160deg, #353932 0%, #141713 44%, #0b0d0a 76%, #20231c 100%);
+  box-shadow:
+    0 28px 66px -22px rgba(0, 0, 0, 0.88),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+.vx-stage-screen {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 36px;
+  background: #0d0d0d;
+  color: #fafafa;
+}
+
+/* Compact 1:1 Vibex Mobile sizing inside the 344x768 dual-stage slot */
+.vx-stage-phone.is-vibex .iphone-status {
+  height: 36px;
+  padding: 10px 22px 0;
+}
+
+.vx-stage-phone.is-vibex .iphone-status-time {
+  font-size: 12.5px;
+}
+
+.vx-stage-phone.is-vibex .iphone-status-icons svg {
+  width: 13px;
+  height: 13px;
+}
+
+.vx-stage-phone.is-vibex .iphone-app {
+  --iphone-status-h: 36px;
+}
+
+.vx-stage-phone.is-vibex .iphone-nav-float {
+  top: calc(var(--iphone-status-h) + 4px);
+  right: 10px;
+  left: 10px;
+  height: 34px;
+  gap: 6px;
+}
+
+.vx-stage-phone.is-vibex .iphone-nav-circle {
+  width: 34px;
+  height: 34px;
+}
+
+.vx-stage-phone.is-vibex .iphone-nav-circle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.vx-stage-phone.is-vibex .iphone-nav-pill {
+  height: 34px;
+  padding: 0 10px;
+}
+
+.vx-stage-phone.is-vibex .iphone-nav-pill strong {
+  font-size: 12.5px;
+}
+
+.vx-stage-phone.is-vibex .iphone-thread {
+  padding: calc(var(--iphone-status-h) + 46px) 12px 12px;
+  gap: 8px;
+}
+
+.vx-stage-phone.is-vibex .iphone-msg {
+  font-size: 12.8px;
+  line-height: 1.45;
+}
+
+.vx-stage-phone.is-vibex .iphone-msg.is-user {
+  padding: 8px 11px;
+  border-radius: 15px 15px 5px 15px;
+}
+
+.vx-stage-phone.is-vibex .iphone-step {
+  min-height: 28px;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.vx-stage-phone.is-vibex .iphone-turn-label {
+  font-size: 12.5px;
+}
+
+.vx-stage-phone.is-vibex .iphone-composer {
+  padding: 6px 10px 10px;
+}
+
+.vx-stage-phone.is-vibex .iphone-composer-card {
+  padding: 8px 10px;
+  border-radius: 18px;
+}
+
+.vx-stage-phone.is-vibex .iphone-composer-hint {
+  font-size: 12px;
+}
+
+.vx-stage-phone.is-vibex .iphone-runtime-pill {
+  height: 26px;
+  font-size: 11px;
+}
+
+/* 1:1 Android VScreenOverlay 副屏浮窗 (VScreenOverlay.kt / VScreenOverlayGeometry.kt) */
+.vx-vscreen {
+  position: absolute;
+  top: 52px;
+  right: 10px;
+  z-index: 12;
+  display: flex;
+  width: 146px;
+  height: 258px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1.5px solid rgba(59, 130, 246, 0.45);
+  border-radius: 16px;
+  background: #11141b;
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.9);
+  transform-origin: top right;
+  transition:
+    opacity 220ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.vx-vscreen[hidden] {
+  display: none;
+}
+
+.vx-vscreen.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.vx-vscreen.is-closing {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.92);
+}
+
+.vx-vscreen.is-thinking {
+  border-color: rgba(245, 158, 11, 0.58);
+}
+
+.vx-vscreen.is-active {
+  border-color: rgba(59, 130, 246, 0.62);
+}
+
+.vx-vscreen-bar {
+  position: relative;
+  display: flex;
+  height: 22px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  background: rgba(20, 23, 31, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.vx-vscreen-dot {
+  position: absolute;
+  left: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #3b82f6;
+  transition: background 180ms ease;
+}
+
+.vx-vscreen.is-thinking .vx-vscreen-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+}
+
+.vx-vscreen.is-active .vx-vscreen-dot {
+  background: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.85);
+}
+
+.vx-vscreen-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.vx-vscreen-dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.vx-vscreen-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #0b0f17;
+}
+
+.vx-vscreen-app {
+  width: 100%;
+  height: 100%;
+}
+
+.vx-vscreen-fx {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.vx-vscreen-arc {
+  pointer-events: none;
+  position: absolute;
+  bottom: 4px;
+  z-index: 6;
+  width: 11px;
+  height: 11px;
+  border-bottom: 1.8px solid rgba(203, 213, 225, 0.5);
+}
+
+.vx-vscreen-arc.is-bl {
+  left: 4px;
+  border-left: 1.8px solid rgba(203, 213, 225, 0.5);
+  border-bottom-left-radius: 6px;
+}
+
+.vx-vscreen-arc.is-br {
+  right: 4px;
+  border-right: 1.8px solid rgba(203, 213, 225, 0.5);
+  border-bottom-right-radius: 6px;
+}
+
+@keyframes vx-vscreen-tap-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+
+.vx-vscreen-ripple {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.65);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
+}
+
+.vx-vscreen-ripple::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(59, 130, 246, 0.9);
+  border-radius: 999px;
+  animation: vx-vscreen-tap-ring 750ms ease-out forwards;
+}
+
+@keyframes vx-vscreen-swipe-dot {
+  0% {
+    top: 100%;
+    opacity: 0.95;
+  }
+  80% {
+    top: 4%;
+    opacity: 0.95;
+  }
+  100% {
+    top: 0%;
+    opacity: 0;
+  }
+}
+
+.vx-vscreen-swipe {
+  position: absolute;
+  left: 52%;
+  top: 38%;
+  width: 3px;
+  height: 36%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(to top, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.85));
+}
+
+.vx-vscreen-swipe::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #60a5fa;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.75);
+  transform: translate(-50%, -50%);
+  animation: vx-vscreen-swipe-dot 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---------------------------------------------------------------------------
+   1:1 Muse Dark-Mode Mobile UI (External Control demo)
+   --------------------------------------------------------------------------- */
+
+.vx-stage-screen.is-muse {
+  background: #000000;
+  color: #f4f4f5;
+}
+
+.muse-status {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  height: 34px;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 0;
+  color: #f4f4f5;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.muse-status-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.muse-status-right svg {
+  width: 12.5px;
+  height: 12.5px;
+}
+
+.muse-5g {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.muse-battery {
+  padding: 0.5px 4.5px;
+  border: 1.2px solid rgba(244, 244, 245, 0.75);
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.muse-header {
+  position: absolute;
+  top: 38px;
+  right: 12px;
+  left: 12px;
+  z-index: 7;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.muse-glass-circle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(42, 42, 46, 0.9);
+  color: #e4e4e7;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.muse-glass-circle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.muse-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.muse-avatar {
+  display: block;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.muse-avatar svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.muse-name-pill {
+  position: relative;
+  z-index: 2;
+  margin-top: -10px;
+  padding: 2px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(36, 36, 40, 0.96);
+  color: #f4f4f5;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.muse-glass-pill {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 13px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(42, 42, 46, 0.9);
+  color: #e4e4e7;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.muse-glass-pill svg {
+  width: 16px;
+  height: 16px;
+}
+
+.muse-thread {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 9px;
+  padding: 66px 11px 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: #000000;
+}
+
+.muse-thread::-webkit-scrollbar {
+  display: none;
+}
+
+.muse-bubble {
+  max-width: 92%;
+  padding: 10px 12px;
+  border-radius: 17px;
+  font-size: 12.2px;
+  line-height: 1.5;
+  animation: vx-fade-up 200ms ease both;
+}
+
+.muse-bubble p {
+  margin: 0;
+}
+
+.muse-bubble p + p {
+  margin-top: 6px;
+}
+
+.muse-bubble.is-assistant {
+  align-self: flex-start;
+  background: #1a1a1c;
+  color: #ececef;
+}
+
+.muse-bubble.is-user {
+  align-self: flex-end;
+  max-width: 86%;
+  border-radius: 17px 17px 6px 17px;
+  background: #2c2c31;
+  color: #ffffff;
+}
+
+.muse-bubble code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #2e2e34;
+  color: #f4f4f5;
+  font-family: var(--vx-mono);
+  font-size: 11px;
+  word-break: break-word;
+}
+
+.muse-result-line {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+  font-size: 11.5px;
+}
+
+.muse-mcp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.muse-mcp-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 10.6px;
+  line-height: 1.3;
+}
+
+.muse-mcp-chip svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.muse-mcp-chip.is-live svg {
+  color: #60a5fa;
+}
+
+.muse-mcp-chip.is-done svg {
+  color: #22c55e;
+}
+
+.muse-mcp-chip code {
+  padding: 0;
+  background: transparent;
+  color: #f4f4f5;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.muse-mcp-chip span {
+  margin-left: auto;
+  overflow: hidden;
+  color: #a1a1aa;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.muse-bottom {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 11px 8px;
+  background: #000000;
+}
+
+.muse-composer {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: #17171a;
+}
+
+.muse-composer-plus,
+.muse-composer-mic {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: #e4e4e7;
+}
+
+.muse-composer-plus svg,
+.muse-composer-mic svg {
+  width: 16px;
+  height: 16px;
+}
+
+.muse-composer-mic .is-send {
+  display: none;
+}
+
+.muse-composer.is-typing .muse-composer-mic {
+  border-radius: 999px;
+  background: #f4f4f5;
+  color: #09090b;
+}
+
+.muse-composer.is-typing .muse-composer-mic .is-mic {
+  display: none;
+}
+
+.muse-composer.is-typing .muse-composer-mic .is-send {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.muse-composer-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12.2px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.muse-composer-hint {
+  color: #71717a;
+}
+
+.muse-composer.is-typing .muse-composer-hint {
+  display: none;
+}
+
+.muse-composer-typed {
+  color: #f4f4f5;
+}
+
+.muse-composer .vx-caret-blink {
+  display: none;
+}
+
+.muse-composer.is-typing .vx-caret-blink {
+  display: inline-block;
+}
+
+.muse-tabbar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  height: 28px;
+  padding: 0 6px;
+}
+
+.muse-tab {
+  display: grid;
+  place-items: center;
+  color: #71717a;
+}
+
+.muse-tab svg {
+  width: 19px;
+  height: 19px;
+}
+
+.muse-tab.is-active {
+  color: #ffffff;
+}
+
+.muse-tab.is-active svg {
+  fill: #ffffff;
+}
+
+.muse-home-bar {
+  width: 106px;
+  height: 4px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+/* External Control permission & command card helpers */
+.vx-perm-kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--vx-muted-fg);
+}
+
+.vx-perm-kv + .vx-perm-kv {
+  margin-top: 4px;
+}
+
+.vx-permission-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 7px 10.5px;
+  border-top: 1px solid var(--vx-border-soft);
+}
+
+.vx-perm-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--vx-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vx-muted-fg);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.vx-perm-btn.is-primary {
+  border-color: transparent;
+  background: var(--vx-primary);
+  color: var(--vx-primary-fg);
+}
+
+.vx-ext-approved-pill {
+  margin-left: auto;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  background: rgba(0, 201, 80, 0.14);
+  color: var(--vx-success);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.vx-stage-desktop .vx-command-head {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--vx-border-soft);
+  font-size: 11.5px;
+  color: var(--vx-fg);
+}
+
+.vx-stage-desktop .vx-command-head svg {
+  width: 14px;
+  height: 14px;
+  color: var(--vx-muted-fg);
+}
+
+.vx-stage-desktop .vx-command-head code {
+  font-family: var(--vx-mono);
+  font-size: 11.5px;
+}
+
+.vx-cmd-live,
+.vx-cmd-ok {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+}
+
+.vx-cmd-live svg {
+  color: #51a2ff !important;
+  animation: vx-spin 1s linear infinite;
+}
+
+.vx-cmd-ok svg {
+  color: var(--vx-success) !important;
+}
+
+.vx-command-out {
+  margin: 0;
+  padding: 8px 10px;
+  color: var(--vx-muted-fg);
+  font-family: var(--vx-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* Light-mode sweep parity for dual-device stages */
+.desktop-app.is-light .vx-dual-stage {
+  background:
+    radial-gradient(circle at 22% 14%, rgba(0, 0, 0, 0.025), transparent 52%),
+    radial-gradient(circle at 84% 84%, rgba(59, 130, 246, 0.05), transparent 48%),
+    #eceef1;
+}
+
+.desktop-app.is-light .vx-stage-desktop {
+  box-shadow: 0 22px 50px -24px rgba(15, 23, 42, 0.24);
+}
+
+.desktop-app.is-light .vx-stage-bezel {
+  border-color: #c9ccd2;
+  background: linear-gradient(160deg, #e5e7eb 0%, #cbd0d8 48%, #9ca3af 100%);
+  box-shadow: 0 22px 50px -24px rgba(15, 23, 42, 0.28);
+}
+
+.desktop-app.is-light .vx-mcp-row::before {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.desktop-app.is-light .vx-phone-frame-card {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: #f4f4f5;
+}
+
+.desktop-app.is-light .vx-ext-approved-pill {
+  background: rgba(0, 166, 62, 0.12);
+  color: #008236;
 }
 
 @media (prefers-reduced-motion: reduce) {

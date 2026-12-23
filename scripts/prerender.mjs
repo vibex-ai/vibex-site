@@ -28,7 +28,7 @@ if (!bundleName) {
 const bundle = await readFile(resolve(assetsDir, bundleName), "utf8");
 
 const dom = new JSDOM(indexHtml, {
-  url: "https://vibex.peatboy.com/",
+  url: "https://vibex-ai.dev/",
   runScripts: "outside-only",
   pretendToBeVisual: true,
 });

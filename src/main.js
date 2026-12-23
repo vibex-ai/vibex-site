@@ -189,7 +189,7 @@ import vibexStartupMark from "./assets/vibex-startup-mark.svg";
 import vibexStartupMarkDark from "./assets/vibex-startup-mark-dark.svg";
 
 const githubUrl = "https://github.com/vibex-ai/vibex";
-const docsBaseUrl = "https://vibex.peatboy.com/docs";
+const docsBaseUrl = "https://vibex-ai.dev/docs";
 
 // Docs serve zh-CN at the root and prefix the English tree with /en/, so
 // mirror the landing page's current language onto documentation links.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vibex.peatboy.com/sitemap.xml
+Sitemap: https://vibex-ai.dev/sitemap.xml

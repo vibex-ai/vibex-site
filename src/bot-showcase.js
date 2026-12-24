@@ -78,31 +78,45 @@ const BOT_COPY = {
       { title: "Zero-Trust Custody", desc: "Managed project sessions run in isolated Git worktrees with a live takeover bar; Repo Steward & SayGo never bypass human approval." },
     ],
     ws: {
+      allInstances: "All Instances",
+      instLocal: "Office",
       newBot: "New Bot",
       configCenter: "Config Center",
       usage: "Usage Statistics",
       repoHub: "Repo Hub",
       projects: "Projects",
       bots: "Bots",
-      pinned: "Pinned",
-      groupEng: "Engineering",
       rooms: "Rooms",
-      roomTitle: "Release v0.2.0",
-      roomSub: "3 bots · build-linux",
+      roomTitle: "Mochi, Kip, Nimbus",
+      roomSub: "3 Bots group room",
+      groupEng: "Engineering",
+      otherBots: "Other Bots",
       topicMain: "Main",
-      topicMainTitle: "v0.2.0 Release Prep",
+      topicMainTitle: "Main",
       topicBtw: "/btw Stream parser",
       topicRelease: "Release notes",
-      managedPill: "1 managed session",
       saygoBtn: "Start SayGo",
       newTopicBtn: "New topic",
-      m1User: "Audit the Remote v2 binary frame PR and open an isolated worktree if any transport test flakes.",
-      m1Bot: "Reviewed PR #415 with @Milo — binary relay frames trim payload overhead by 58%. `relay_ack_window` flaked once on arm64, so I spun up an isolated worktree to fix and verify it.",
-      m1Btw: "Forked via /btw · context preserved",
-      m2Bot: "All 412 remote transport tests are green. Ready to approve the linux-arm64 CI rerun or inspect the diff?",
-      custodyLabel: "Managed worktree · feat/relay-ack-fix · 2 files changed",
-      custodyBtn: "Take over",
-      composerHint: "Message Mochi, /btw to fork topic, @file or @bot…",
+      evoTag: "Avatar updated",
+      evo3d: "3D Silhouette",
+      evo1Title: "Mecha Prime",
+      evo1Color: "Indigo",
+      evo2Title: "Mecha Prime",
+      evo2Color: "Amber",
+      b1Lead: "Done! New look is 「Mecha Prime」 (revision 3):",
+      b1Items: [
+        "Added classic head crest and twin side ear antennae",
+        "Sculpted angular helmet faceplate and armored chin guard",
+        "Finished with shoulder plates in `indigo`",
+      ],
+      b1Outro: "Sharp enough? Want Bumblebee `amber` or taller antennae? Just say the word~",
+      u1: "Switch the finish to Bumblebee yellow",
+      b2Lead: "Switched to Bumblebee `amber` (revision 4), keeping the exact mecha silhouette!",
+      b2Outro: "Feels even more energetic—want to tweak anything else, or ready to start shipping?",
+      turnDone: "Completed 2 actions this turn",
+      predictHint: "Looks great, let's get to work",
+      runtimePill: "Agent Account/Gemini Helium",
+      effortLow: "Low",
       quick: { pause: "Pause", topic: "New topic", soul: "SOUL", export: "Export" },
       inspTabs: { activity: "Activity", library: "Library", access: "Access" },
       needsYou: "Needs you",
@@ -129,11 +143,17 @@ const BOT_COPY = {
       statusActive: "Active",
       statusNeedsYou: "1 need you",
       statusWorking: "Working",
-      mochiRole: "Release & Systems Companion",
-      miloRole: "Deep PR Reviewer & Steward",
-      kodaRole: "Architecture Partner",
-      miloSub: "PR #415 diff audit ready",
-      kodaSub: "1 managed session active",
+      kipRole: "Adaptive 3D Companion",
+      nimbusRole: "Calm Research Partner",
+      kittyRole: "Sharp-Eyed Reviewer",
+      novaRole: "Creative Spark",
+      mochiRole: "Phone & Daily Assistant",
+      kipSub: "Switched to Bumblebee amber (v4)…",
+      nimbusSub: "Hi, I'm Nimbus—ready to help organize…",
+      kittySub: "Hi, I'm Kitty—glad to join your lineup…",
+      novaSub: "Hi, I'm Nova—ready to brainstorm…",
+      mochiSub: "Connected to your phone PJD110…",
+      yesterday: "Yesterday",
     },
     saygo: {
       stageLabels: { s1: "Stage 1 · Floating", s2: "Stage 2 · Hover Bar", s3: "Stage 3 · More Drawer", dock: "Edge Dock" },
@@ -263,31 +283,45 @@ const BOT_COPY = {
       { title: "零信任边界与托管", desc: "托管项目会话在隔离 Git worktree 运行并停靠接管条；Repo Steward 与 SayGo 均严格受人工审批门禁保护。" },
     ],
     ws: {
+      allInstances: "全部实例",
+      instLocal: "公司",
       newBot: "新建 Bot",
       configCenter: "配置中心",
       usage: "用量统计",
       repoHub: "仓库中心",
       projects: "项目",
       bots: "Bots",
-      pinned: "置顶收藏",
+      rooms: "群聊",
+      roomTitle: "团子, 胶囊, 云朵",
+      roomSub: "3 个 Bot 群聊",
       groupEng: "工程协作",
-      rooms: "群聊房间",
-      roomTitle: "v0.2.0 发布室",
-      roomSub: "3 位 Bot · build-linux",
+      otherBots: "其他 Bot",
       topicMain: "主话题",
-      topicMainTitle: "v0.2.0 发布准备",
+      topicMainTitle: "主话题",
       topicBtw: "/btw 流式解析排查",
       topicRelease: "发布说明梳理",
-      managedPill: "1 个托管会话",
       saygoBtn: "开启 SayGo",
       newTopicBtn: "新话题",
-      m1User: "审一下 Remote v2 二进制帧压缩的 PR，如果远端传输测试有抖动就开独立 worktree 修掉。",
-      m1Bot: "已和 @橘子 联审 PR #415，二进制中继帧可将载荷开销压缩 58%。`relay_ack_window` 在 arm64 出现一次超时，已拉起隔离 worktree 修复并复跑。",
-      m1Btw: "通过 /btw 分叉旁路 · 保留完整上下文",
-      m2Bot: "全部 412 项远端传输测试已全绿。现在批准重跑 linux-arm64 CI，还是打开 PR 查看 Diff？",
-      custodyLabel: "托管 Worktree · feat/relay-ack-fix · 2 个文件变更",
-      custodyBtn: "收回控制",
-      composerHint: "给圆宝发消息，/btw 分叉话题，@文件 或 @bot…",
+      evoTag: "已更新形象",
+      evo3d: "3D 轮廓",
+      evo1Title: "变形金刚机甲",
+      evo1Color: "靛蓝",
+      evo2Title: "变形金刚机甲",
+      evo2Color: "琥珀",
+      b1Lead: "好嘞，已变形！新形象叫「变形金刚机甲」（revision 3）：",
+      b1Items: [
+        "加上了经典头冠凸起和两侧竖耳天线",
+        "脸部做了硬朗的切角头盔 + 面罩下巴",
+        "底下配了宽厚的机甲肩甲，配色换成了 `indigo`（靛蓝）",
+      ],
+      b1Outro: "这下够不够硬核？想换成大黄蜂的 `amber`（琥珀黄）或者再调调耳朵天线高度都可以～",
+      u1: "把配色换成大黄蜂的黄色看看",
+      b2Lead: "已换成大黄蜂同款 `amber`（琥珀黄）啦（revision 4），机甲造型不变！",
+      b2Outro: "感觉比刚才更有活力了，还想微调或者换回蓝色吗？如果满意的话，我们随时可以开始干活～",
+      turnDone: "本轮已完成 2 项操作",
+      predictHint: "就用这个吧，我们开始干活",
+      runtimePill: "Agent 账户/Gemini Helium",
+      effortLow: "Low",
       quick: { pause: "暂停", topic: "新话题", soul: "灵魂档案", export: "导出" },
       inspTabs: { activity: "动态", library: "知识库", access: "设备与权限" },
       needsYou: "待确认",
@@ -314,11 +348,17 @@ const BOT_COPY = {
       statusActive: "在线",
       statusNeedsYou: "1 待确认",
       statusWorking: "处理中",
-      mochiRole: "发布与系统常驻伙伴",
-      miloRole: "深度 PR 评审与仓库大管家",
-      kodaRole: "架构与工程拍档",
-      miloSub: "PR #415 Diff 评审已完成",
-      kodaSub: "1 个托管会话进行中",
+      kipRole: "多变 3D 形象常驻搭档",
+      nimbusRole: "冷静梳理与研究伙伴",
+      kittyRole: "细节捕手与评审搭档",
+      novaRole: "灵感闪烁的创意伙伴",
+      mochiRole: "手机联动与日常助手",
+      kipSub: "已换成大黄蜂同款 amber（琥珀黄）啦…",
+      nimbusSub: "嗨，我是云朵，刚搬进来报到～ 平时你可以把…",
+      kittySub: "嗨！我是小猫，很高兴正式加入你的搭档阵容…",
+      novaSub: "嗨，我是星宝！很高兴以后陪你一起搭档～平…",
+      mochiSub: "已经连上你的手机 PJD110 并打开任务…",
+      yesterday: "昨天",
     },
     saygo: {
       stageLabels: { s1: "阶段 1 · 悬浮伴随", s2: "阶段 2 · 悬停快捷条", s3: "阶段 3 · 展开控制台", dock: "贴边收起" },
@@ -423,7 +463,7 @@ const BOT_COPY = {
   },
 };
 
-function desktopTitlebarHtml(titleText) {
+function desktopTitlebarHtml(titleText = "") {
   return `
     <header class="vx-titlebar bs-real-titlebar">
       <div class="vx-titlebar-side">
@@ -434,13 +474,11 @@ function desktopTitlebarHtml(titleText) {
         </div>
       </div>
       <div class="vx-titlebar-main">
-        <div class="vx-titlebar-session">
-          <span class="vx-session-title">${titleText}</span>
-        </div>
+        ${titleText ? `<div class="vx-titlebar-session"><span class="vx-session-title">${titleText}</span></div>` : ""}
       </div>
       <div class="vx-titlebar-actions">
+        <span class="bs-titlebar-updates" aria-hidden="true"><i data-lucide="arrow-down"></i><b>16</b></span>
         <span class="vx-chrome-btn is-lg" aria-hidden="true"><i data-lucide="search"></i></span>
-        <span class="vx-chrome-btn is-lg" aria-hidden="true"><i data-lucide="boxes"></i></span>
         <span class="vx-chrome-btn is-lg vx-pair" aria-hidden="true"><span class="vx-pair-glyph"><span class="vx-pair-dot"></span></span></span>
         <span class="vx-chrome-btn is-lg" aria-hidden="true"><i data-lucide="settings"></i></span>
       </div>
@@ -469,16 +507,22 @@ export function botSectionMarkup(docsUrlFn) {
         </div>
 
         <div class="bot-showcase reveal" data-bot-showcase>
-          <div class="bot-tabs" role="tablist" aria-label="Vibex Bot surfaces" data-bot-tablist>
-            <span class="bot-tabs-thumb" data-bot-thumb aria-hidden="true"><span class="bot-tabs-progress" data-bot-progress></span></span>
-            ${BOT_VIEWS.map(
-              (v, i) => `
-              <button class="bot-tab${i === 0 ? " is-active" : ""}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-bot-view="${v}">
-                <i data-lucide="${v === "workspace" ? "bot" : v === "saygo" ? "radio" : v === "stage" ? "layout-dashboard" : v === "rooms" ? "users" : "sparkles"}"></i>
-                <span data-bot-tab-label="${v}"></span>
-              </button>
-            `,
-            ).join("")}
+          <div class="bot-tabs-bar">
+            <div class="bot-tabs" role="tablist" aria-label="Vibex Bot surfaces" data-bot-tablist>
+              <span class="bot-tabs-thumb" data-bot-thumb aria-hidden="true"><span class="bot-tabs-progress" data-bot-progress></span></span>
+              ${BOT_VIEWS.map(
+                (v, i) => `
+                <button class="bot-tab${i === 0 ? " is-active" : ""}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-bot-view="${v}">
+                  <i data-lucide="${v === "workspace" ? "bot" : v === "saygo" ? "radio" : v === "stage" ? "layout-dashboard" : v === "rooms" ? "users" : "sparkles"}"></i>
+                  <span data-bot-tab-label="${v}"></span>
+                </button>
+              `,
+              ).join("")}
+            </div>
+            <div class="bot-appearance-toggle" role="group" aria-label="Preview appearance">
+              <button class="is-active" type="button" data-bot-mode="dark" aria-label="Dark mode"><i data-lucide="moon"></i></button>
+              <button type="button" data-bot-mode="light" aria-label="Light mode"><i data-lucide="sun-medium"></i></button>
+            </div>
           </div>
 
           <div class="bot-stage-viewport" data-bot-viewport>
@@ -526,10 +570,12 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
 
   const state = {
     view: "workspace",
-    // Workspace (1:1 Bot Space)
-    wsBot: "mochi",
+    dark: true,
+    // Workspace (1:1 Bot Space matching real Vibex Dark & Light screenshots)
+    wsBot: "kip",
+    wsEvoColor: "amber",
     wsTopic: "main",
-    wsInspectorOpen: true,
+    wsInspectorOpen: false,
     wsInspectorTab: "activity",
     wsNeedsApproved: false,
     // SayGo (1:1 BotLivePillRoot)
@@ -621,62 +667,113 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
       .join("");
   }
 
-  // --- 2. Shared 1:1 Vibex Desktop Sidebar in Bots Mode (app.rs + sidebar/) ---
+  // --- 2. Shared 1:1 Vibex Desktop Sidebar in Bots Mode (matches real Dark/Light screenshots) ---
   function renderDesktopBotSidebarHtml({ activeRoom = false } = {}) {
     const c = t().ws;
     const isZh = getLanguage() === "zh";
     const bots = [
       {
-        id: "mochi",
-        name: isZh ? "圆宝" : "Mochi",
-        preset: "preset-orb",
-        color: "coral",
-        state: state.wsNeedsApproved ? "idle" : "blocked",
-        mood: state.wsNeedsApproved ? "happy" : "neutral",
-        role: c.mochiRole,
-        sub: state.wsNeedsApproved ? c.statusActive : c.statusNeedsYou,
-        tone: state.wsNeedsApproved ? "ok" : "warn",
-        time: isZh ? "刚刚" : "now",
+        id: "kip",
+        name: isZh ? "胶囊" : "Kip",
+        preset: "preset-crown",
+        color: state.wsEvoColor,
+        state: "idle",
+        mood: "neutral",
+        role: c.kipRole,
+        sub: c.kipSub,
+        time: "3h",
+        fav: true,
+        group: "other",
       },
       {
-        id: "milo",
-        name: isZh ? "橘子" : "Milo",
+        id: "nimbus",
+        name: isZh ? "云朵" : "Nimbus",
+        preset: "preset-cloud",
+        color: "sky",
+        state: "idle",
+        mood: "neutral",
+        role: c.nimbusRole,
+        sub: c.nimbusSub,
+        time: c.yesterday,
+        fav: true,
+        group: "other",
+      },
+      {
+        id: "kitty",
+        name: isZh ? "小猫" : "Kitty",
         preset: "preset-kitty",
+        color: "monochrome",
+        state: "idle",
+        mood: "neutral",
+        role: c.kittyRole,
+        sub: c.kittySub,
+        time: c.yesterday,
+        fav: false,
+        group: "eng",
+      },
+      {
+        id: "nova",
+        name: isZh ? "星宝" : "Nova",
+        preset: "preset-star",
         color: "amber",
         state: "idle",
         mood: "neutral",
-        role: c.miloRole,
-        sub: c.miloSub,
-        tone: "muted",
-        time: isZh ? "4分钟" : "4m",
+        role: c.novaRole,
+        sub: c.novaSub,
+        time: c.yesterday,
+        fav: false,
+        group: "other",
       },
       {
-        id: "koda",
-        name: isZh ? "方方" : "Koda",
-        preset: "preset-cube",
-        color: "slate",
-        state: "working",
+        id: "mochi",
+        name: isZh ? "团子" : "Mochi",
+        preset: "preset-orb",
+        color: "monochrome",
+        state: "idle",
         mood: "neutral",
-        role: c.kodaRole,
-        sub: c.kodaSub,
-        tone: "accent",
-        time: isZh ? "12分钟" : "12m",
+        role: c.mochiRole,
+        sub: c.mochiSub,
+        time: c.yesterday,
+        fav: false,
+        group: "other",
       },
     ];
     const activeBot = bots.find((b) => b.id === state.wsBot) ?? bots[0];
+    const favBots = bots.filter((b) => b.fav);
+    const engBots = bots.filter((b) => b.group === "eng");
+    const otherBots = bots.filter((b) => b.group === "other");
+
+    const renderRow = (b) => `
+      <button class="bs-bot-row${!activeRoom && b.id === activeBot.id ? " is-selected" : ""}" type="button" data-bs-bot="${b.id}">
+        <span class="bs-row-av">${botAvatarSlot(b.preset, { color: b.color, size: 32, state: b.state, mood: b.mood, depth: 5 })}</span>
+        <span class="bs-row-col">
+          <span class="bs-row-top"><strong>${b.name}</strong><small>${b.time}</small></span>
+          <span class="bs-row-sub">${b.sub}</span>
+        </span>
+      </button>
+    `;
 
     const html = `
       <aside class="bs-desktop-sidebar">
         <div class="bs-top-nav">
+          <div class="bs-nav-row"><i data-lucide="layers"></i><span>${c.allInstances}</span><span class="bs-inst-count">3/3 <i data-lucide="chevron-down"></i></span><i class="bs-inst-tail" data-lucide="layers"></i></div>
           <button class="bs-nav-row" type="button" data-bs-jump="workshop"><i data-lucide="plus"></i><span>${c.newBot}</span></button>
-          <div class="bs-nav-row"><i data-lucide="settings"></i><span>${c.configCenter}</span><span class="bs-update-badge">2</span></div>
+          <div class="bs-nav-row"><i data-lucide="settings"></i><span>${c.configCenter}</span><span class="bs-update-badge">16</span></div>
           <div class="bs-nav-row"><i data-lucide="activity"></i><span>${c.usage}</span></div>
           <div class="bs-nav-row"><i data-lucide="git-branch"></i><span>${c.repoHub}</span></div>
         </div>
 
+        <div class="bs-sidebar-sep"></div>
+
+        <div class="bs-inst-bar">
+          <span class="bs-inst-chip is-active"><i data-lucide="laptop"></i><span>${c.instLocal}</span></span>
+          <span class="bs-inst-chip"><i data-lucide="server"></i><span>dev-home</span></span>
+          <span class="bs-inst-chip"><i data-lucide="server"></i><span>txy</span></span>
+        </div>
+
         <div class="bs-mode-tabs">
-          <span>${c.projects}</span>
-          <span class="is-active">${c.bots}${state.wsNeedsApproved ? "" : "<b>1</b>"}</span>
+          <span><i data-lucide="message-square"></i>${c.projects}</span>
+          <span class="is-active"><i data-lucide="bot"></i>${c.bots}</span>
         </div>
 
         <div class="bs-bots-header">
@@ -688,8 +785,8 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
           </div>
         </div>
 
-        <div class="bs-fav-row">
-          ${bots
+        <div class="bs-fav-row is-two">
+          ${favBots
             .map(
               (b) => `
             <button class="bs-fav-tile${!activeRoom && b.id === activeBot.id ? " is-selected" : ""}" type="button" data-bs-bot="${b.id}" style="--fav-tint:${getPalette(b.color).softTint}">
@@ -701,63 +798,44 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
             .join("")}
         </div>
 
-        <div class="bs-group-head"><i data-lucide="chevron-down"></i><span>${c.groupEng}</span><b>3</b></div>
-        <div class="bs-bot-list">
-          ${bots
-            .map(
-              (b) => `
-            <div class="bs-bot-block">
-              <button class="bs-bot-row${!activeRoom && b.id === activeBot.id ? " is-selected" : ""}" type="button" data-bs-bot="${b.id}">
-                <span class="bs-row-av">${botAvatarSlot(b.preset, { color: b.color, size: 32, state: b.state, mood: b.mood, depth: 5 })}</span>
-                <span class="bs-row-col">
-                  <span class="bs-row-top"><strong>${b.name}</strong><small>${b.time}</small></span>
-                  <span class="bs-row-sub is-${b.tone}">${b.sub}</span>
-                </span>
-              </button>
-              ${
-                !activeRoom && b.id === activeBot.id
-                  ? `
-                <div class="bs-topics">
-                  <button class="bs-topic${state.wsTopic === "main" ? " is-active" : ""}" type="button" data-bs-topic="main"><i data-lucide="inbox"></i><span>${c.topicMain}</span></button>
-                  <button class="bs-topic${state.wsTopic === "btw" ? " is-active" : ""}" type="button" data-bs-topic="btw"><i data-lucide="git-branch"></i><span>${c.topicBtw}</span></button>
-                  <button class="bs-topic${state.wsTopic === "release" ? " is-active" : ""}" type="button" data-bs-topic="release"><i data-lucide="file-text"></i><span>${c.topicRelease}</span></button>
-                </div>
-              `
-                  : ""
-              }
-            </div>
-          `,
-            )
-            .join("")}
-        </div>
-
-        <div class="bs-group-head"><i data-lucide="users"></i><span>${c.rooms}</span><b>1</b></div>
+        <div class="bs-sec-label">${c.rooms}</div>
         <button class="bs-room-mini${activeRoom ? " is-selected" : ""}" type="button" data-bs-jump="rooms">
           <span class="bs-room-stack">
-            ${botAvatarSlot("preset-kitty", { color: "amber", size: 24, depth: 5 })}
-            ${botAvatarSlot("preset-cube", { color: "slate", size: 24, depth: 5 })}
+            ${botAvatarSlot("preset-orb", { color: "monochrome", size: 22, depth: 5 })}
+            ${botAvatarSlot("preset-crown", { color: "amber", size: 22, depth: 5 })}
+            ${botAvatarSlot("preset-cloud", { color: "sky", size: 22, depth: 5 })}
           </span>
-          <span class="bs-row-col"><strong>${c.roomTitle}</strong><small>${c.roomSub}</small></span>
+          <span class="bs-row-col">
+            <span class="bs-row-top"><strong>${c.roomTitle}</strong><small>21h</small></span>
+            <span class="bs-row-sub">${c.roomSub}</span>
+          </span>
         </button>
+
+        <div class="bs-group-head"><i data-lucide="chevron-down"></i><span>${c.groupEng}</span></div>
+        <div class="bs-bot-list">${engBots.map(renderRow).join("")}</div>
+
+        <div class="bs-sec-label">${c.otherBots}</div>
+        <div class="bs-bot-list">${otherBots.map(renderRow).join("")}</div>
       </aside>
     `;
     return { html, bots, activeBot };
   }
 
-  // --- Scene 1: 1:1 Bot Space (chat.rs + inspector/hero.rs) ---
+  // --- Scene 1: 1:1 Bot Space (matches real Dark & Light screenshots!) ---
   function renderWorkspacePanel() {
     const panel = panels.get("workspace");
     if (!panel) return;
     destroyBotAvatars(panel);
     const c = t().ws;
     const { html: sidebarHtml, activeBot } = renderDesktopBotSidebarHtml({ activeRoom: false });
-    const activePal = getPalette(activeBot.color);
     const topicTitle =
       state.wsTopic === "btw"
         ? c.topicBtw
         : state.wsTopic === "release"
           ? c.topicRelease
           : c.topicMainTitle;
+
+    const fmtCode = (s) => s.replace(/`([^`]+)`/g, `<code>$1</code>`);
 
     let inspectorBody = "";
     if (state.wsInspectorTab === "activity") {
@@ -798,7 +876,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
       inspectorBody = `
         <div class="bs-card">
           <div class="bs-card-head"><i data-lucide="cpu"></i><span>${c.runtimeHead}</span></div>
-          <div class="bs-runtime-chip"><i data-lucide="sparkles"></i><span>Claude Code · claude-sonnet-4.5</span></div>
+          <div class="bs-runtime-chip"><i data-lucide="sparkles"></i><span>${c.runtimePill}</span></div>
         </div>
         <div class="bs-card">
           <div class="bs-card-head"><i data-lucide="git-branch"></i><span>${c.worktreeHead}</span><b>1</b></div>
@@ -815,14 +893,14 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
 
     panel.innerHTML = `
       <div class="bs-desktop-wrap">
-        ${desktopTitlebarHtml(`${activeBot.name} · ${c.bots}`)}
+        ${desktopTitlebarHtml("")}
         <div class="bs-shell${state.wsInspectorOpen ? "" : " is-inspector-closed"}">
           ${sidebarHtml}
 
           <div class="bs-chat">
             <div class="bs-floating-top-left">
               <div class="bs-topic-pill">
-                <i class="bs-topic-dot" style="background:${activePal.color}"></i>
+                <i class="bs-topic-dot"></i>
                 <span>${topicTitle}</span>
                 ${state.wsTopic === "main" ? `<em>${c.topicMain}</em>` : ""}
                 <i class="bs-topic-edit" data-lucide="pencil"></i>
@@ -841,16 +919,10 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
               })}
               <span class="bs-center-nameplate">
                 <strong>${activeBot.name}</strong>
-                <i class="bs-live-dot is-${activeBot.tone}"></i>
               </span>
             </button>
 
             <div class="bs-floating-top-right">
-              <button class="bs-float-pill" type="button" data-bs-toggle-insp>
-                <i class="bs-pulse-dot" style="background:${activePal.color}"></i>
-                <i data-lucide="layers"></i>
-                <span>${c.managedPill}</span>
-              </button>
               <button class="bs-float-pill" type="button" data-bs-jump="saygo">
                 <i data-lucide="mic"></i>
                 <span>${c.saygoBtn}</span>
@@ -865,27 +937,67 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
             </div>
 
             <div class="bs-messages">
-              <div class="bs-bubble is-user">${c.m1User}</div>
-              <div class="bs-msg-bot">
-                <span class="bs-msg-av">${botAvatarSlot(activeBot.preset, { color: activeBot.color, size: 32, state: "idle", depth: 5 })}</span>
-                <div class="bs-msg-stack">
-                  <div class="bs-bubble is-bot">${c.m1Bot.replace(/@(Milo|橘子)/g, `<span class="bs-token is-bot">@$1</span>`).replace(/`([^`]+)`/g, `<code>$1</code>`)}</div>
-                  <div class="bs-btw-chip"><i data-lucide="git-branch"></i><span>${c.m1Btw}</span></div>
-                  <div class="bs-bubble is-bot">${c.m2Bot}</div>
+              <button class="bs-evo-card" type="button" data-bs-evo="indigo">
+                <span class="bs-evo-av">${botAvatarSlot("preset-crown", { color: "indigo", size: 46, state: "idle", depth: 6 })}</span>
+                <span class="bs-evo-meta">
+                  <small class="is-indigo"><i data-lucide="sparkles"></i>${c.evoTag}</small>
+                  <strong>${c.evo1Title}</strong>
+                  <span class="bs-evo-tags"><i class="bs-evo-dot" style="background:#6366F1"></i>${c.evo1Color} <em class="is-indigo">${c.evo3d}</em> <b>v3</b></span>
+                </span>
+                <i class="bs-evo-chev" data-lucide="chevron-right"></i>
+              </button>
+
+              <div class="bs-bot-row-msg">
+                <div class="bs-bubble is-bot">
+                  <p>${fmtCode(c.b1Lead)}</p>
+                  <ul class="bs-bot-list-ul">
+                    ${c.b1Items.map((it) => `<li>${fmtCode(it)}</li>`).join("")}
+                  </ul>
+                  <p>${fmtCode(c.b1Outro)}</p>
+                </div>
+                <div class="bs-msg-tools" aria-hidden="true">
+                  <span><i data-lucide="undo-2"></i></span>
+                  <span><i data-lucide="copy"></i></span>
+                </div>
+              </div>
+
+              <div class="bs-user-wrap">
+                <div class="bs-bubble is-user">${c.u1}</div>
+                <span class="bs-reaction-chip" aria-hidden="true">🤖</span>
+              </div>
+
+              <button class="bs-evo-card" type="button" data-bs-evo="amber">
+                <span class="bs-evo-av">${botAvatarSlot("preset-crown", { color: "amber", size: 46, state: "idle", depth: 6 })}</span>
+                <span class="bs-evo-meta">
+                  <small class="is-amber"><i data-lucide="sparkles"></i>${c.evoTag}</small>
+                  <strong>${c.evo2Title}</strong>
+                  <span class="bs-evo-tags"><i class="bs-evo-dot" style="background:#F59E0B"></i>${c.evo2Color} <em class="is-amber">${c.evo3d}</em> <b>v4</b></span>
+                </span>
+                <i class="bs-evo-chev" data-lucide="chevron-right"></i>
+              </button>
+
+              <div class="bs-bot-row-msg">
+                <div class="bs-bubble is-bot">
+                  <p>${fmtCode(c.b2Lead)}</p>
+                  <p>${fmtCode(c.b2Outro)}</p>
                 </div>
               </div>
             </div>
 
             <div class="bs-composer-area">
-              <div class="bs-custody-bar">
-                <span class="bs-custody-left"><i data-lucide="git-branch"></i><span>${c.custodyLabel}</span></span>
-                <button class="bs-custody-btn" type="button">${c.custodyBtn}</button>
+              <div class="bs-turn-pill">
+                ${botAvatarSlot(activeBot.preset, { color: activeBot.color, size: 18, state: "idle", depth: 5 })}
+                <span>${c.turnDone}</span>
+                <b>2</b>
+                <i data-lucide="chevron-up"></i>
               </div>
               <div class="bs-composer">
                 <span class="bs-composer-plus"><i data-lucide="plus"></i></span>
-                <span class="bs-composer-hint">${c.composerHint}</span>
-                <span class="bs-composer-rt"><i data-lucide="sparkles"></i><span>Claude Code</span></span>
-                <span class="bs-composer-mic"><i data-lucide="mic"></i></span>
+                <span class="bs-composer-hint">${c.predictHint}</span>
+                <span class="bs-tab-cap">Tab</span>
+                <span class="bs-composer-tool"><i data-lucide="paperclip"></i></span>
+                <span class="bs-composer-tool"><i data-lucide="mic"></i></span>
+                <span class="bs-composer-rt"><i data-lucide="sparkles"></i><span>${c.runtimePill}</span><em>${c.effortLow}</em><i data-lucide="chevron-down"></i></span>
                 <span class="bs-composer-send"><i data-lucide="arrow-up"></i></span>
               </div>
             </div>
@@ -912,7 +1024,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
                 </div>
                 <div class="bs-insp-name-row">
                   <strong>${activeBot.name}</strong>
-                  <span class="bs-status-pill is-${activeBot.tone}"><i></i>${activeBot.tone === "warn" ? c.statusNeedsYou : activeBot.tone === "accent" ? c.statusWorking : c.statusActive}</span>
+                  <span class="bs-status-pill is-ok"><i></i>${c.statusActive}</span>
                 </div>
                 <small>${activeBot.role}</small>
                 <div class="bs-quick-grid">
@@ -939,7 +1051,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
         </div>
       </div>
     `;
-    hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion });
+    hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion, dark: state.dark });
   }
 
   // --- Scene 2: 1:1 SayGo Floating Companion (live_pill.rs) ---
@@ -1131,7 +1243,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
         </div>
       </div>
     `;
-    hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion });
+    hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion, dark: state.dark });
   }
 
   // --- Scene 3: 1:1 Bot Live Stage (bot_stage.rs) ---
@@ -1288,7 +1400,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
         </div>
       </div>
     `;
-    hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion });
+    hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion, dark: state.dark });
   }
 
   // --- Scene 4: 1:1 Multi-Bot Rooms (chat.rs render_room_chat_stage) ---
@@ -1378,7 +1490,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
         </div>
       </div>
     `;
-    hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion });
+    hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion, dark: state.dark });
   }
 
   // --- Scene 5: 1:1 Bot Adoption Studio (studio.rs + carousel.rs) ---
@@ -1487,7 +1599,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
         </div>
       </div>
     `;
-    hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion });
+    hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion, dark: state.dark });
   }
 
   function renderActivePanel() {
@@ -1608,6 +1720,26 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
 
   // --- Showcase click & input delegation ---
   root.addEventListener("click", (event) => {
+    const modeBtn = event.target.closest("[data-bot-mode]");
+    if (modeBtn) {
+      const nextDark = modeBtn.dataset.botMode !== "light";
+      state.dark = nextDark;
+      const frame = root.querySelector("[data-bot-frame]");
+      frame?.classList.toggle("is-light", !nextDark);
+      root.querySelectorAll("[data-bot-mode]").forEach((btn) => {
+        btn.classList.toggle("is-active", (btn.dataset.botMode !== "light") === nextDark);
+      });
+      renderActivePanel();
+      return;
+    }
+    const evoBtn = event.target.closest("[data-bs-evo]");
+    if (evoBtn) {
+      state.wsBot = "kip";
+      state.wsEvoColor = evoBtn.dataset.bsEvo;
+      renderWorkspacePanel();
+      renderIcons();
+      return;
+    }
     const viewBtn = event.target.closest("[data-bot-view]");
     if (viewBtn) {
       setView(viewBtn.dataset.botView);

@@ -75,6 +75,7 @@ import {
   Menu,
   Minus,
   Monitor,
+  Moon,
   Map,
   MessageSquare,
   MessageSquarePlus,
@@ -439,13 +440,13 @@ document.querySelector("#app").innerHTML = `
                   <aside class="vx-sidebar">
                     <div class="vx-sidebar-actions">
                       <button class="vx-side-btn" type="button" data-desktop-action="new-session"><i data-lucide="plus"></i><span data-i18n="showcase.desktop.newChat">New chat</span></button>
-                      <button class="vx-side-btn" type="button" data-desktop-action="management" data-desktop-side="management"><i data-lucide="settings"></i><span data-i18n="showcase.desktop.management">Config Center</span><span class="vx-side-badge">2</span></button>
+                      <button class="vx-side-btn" type="button" data-desktop-action="management" data-desktop-side="management"><i data-lucide="settings"></i><span data-i18n="showcase.desktop.management">Config Center</span><span class="vx-side-badge">16</span></button>
                       <button class="vx-side-btn" type="button" data-desktop-action="usage" data-desktop-side="usage"><i data-lucide="activity"></i><span data-i18n="showcase.desktop.usage">Usage Statistics</span></button>
-                      <button class="vx-side-btn" type="button" data-desktop-action="repohub" data-desktop-side="repohub"><i data-lucide="git-pull-request"></i><span data-i18n="showcase.desktop.repohub">Repo Hub</span></button>
+                      <button class="vx-side-btn" type="button" data-desktop-action="repohub" data-desktop-side="repohub"><i data-lucide="git-branch"></i><span data-i18n="showcase.desktop.repohub">Repo Hub</span></button>
                     </div>
                     <div class="vx-sidebar-mode" role="tablist" aria-label="Workspace mode">
-                      <button class="is-active" type="button" data-desktop-action="agent"><span data-i18n="showcase.desktop.sidebarProjects">Projects</span></button>
-                      <button type="button" data-desktop-action="jump-bot"><span data-i18n="showcase.desktop.sidebarBots">Bots</span><span class="vx-bot-pill-dot" aria-hidden="true"></span></button>
+                      <button class="is-active" type="button" data-desktop-action="agent"><i data-lucide="message-square"></i><span data-i18n="showcase.desktop.sidebarProjects">Projects</span></button>
+                      <button type="button" data-desktop-action="jump-bot"><i data-lucide="bot"></i><span data-i18n="showcase.desktop.sidebarBots">Bots</span></button>
                     </div>
                     <div class="vx-sidebar-divider"></div>
                     <div class="vx-projects-head">
@@ -3156,6 +3157,7 @@ function renderIcons() {
     Menu,
     Minus,
     Monitor,
+    Moon,
     MessageSquare,
     Network,
     PanelLeft,

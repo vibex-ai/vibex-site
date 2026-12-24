@@ -486,7 +486,10 @@ export function destroyBotAvatars(root) {
   }
 }
 
-export function hydrateBotAvatars(root = document, { reducedMotion = false } = {}) {
+export function hydrateBotAvatars(
+  root = document,
+  { reducedMotion = false, dark = true } = {},
+) {
   if (!root || typeof root.querySelectorAll !== "function") return;
   const nodes = root.matches?.(".oba-slot")
     ? [root]
@@ -494,9 +497,17 @@ export function hydrateBotAvatars(root = document, { reducedMotion = false } = {
   for (const el of nodes) {
     if (mountedMap.has(el)) continue;
     const presetId = el.dataset.obaPreset || "preset-orb";
-    const pal = getPalette(el.dataset.obaColor);
+    const colorId = el.dataset.obaColor || "coral";
+    const pal = getPalette(colorId);
     const definition = getAvatarDefinition(presetId);
     if (!definition) continue;
+
+    // Mirror real Vibex `BotAvatarColor::Monochrome`: crisp white in dark mode,
+    // deep charcoal in light mode (as seen on Kitty & Orb in light/dark shots).
+    const resolvedColor =
+      colorId === "monochrome" ? (dark ? "#F4F4F5" : "#18181B") : pal.color;
+    const resolvedEyeColor =
+      colorId === "monochrome" ? (dark ? "#111114" : "#FAFAFA") : pal.eyeColor;
 
     const state = el.dataset.obaState || "idle";
     const mood = el.dataset.obaMood || "neutral";
@@ -506,8 +517,8 @@ export function hydrateBotAvatars(root = document, { reducedMotion = false } = {
     try {
       const handle = mountAvatar(el, {
         definition,
-        color: pal.color,
-        eyeColor: pal.eyeColor,
+        color: resolvedColor,
+        eyeColor: resolvedEyeColor,
         state,
         mood,
         depth,

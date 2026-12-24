@@ -52,10 +52,8 @@ const PREVIEW_STATES = ["idle", "thinking", "working", "waiting", "done"];
 
 const BOT_COPY = {
   en: {
-    eyebrow: "NEW IN v0.2.0 · VIBEX BOT",
-    title: "Autonomous bots<br /><em>that stay with your work</em>",
-    copy: "Persistent assistants built on the same local-first runtime—each with a volumetric 3D avatar, long-term DREAM memory, parallel topics, its own Agent runtime, SayGo voice co-pilot, and a 4-in-1 Live Stage.",
-    paradeHint: "Move cursor to catch their gaze · click any Bot to celebrate",
+    title: "Make Vibex Bot your capable partner",
+    subtitle: "Delegate tasks, team up in rooms, control your desktop, and steward your GitHub repos",
     docLink: "Read the Vibex Bot guide",
     tabs: {
       workspace: "Bot Space",
@@ -64,19 +62,6 @@ const BOT_COPY = {
       rooms: "Multi-Bot Rooms",
       workshop: "Adoption Studio",
     },
-    captions: {
-      workspace: "1:1 Native Shell Bot Space — top nav + Projects/Bots switcher, floating 68px Bot mascot header, parallel /btw topics, worktree custody, and Contact-Sheet Inspector.",
-      saygo: "1:1 Vibex Bot SayGo — frameless 68px floating mascot with live voice equalizer, 3 translucent depth-faded subtitles, hover quick bar, and Guide / CoOp / Demonstrate modes.",
-      stage: "1:1 Bot Live Stage — conversation-first Bot thread with zero IDE chrome, paired with a resizable 4-in-1 companion stage for Agent Canvas, Browser, Computer, and Phone.",
-      rooms: "1:1 Multi-Bot Group Room — floating clustered group avatar, @bot routing & handoff chains, and cross-instance federated Bots working on paired remote machines.",
-      workshop: "1:1 Bot Adoption Studio — gliding 15-preset 3D parade with pointer gaze, spring-to-center hero selection, drag-to-orbit 3D rotation, pet reactions, and per-Bot runtime binding.",
-    },
-    pillars: [
-      { title: "15 3D Avatars & Moods", desc: "Powered by open-bot-avatar with real 3D volume, cursor gaze tracking, drag-to-orbit, 6 live agent states, and 11 luminous palettes." },
-      { title: "SayGo Offline Voice", desc: "Built-in SenseVoice Small + Silero VAD offline STT, animated floating subtitles, click-through guidance, and polite CoOp auto-yield." },
-      { title: "DREAM Memory & /btw", desc: "Split persistent memory cards distilled automatically, parallel direct topics (/btw fork, /reset undo), and scheduled routines." },
-      { title: "Zero-Trust Custody", desc: "Managed project sessions run in isolated Git worktrees with a live takeover bar; Repo Steward & SayGo never bypass human approval." },
-    ],
     ws: {
       allInstances: "All Instances",
       instLocal: "Office",
@@ -191,50 +176,41 @@ const BOT_COPY = {
       yesterday: "Yesterday",
     },
     saygo: {
-      stageLabels: { s1: "Stage 1 · Floating", s2: "Stage 2 · Hover Bar", s3: "Stage 3 · More Drawer", dock: "Edge Dock" },
-      winTitle: "vibex-ai/vibex · Actions — GitHub",
-      scope: "Active window",
-      wfTitle: "Workflow: Release v0.2.0 · Run #892",
-      rerun: "Re-run failed jobs",
-      job1: "rust-fmt-clippy (ubuntu-latest)",
-      job2: "desktop-build (macos-arm64)",
-      job3: "remote-v2-e2e (linux-arm64) · Stalled 14m",
+      botName: "Mochi",
+      listening: "Listening",
+      muted: "Muted",
+      pause: "Pause",
+      more: "More",
+      collapse: "Collapse",
       modes: { guide: "Guide", coop: "CoOp", demonstrate: "Demonstrate" },
-      modeHint: {
-        guide: "Observes & draws click-through guidance — refuses desktop input",
-        coop: "Background accessibility actions · auto-yields on user input",
-        demonstrate: "Records semantic desktop steps & keyframes into memory",
-      },
-      callout: {
-        guide: "Guide overlay · Click here to retry only the stalled arm64 shard",
-        coop: "CoOp ready · Polite auto-yield & confirmation gate active",
-        demonstrate: "Recording step 2/3 · Click 'Re-run failed jobs'",
+      drawerPrompt: {
+        guide: "Speak or type below — I'll watch the screen and draw click-through guidance without touching your desktop.",
+        coop: "Speak directly or type an instruction below — I'll watch your screen and operate alongside you.",
+        demonstrate: "Show me once on screen — I'll record the semantic steps and keyframes into reusable memory.",
       },
       subtitles: {
         guide: [
-          { role: "user", text: "Why is the Linux release workflow still stuck?" },
-          { role: "bot", text: "The linux-arm64 shard timed out waiting for a runner. I highlighted the targeted rerun button." },
-          { role: "bot", text: "Guide mode stays strictly read-only—click whenever you're ready.", live: true },
+          { role: "user", text: "Help me inspect this page without clicking anything." },
+          { role: "bot", text: "Got it — Guide mode is active. I'll only highlight targets on screen.", live: true },
         ],
         coop: [
-          { role: "user", text: "Cancel the hung job and rerun only the failed arm64 shard." },
-          { role: "bot", text: "Spotted Run #892 stalled for 14m. Ready to trigger 'Re-run failed jobs' in background." },
-          { role: "bot", text: "Waiting for your confirmation before clicking the workflow action…", live: true },
+          { role: "user", text: "Search for the latest Vibex release notes and open the changelog." },
+          { role: "bot", text: "Watching your browser window — ready to fill the search bar whenever you confirm.", live: true },
         ],
         demonstrate: [
-          { role: "user", text: "Watch how I triage flaky ARM runners so you can automate it next time." },
-          { role: "bot", text: "Captured keyframes: 1) Filter failed jobs → 2) Inspect runner logs → 3) Re-run shard." },
-          { role: "bot", text: "Saved 3 semantic steps — ready to store in Routine memory on confirm.", live: true },
+          { role: "user", text: "Watch how I triage notifications so you can automate it later." },
+          { role: "bot", text: "Recording keyframes and semantic clicks…", live: true },
         ],
       },
-      quick: { mute: "Mute", muted: "Muted", pause: "Pause", subs: "Subtitles", more: "More" },
-      confirmTitle: "Confirm desktop action",
-      confirmDesc: "Click 'Re-run failed jobs' inside active browser window",
-      confirmAllow: "Confirm",
-      confirmDeny: "Cancel",
-      sttBadge: "SenseVoice Small · Offline STT",
-      hybridHint: "Type a message to Mochi…",
-      endBtn: "End co-pilot",
+      inputHint: "Type an instruction when speaking isn't convenient",
+      send: "Send",
+      scope: "Active window",
+      subs: "Subtitles",
+      escStop: "Esc×2 Stop",
+      endBtn: "End SayGo",
+      aiMode: "AI Mode",
+      chips: ["Create image", "Ask about files", "Brainstorm", "I'm Feeling Lucky"],
+      stageLabels: { s2: "Hover Bar", s3: "Expanded Drawer", dock: "Edge Dock" },
     },
     stage: {
       topic: "Release Readiness",
@@ -292,10 +268,8 @@ const BOT_COPY = {
     },
   },
   zh: {
-    eyebrow: "v0.2.0 重磅转正 · VIBEX BOT",
-    title: "常驻你的工作流<br /><em>有记忆、有形象的自主 Bot</em>",
-    copy: "运行在同一本地权威运行时上的自主助手——每位 Bot 拥有 3D 立体形象、DREAM 持久记忆、并行私聊话题、独立 Agent 运行时、SayGo 悬浮语音控屏与四合一 Live Stage 实时舞台。",
-    paradeHint: "移动鼠标吸引它们的视线 · 点击任意 Bot 触发庆祝动效",
+    title: "让 Vibex Bot 成为你的有力助手",
+    subtitle: "Bot 派活、组队讨论、控制电脑、管理你的 Github 仓库样样精通",
     docLink: "阅读 Vibex Bot 完整指南",
     tabs: {
       workspace: "Bot 工作区",
@@ -304,19 +278,6 @@ const BOT_COPY = {
       rooms: "多 Bot 群聊室",
       workshop: "领养工坊",
     },
-    captions: {
-      workspace: "1:1 还原桌面端 Bot 工作区——顶部导航与项目/Bots 切换、顶部居中浮动 68px 3D Bot 头像铭牌、并行 /btw 话题、Worktree 托管条与联系表检查器。",
-      saygo: "1:1 还原 Vibex Bot SayGo——无边框 68px 悬浮 3D 伴随形象、动态声波铭牌、3 层半透明浮动字幕、悬停快捷胶囊及 Guide / CoOp / Demonstrate 展开抽屉。",
-      stage: "1:1 还原 Bot Live Stage——零 IDE 干扰的纯粹对话界面，右侧按需滑出可调宽舞台，统一承载 Agent Canvas、内嵌浏览器、电脑操作与 Android 手机控制。",
-      rooms: "1:1 还原多 Bot 联邦群聊室——顶部居中浮动组合头像与房间铭牌、@bot 点名接力链路，以及跨实例远端主机 Bot 协同。",
-      workshop: "1:1 还原 Bot 领养工坊——15 套 open-bot-avatar 3D 立体预设巡游舞台，点击丝滑弹入居中、拖拽真实 3D 旋转、点击摸头庆祝，并独立绑定 Agent 与模型。",
-    },
-    pillars: [
-      { title: "15 套 3D 立体形象", desc: "基于 open-bot-avatar 构建真实立体体积、实时指针视线追踪、3D 拖拽旋转、6 种运行状态动效与 11 种流光色板。" },
-      { title: "SayGo 离线语音协同", desc: "内置 SenseVoice Small + Silero VAD 离线语音转写、动画悬浮字幕、点击穿透指引，以及 CoOp 物理输入自动礼让。" },
-      { title: "DREAM 记忆与 /btw", desc: "梦境蒸馏自动沉淀分卡长期记忆，支持同 Bot 多条并行私聊话题（/btw 分叉、/reset 一键撤销）与定时例程。" },
-      { title: "零信任边界与托管", desc: "托管项目会话在隔离 Git worktree 运行并停靠接管条；Repo Steward 与 SayGo 均严格受人工审批门禁保护。" },
-    ],
     ws: {
       allInstances: "全部实例",
       instLocal: "公司",
@@ -431,50 +392,41 @@ const BOT_COPY = {
       yesterday: "昨天",
     },
     saygo: {
-      stageLabels: { s1: "阶段 1 · 悬浮伴随", s2: "阶段 2 · 悬停快捷条", s3: "阶段 3 · 展开控制台", dock: "贴边收起" },
-      winTitle: "vibex-ai/vibex · Actions — GitHub",
-      scope: "当前活动窗口",
-      wfTitle: "工作流：Release v0.2.0 · 运行 #892",
-      rerun: "重跑失败任务",
-      job1: "rust-fmt-clippy (ubuntu-latest)",
-      job2: "desktop-build (macos-arm64)",
-      job3: "remote-v2-e2e (linux-arm64) · 已卡住 14 分钟",
-      modes: { guide: "引导 Guide", coop: "协同 CoOp", demonstrate: "演示录制" },
-      modeHint: {
-        guide: "仅观察屏幕并绘制点击穿透视觉指引，绝不执行桌面输入",
-        coop: "后台辅助功能无感执行 · 遇物理输入自动礼让",
-        demonstrate: "记录你的语义化桌面操作与关键帧并沉淀进记忆",
-      },
-      callout: {
-        guide: "Guide 指引层 · 点击此处仅重跑卡住的 arm64 分片",
-        coop: "CoOp 就绪 · 自动礼让与高风险确认门禁已开启",
-        demonstrate: "正在录制步骤 2/3 · 点击「重跑失败任务」",
+      botName: "团子",
+      listening: "倾听",
+      muted: "已静音",
+      pause: "暂停",
+      more: "更多",
+      collapse: "收起",
+      modes: { guide: "只指不点", coop: "协同操作", demonstrate: "看我示范" },
+      drawerPrompt: {
+        guide: "直接说话或在下方输入指令，我会观察屏幕并画出指引，绝不替你操作桌面。",
+        coop: "直接说话或在下方输入指令，我会看着屏幕和你一起操作。",
+        demonstrate: "在屏幕上示范一遍，我会记录语义化步骤与关键帧，供后续自动复用。",
       },
       subtitles: {
         guide: [
-          { role: "user", text: "看看这次 Linux 发布流水线为什么一直卡着？" },
-          { role: "bot", text: "linux-arm64 分片等待 runner 超时了，我已在页面上标出定向重跑按钮。" },
-          { role: "bot", text: "当前为 Guide 只读引导模式，确认后直接点击高亮按钮即可。", live: true },
+          { role: "user", text: "帮我看看当前页面，不用替我点。" },
+          { role: "bot", text: "好的，已开启只指不点模式，我只负责在屏幕上标出指引位置。", live: true },
         ],
         coop: [
-          { role: "user", text: "取消卡死的任务，只重跑失败的 arm64 分片。" },
-          { role: "bot", text: "检测到运行 #892 已卡住 14 分钟，准备在后台触发「重跑失败任务」。" },
-          { role: "bot", text: "正在等待你的确认后再执行工作流重跑…", live: true },
+          { role: "user", text: "帮我搜一下 Vibex v0.2.0 更新日志并打开详情页。" },
+          { role: "bot", text: "已识别当前浏览器窗口，随时可以帮你填入搜索词并执行。", live: true },
         ],
         demonstrate: [
-          { role: "user", text: "看我操作一遍 ARM runner 抖动分诊，回头你来自动巡检。" },
-          { role: "bot", text: "已捕获关键帧：1) 筛选失败任务 → 2) 检查日志 → 3) 定向重跑分片。" },
-          { role: "bot", text: "已录制 3 个语义步骤，确认后即可写入定时例程记忆。", live: true },
+          { role: "user", text: "看我演示一遍日常筛选流程，之后交给你自动处理。" },
+          { role: "bot", text: "正在记录你的语义化操作步骤与关键帧…", live: true },
         ],
       },
-      quick: { mute: "静音", muted: "已静音", pause: "暂停", subs: "字幕", more: "更多" },
-      confirmTitle: "确认桌面动作",
-      confirmDesc: "在当前活动浏览器窗口点击「重跑失败任务」",
-      confirmAllow: "确认执行",
-      confirmDeny: "取消",
-      sttBadge: "SenseVoice Small · 本地离线 STT",
-      hybridHint: "直接打字补充指令给圆宝…",
-      endBtn: "结束协同",
+      inputHint: "不便说话时可在此输入指令",
+      send: "发送",
+      scope: "当前窗口",
+      subs: "字幕",
+      escStop: "Esc×2 急停",
+      endBtn: "结束 SayGo",
+      aiMode: "AI 模式",
+      chips: ["生成图片", "围绕文件提问", "头脑风暴", "手气不错"],
+      stageLabels: { s2: "悬浮快捷条", s3: "展开浮窗", dock: "贴边收起" },
     },
     stage: {
       topic: "发布就绪度",
@@ -560,20 +512,14 @@ function desktopTitlebarHtml(titleText = "") {
 export function botSectionMarkup(docsUrlFn) {
   return `
     <section class="bot-section" id="bot" data-bot-section data-bot-theme="workspace">
-      <div class="bot-ambient-glow" aria-hidden="true"></div>
       <div class="section-shell bot-shell">
         <div class="bot-hero-head reveal">
-          <div class="bot-eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-bot-i18n="eyebrow">NEW IN v0.2.0 · VIBEX BOT</span></div>
-          <h2 data-bot-html="title">Autonomous bots<br /><em>that stay with your work</em></h2>
-          <p data-bot-i18n="copy">Persistent assistants built on the same local-first runtime—each with a volumetric 3D avatar, long-term DREAM memory, parallel topics, its own Agent runtime, SayGo voice co-pilot, and a 4-in-1 Live Stage.</p>
+          <h2 data-bot-i18n="title">Make Vibex Bot your capable partner</h2>
+          <p class="bot-hero-sub" data-bot-i18n="subtitle">Delegate tasks, team up in rooms, control your desktop, and steward your GitHub repos</p>
         </div>
 
         <div class="bot-parade-wrap reveal" data-bot-parade-wrap>
           <div class="bot-parade-stage" data-bot-parade></div>
-          <div class="bot-parade-hint">
-            <span class="bot-parade-dot" aria-hidden="true"></span>
-            <span data-bot-i18n="paradeHint">Move cursor to catch their gaze · click any Bot to celebrate</span>
-          </div>
         </div>
 
         <div class="bot-showcase reveal" data-bot-showcase>
@@ -608,12 +554,9 @@ export function botSectionMarkup(docsUrlFn) {
           </div>
 
           <div class="bot-stage-foot">
-            <p class="bot-stage-caption" data-bot-caption></p>
             <a class="inline-doc-link" href="${docsUrlFn("vibex-bot")}" data-docs-page="vibex-bot" target="_blank" rel="noreferrer"><span data-bot-i18n="docLink">Read the Vibex Bot guide</span> <i data-lucide="arrow-up-right"></i></a>
           </div>
         </div>
-
-        <div class="bot-pillars reveal" data-bot-pillars></div>
       </div>
     </section>
   `;
@@ -625,11 +568,9 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
   if (!section || !root) return { syncLanguage() {} };
 
   const paradeEl = section.querySelector("[data-bot-parade]");
-  const pillarsEl = section.querySelector("[data-bot-pillars]");
   const viewport = root.querySelector("[data-bot-viewport]");
   const canvas = root.querySelector("[data-bot-canvas]");
   const tablist = root.querySelector("[data-bot-tablist]");
-  const captionEl = root.querySelector("[data-bot-caption]");
   const tabButtons = [...root.querySelectorAll("[data-bot-view]")];
   const panels = new Map(
     [...root.querySelectorAll("[data-bot-panel]")].map((p) => [p.dataset.botPanel, p]),
@@ -649,11 +590,11 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
     wsInspectorTab: "library", // activity | library | access
     wsInspectorSettings: false,
     wsToggles: { enabled: true, patrol: false, proj0: false, proj1: false, proj2: false },
-    // SayGo (1:1 BotLivePillRoot)
-    saygoStage: "s2", // s1 | s2 | s3 | dock
+    // SayGo (1:1 top-center floating Bot window over user desktop screen)
+    saygoStage: "s3", // s2 | s3 | dock
     saygoMode: "coop", // guide | coop | demonstrate
     saygoMuted: false,
-    saygoSubtitles: true,
+    saygoSubtitles: false,
     // Live Stage (1:1 bot_stage.rs)
     stageModality: "canvas",
     // Rooms (1:1 render_room_chat_stage)
@@ -689,15 +630,14 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
     new ResizeObserver(resizeStage).observe(viewport);
   }
 
-  // --- 1. Live 9-Bot Interactive Parade on the page ---
+  // --- 1. Live 9-Bot Interactive Parade on the page (pure characters, zero label clutter) ---
   function renderParade() {
     if (!paradeEl) return;
-    const isZh = getLanguage() === "zh";
     destroyBotAvatars(paradeEl);
     paradeEl.innerHTML = PARADE_CAST.map((item, idx) => {
       const pal = getPalette(item.color);
       return `
-        <button class="bp-card${item.hero ? " is-hero" : ""}" type="button" data-bp-idx="${idx}" style="--bp-y:${item.y}px;--bp-glow:${pal.glow};--bp-tint:${pal.softTint};--bp-delay:${idx * 0.28}s">
+        <button class="bp-card${item.hero ? " is-hero" : ""}" type="button" data-bp-idx="${idx}" aria-label="${item.nameEn}" style="--bp-y:${item.y}px;--bp-glow:${pal.glow};--bp-delay:${idx * 0.28}s">
           <span class="bp-whisper" data-bp-whisper="${idx}" hidden></span>
           <span class="bp-aura" aria-hidden="true"></span>
           <span class="bp-avatar">
@@ -711,31 +651,10 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
               attrs: `data-bp-slot="${idx}"`,
             })}
           </span>
-          <span class="bp-pill">
-            <strong>${isZh ? item.nameZh : item.nameEn}</strong>
-            <small>${isZh ? item.roleZh : item.roleEn}</small>
-          </span>
         </button>
       `;
     }).join("");
     hydrateBotAvatars(paradeEl, { reducedMotion: prefersReducedMotion });
-  }
-
-  function renderPillars() {
-    if (!pillarsEl) return;
-    const list = t().pillars;
-    const icons = ["sparkles", "mic", "brain", "shield-check"];
-    pillarsEl.innerHTML = list
-      .map(
-        (p, i) => `
-      <div class="bot-pillar">
-        <div class="bot-pillar-icon"><i data-lucide="${icons[i]}"></i></div>
-        <h3>${p.title}</h3>
-        <p>${p.desc}</p>
-      </div>
-    `,
-      )
-      .join("");
   }
 
   // --- 2. Shared 1:1 Vibex Desktop Sidebar in Bots Mode (matches real Dark/Light screenshots) ---
@@ -1267,7 +1186,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
     hydrateBotAvatars(panel, { reducedMotion: prefersReducedMotion, dark: state.dark });
   }
 
-  // --- Scene 2: 1:1 SayGo Floating Companion (live_pill.rs) ---
+  // --- Scene 2: 1:1 SayGo Top-Center Floating Bot Over User Desktop Screen (Images 1 & 2!) ---
   function renderSaygoPanel() {
     const panel = panels.get("saygo");
     if (!panel) return;
@@ -1276,17 +1195,13 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
     const isZh = getLanguage() === "zh";
     const mode = state.saygoMode;
     const stg = state.saygoStage;
-    const botName = isZh ? "圆宝" : "Mochi";
-    const pal = getPalette("coral");
 
     const avatarState = state.saygoMuted
       ? "waiting"
       : mode === "demonstrate"
         ? "working"
-        : mode === "coop"
-          ? "idle"
-          : "idle";
-    const avatarMood = state.saygoMuted ? "neutral" : "happy";
+        : "idle";
+    const avatarMood = state.saygoMuted ? "neutral" : "neutral";
     const subs = c.subtitles[mode] ?? c.subtitles.coop;
 
     let companionHtml = "";
@@ -1294,12 +1209,11 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
       companionHtml = `
         <button class="sg-dock-tab" type="button" data-sg-stage="s2" title="Expand SayGo">
           <span class="sg-dock-dot"></span>
-          ${botAvatarSlot("preset-orb", { color: "coral", size: 32, state: "idle", mood: "happy", depth: 6 })}
+          ${botAvatarSlot("preset-orb", { color: "monochrome", size: 32, state: "idle", depth: 6 })}
           <span class="sg-dock-bar"></span>
         </button>
       `;
     } else {
-      const showQuick = stg === "s2" || stg === "s3";
       const showDrawer = stg === "s3";
       const showSubs = state.saygoSubtitles && !showDrawer;
 
@@ -1307,33 +1221,30 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
         <div class="sg-pill-root">
           <div class="sg-mascot-wrap">
             ${botAvatarSlot("preset-orb", {
-              color: "coral",
-              size: 72,
+              color: "monochrome",
+              size: 56,
               state: avatarState,
               mood: avatarMood,
               followPointer: true,
               depth: 7,
             })}
           </div>
-          <button class="sg-nameplate is-mode-${mode}${state.saygoMuted ? " is-muted" : ""}" type="button" data-sg-stage="${showQuick ? "s1" : "s2"}">
+          <button class="sg-nameplate is-mode-${mode}${state.saygoMuted ? " is-muted" : ""}" type="button" data-sg-stage="${showDrawer ? "s2" : "s3"}">
             <span class="sg-eq${state.saygoMuted ? " is-muted" : ""}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <strong>${botName}</strong>
+            <strong>${c.botName}</strong>
           </button>
 
-          ${
-            showQuick
-              ? `
-            <div class="sg-quick-capsule">
-              <button class="${state.saygoMuted ? "is-danger" : ""}" type="button" data-sg-mute>
-                <i data-lucide="${state.saygoMuted ? "eye-off" : "mic"}"></i><span>${state.saygoMuted ? c.quick.muted : c.quick.mute}</span>
-              </button>
-              <button type="button" data-sg-stage="dock"><i data-lucide="pause"></i><span>${c.quick.pause}</span></button>
-              <button class="${state.saygoSubtitles ? "is-on" : ""}" type="button" data-sg-subs><i data-lucide="message-square"></i><span>${c.quick.subs}</span></button>
-              <button class="${showDrawer ? "is-on" : ""}" type="button" data-sg-stage="${showDrawer ? "s2" : "s3"}"><i data-lucide="sliders-horizontal"></i><span>${c.quick.more}</span></button>
-            </div>
-          `
-              : ""
-          }
+          <div class="sg-quick-capsule">
+            <button class="${state.saygoMuted ? "is-danger" : "is-listen"}" type="button" data-sg-mute>
+              <i data-lucide="${state.saygoMuted ? "eye-off" : "mic"}"></i><span>${state.saygoMuted ? c.muted : c.listening}</span>
+            </button>
+            <button type="button" data-sg-stage="dock"><i data-lucide="pause"></i><span>${c.pause}</span></button>
+            <button class="sg-sub-toggle${state.saygoSubtitles ? " is-on" : ""}" type="button" data-sg-subs aria-label="${c.subs}"><i data-lucide="message-square"></i></button>
+            <button class="sg-more-toggle" type="button" data-sg-stage="${showDrawer ? "s2" : "s3"}">
+              <span>${showDrawer ? c.collapse : c.more}</span>
+              <i data-lucide="${showDrawer ? "chevron-up" : "chevron-down"}"></i>
+            </button>
+          </div>
 
           ${
             showSubs
@@ -1344,11 +1255,11 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
                   const age = subs.length - 1 - i;
                   const isBot = line.role === "bot";
                   return `
-                  <div class="sg-sub-card is-age-${age}${isBot ? " is-bot" : " is-user"}" style="--sg-accent:${isBot ? pal.color : "#e4e4e7"}">
+                  <div class="sg-sub-card is-age-${age}${isBot ? " is-bot" : " is-user"}" style="--sg-accent:${isBot ? "#00c950" : "#e4e4e7"}">
                     <span class="sg-sub-bar" aria-hidden="true"></span>
                     <div class="sg-sub-content">
                       <div class="sg-sub-who">
-                        <span>${isBot ? botName : isZh ? "你" : "You"}</span>
+                        <span>${isBot ? c.botName : isZh ? "你" : "You"}</span>
                         ${line.live ? `<i class="sg-sub-pulse"></i>` : ""}
                       </div>
                       <p>${line.text}</p>
@@ -1375,22 +1286,18 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
                   )
                   .join("")}
               </div>
-              <div class="sg-drawer-hint">${c.modeHint[mode]}</div>
-              <div class="sg-confirm-gate">
-                <div class="sg-gate-head"><i data-lucide="shield-alert"></i><strong>${c.confirmTitle}</strong></div>
-                <p>${c.confirmDesc}</p>
-                <div class="sg-gate-actions">
-                  <button class="sg-gate-btn" type="button">${c.confirmDeny}</button>
-                  <button class="sg-gate-btn is-primary" type="button">${c.confirmAllow}</button>
-                </div>
+              <div class="sg-drawer-body">
+                <p>${c.drawerPrompt[mode]}</p>
               </div>
-              <div class="sg-drawer-meta">
-                <span><i data-lucide="mic"></i>${c.sttBadge}</span>
-                <span><i data-lucide="scan-line"></i>${c.scope}</span>
+              <div class="sg-drawer-input">
+                <span>${c.inputHint}</span>
+                <button type="button">${c.send}</button>
               </div>
-              <div class="sg-hybrid-row">
-                <span>${c.hybridHint}</span>
-                <button class="sg-end-btn" type="button" data-sg-stage="s1">${c.endBtn}</button>
+              <div class="sg-drawer-foot">
+                <span class="sg-foot-chip">${c.scope}</span>
+                <span class="sg-foot-chip"><i data-lucide="message-square"></i>${c.subs}</span>
+                <span class="sg-foot-muted">${c.escStop}</span>
+                <button class="sg-end-btn" type="button" data-sg-stage="s2">${c.endBtn}</button>
               </div>
             </div>
           `
@@ -1402,32 +1309,61 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
 
     panel.innerHTML = `
       <div class="sg-stage">
-        <div class="sg-desktop-bg">
-          <div class="sg-win-bar">
-            <span class="sg-win-dots"><i></i><i></i><i></i></span>
-            <span class="sg-win-url"><i data-lucide="globe"></i>${c.winTitle}</span>
-            <span class="sg-scope-pill"><i data-lucide="scan-line"></i>${c.scope}</span>
+        <div class="sg-os-bar" aria-hidden="true">
+          <div class="sg-os-left">
+            <span class="sg-ws-pill is-active">1</span>
+            <span class="sg-ws-pill">2</span>
+            <span class="sg-os-app"><i data-lucide="globe"></i></span>
           </div>
-          <div class="sg-win-body">
-            <div class="sg-wf-head">
-              <strong>${c.wfTitle}</strong>
-              <button class="sg-rerun-target is-mode-${mode}" type="button">
-                <i data-lucide="rotate-cw"></i><span>${c.rerun}</span>
-                <span class="sg-target-ring" aria-hidden="true"></span>
-              </button>
+          <div class="sg-os-center">CPU 4% · 4.8 GB · 12-24 20:08</div>
+          <div class="sg-os-right">
+            <span><i data-lucide="wifi"></i></span>
+            <span><i data-lucide="battery"></i> 100%</span>
+          </div>
+        </div>
+
+        <div class="sg-browser-full">
+          <div class="sg-chrome-tabs">
+            <span class="sg-chrome-tab is-active"><i data-lucide="globe"></i><span>Google</span><i data-lucide="x"></i></span>
+            <span class="sg-chrome-plus"><i data-lucide="plus"></i></span>
+          </div>
+          <div class="sg-chrome-bar">
+            <span class="sg-chrome-nav"><i data-lucide="arrow-left"></i><i data-lucide="arrow-right"></i><i data-lucide="rotate-cw"></i></span>
+            <span class="sg-chrome-url"><i data-lucide="sliders-horizontal"></i><span>google.com</span></span>
+            <span class="sg-chrome-ext"><i data-lucide="star"></i><i data-lucide="boxes"></i><span class="sg-chrome-avatar">P</span></span>
+          </div>
+
+          <div class="sg-google-canvas">
+            <div class="sg-google-rail" aria-hidden="true">
+              <span class="sg-rail-g">G</span>
+              <span class="sg-rail-ic"><i data-lucide="sparkles"></i></span>
+              <span class="sg-rail-ic is-bottom"><i data-lucide="settings"></i></span>
             </div>
-            <div class="sg-callout is-mode-${mode}">
-              <i data-lucide="${mode === "guide" ? "crosshair" : mode === "demonstrate" ? "radio" : "shield-check"}"></i>
-              <span>${c.callout[mode]}</span>
-            </div>
-            <div class="sg-jobs">
-              <div class="sg-job is-pass"><i data-lucide="circle-check"></i><span>${c.job1}</span><b>1m 14s</b></div>
-              <div class="sg-job is-pass"><i data-lucide="circle-check"></i><span>${c.job2}</span><b>4m 38s</b></div>
-              <div class="sg-job is-warn"><i data-lucide="triangle-alert"></i><span>${c.job3}</span><b>14m 02s</b></div>
-            </div>
-            <div class="sg-log-snippet">
-              <code>[runner:linux-arm64] waiting for lease heartbeat (attempt 4/4)…</code>
-              <code>[steward] classified as runner-stall flake · safe single-shard rerun</code>
+            <div class="sg-google-main">
+              <div class="sg-google-top">
+                <span>Gmail</span>
+                <span>${isZh ? "图片" : "Images"}</span>
+                <span class="sg-chrome-avatar is-lg">P</span>
+              </div>
+              <div class="sg-google-center">
+                <div class="sg-google-logo" aria-hidden="true">Google</div>
+                <div class="sg-google-search">
+                  <i data-lucide="plus"></i>
+                  <span class="sg-google-spacer"></span>
+                  <i data-lucide="mic"></i>
+                  <span class="sg-google-ai"><i data-lucide="sparkles"></i>${c.aiMode}</span>
+                </div>
+                <div class="sg-google-chips">
+                  ${c.chips.map((ch) => `<span>${ch}</span>`).join("")}
+                </div>
+              </div>
+              <div class="sg-google-footer" aria-hidden="true">
+                <span>${isZh ? "关于 Google" : "About"}</span>
+                <span>${isZh ? "广告" : "Advertising"}</span>
+                <span>${isZh ? "商务" : "Business"}</span>
+                <span class="sg-gf-right">${isZh ? "隐私权" : "Privacy"}</span>
+                <span>${isZh ? "条款" : "Terms"}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1436,19 +1372,10 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
 
         <div class="sg-switcher-bar">
           <div class="sg-stage-pills">
-            ${["s1", "s2", "s3", "dock"]
+            ${["s3", "s2", "dock"]
               .map(
                 (s) => `
               <button class="${stg === s ? "is-active" : ""}" type="button" data-sg-stage="${s}">${c.stageLabels[s]}</button>
-            `,
-              )
-              .join("")}
-          </div>
-          <div class="sg-mode-pills">
-            ${["guide", "coop", "demonstrate"]
-              .map(
-                (m) => `
-              <button class="${mode === m ? "is-active" : ""}" type="button" data-sg-mode="${m}">${c.modes[m]}</button>
             `,
               )
               .join("")}
@@ -1857,7 +1784,6 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
       panel.hidden = !active;
       panel.classList.toggle("is-active", active);
     });
-    if (captionEl) captionEl.textContent = t().captions[view];
     renderActivePanel();
     syncThumb();
     window.setTimeout(syncThumb, 180);
@@ -1878,9 +1804,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
       const lbl = section.querySelector(`[data-bot-tab-label="${v}"]`);
       if (lbl) lbl.textContent = c.tabs[v];
     });
-    if (captionEl) captionEl.textContent = c.captions[state.view];
     renderParade();
-    renderPillars();
     renderActivePanel();
     syncThumb();
   }

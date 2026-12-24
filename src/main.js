@@ -56,6 +56,7 @@ import {
   Gauge,
   GitBranch,
   GitCommitHorizontal,
+  GitPullRequest,
   Github,
   Globe,
   Ellipsis,
@@ -111,6 +112,7 @@ import {
   Undo2,
   Upload,
   UserRound,
+  Users,
   Wifi,
   X,
   Zap,
@@ -149,6 +151,10 @@ import {
 import "./styles.css";
 import "./tui.css";
 import "./tui-frames.css";
+import "./bot.css";
+import { BUILT_IN_AGENTS } from "./agents-catalog.js";
+import { renderBotAvatarSvg } from "./bot-avatars.js";
+import { botSectionMarkup, initBotShowcase } from "./bot-showcase.js";
 import { TUI_FRAME_COLUMNS, TUI_FRAME_ROWS, TUI_FRAMES } from "./tui-frames.js";
 import {
   getInitialLanguage,
@@ -215,67 +221,39 @@ function detectDownloadPlatform() {
 
 const downloadPlatform = detectDownloadPlatform();
 
-// The built-in presets Vibex actually exposes to users, in the order the
-// runtime catalog presents them (USER_VISIBLE_AGENT_IDS in
-// crates/core/src/agent_config.rs). The ACP catalog carries more integrations
-// than the product surfaces, so this list is the public one.
-//
-// The marks are the dark-page variants: this page has no light theme, so the
-// themed marks ship at #fafafa and the colored ones already read on the ground.
-const builtInAgents = [
-  { name: "Google Antigravity", logo: antigravity },
-  { name: "Claude Code", logo: claude },
-  { name: "Cline", logo: clineLight },
-  { name: "Codebuddy", logo: codebuddyCode },
-  { name: "Codex", logo: openaiLight },
-  { name: "Cursor", logo: cursorLight },
-  { name: "Gemini CLI", logo: gemini },
-  { name: "GitHub Copilot", logo: copilotLight },
-  { name: "Devin CLI", logo: devinLight },
-  { name: "Grok Build", logo: grokLight },
-  { name: "Hermes", logo: hermesLight },
-  { name: "Kimi Code CLI", logo: kimi },
-  { name: "OpenCode", logo: opencode },
-  { name: "Pi", logo: piLight },
-  { name: "ZCode", logo: zcodeLight },
-  { name: "DeepSeek Harness", logo: deepseekHarness },
-];
+// Full 59 user-visible built-in & catalog Agents (crates/core/src/agent_config.rs).
+const builtInAgents = BUILT_IN_AGENTS;
 
-// One marquee set: every built-in mark once. `offset` opens it on another mark,
-// `stride` walks it by a step instead of in sequence (5 is coprime with the
-// sixteen marks, so such a row still carries every Agent exactly once),
-// `reversed` walks it backwards, and `duplicate` marks the copy that only
-// exists to make the track loop seamlessly.
-function agentTileSet({ offset = 0, stride = 1, reversed = false, duplicate = false } = {}) {
-  const ordered = builtInAgents.map(
-    (_, index) => builtInAgents[(offset + index * stride) % builtInAgents.length],
-  );
-  const tiles = (reversed ? ordered.reverse() : ordered)
-    .map(({ name, logo }) => `<li class="agent-tile" title="${name}"><img src="${logo}" alt="${name}" /></li>`)
+// Partition the 59 built-in & catalog agents across three marquee rows (20 + 20 + 19)
+// so every agent appears once without vertical duplication, each row looping seamlessly.
+function agentTileSet(items, { reversed = false, duplicate = false } = {}) {
+  const ordered = reversed ? [...items].reverse() : items;
+  const tiles = ordered
+    .map(
+      ({ name, logo, mono }) =>
+        `<li class="agent-tile${mono ? " is-mono" : ""}" title="${name}"><img src="${logo}" alt="${name}" /></li>`,
+    )
     .join("");
   return `<ul class="agent-track-set"${duplicate ? ' aria-hidden="true"' : ""}>${tiles}</ul>`;
 }
 
-// Three rows, each opening on a different mark and each walking the list its
-// own way: three speeds keep them from ever falling into step, the middle row
-// runs the other way and carries the band, and only the first row is what a
-// screen reader hears.
+// Three rows, each carrying a distinct slice of the 59-agent catalog at slightly
+// different speeds; the middle row runs the opposite direction as the focal band.
 const agentRows = [
-  { offset: 0, seconds: 44 },
-  { offset: 6, seconds: 58, lead: true, reverse: true, reversed: true },
-  { offset: 11, stride: 5, seconds: 50, reversed: true },
+  { items: builtInAgents.slice(0, 20), seconds: 48 },
+  { items: builtInAgents.slice(20, 40), seconds: 58, lead: true, reverse: true, reversed: true },
+  { items: builtInAgents.slice(40), seconds: 52, reversed: true },
 ];
 
 function agentRowsMarkup() {
   return agentRows
-    .map(({ offset, stride, seconds, lead, reverse, reversed }, index) => {
+    .map(({ items, seconds, lead, reverse, reversed }) => {
       const classes = ["agent-marquee-row", reverse && "is-reverse", lead && "is-lead"]
         .filter(Boolean)
         .join(" ");
-      const hidden = index === 0 ? "" : ' aria-hidden="true"';
-      const set = agentTileSet({ offset, stride, reversed });
-      const duplicate = agentTileSet({ offset, stride, reversed, duplicate: true });
-      return `<div class="${classes}" style="--agent-row-duration: ${seconds}s"${hidden}><div class="agent-track">${set}${duplicate}</div></div>`;
+      const set = agentTileSet(items, { reversed });
+      const duplicate = agentTileSet(items, { reversed, duplicate: true });
+      return `<div class="${classes}" style="--agent-row-duration: ${seconds}s"><div class="agent-track">${set}${duplicate}</div></div>`;
     })
     .join("");
 }
@@ -293,6 +271,7 @@ document.querySelector("#app").innerHTML = `
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#bot" data-nav="bot">Vibex Bot</a>
         <a href="#mobile" data-nav="mobile">Mobile</a>
         <a href="#tui" data-nav="tui">Terminal</a>
         <a href="#product" data-nav="product">Product</a>
@@ -330,6 +309,7 @@ document.querySelector("#app").innerHTML = `
     </div>
 
     <div class="mobile-nav" data-mobile-nav>
+      <a href="#bot" data-nav="bot">Vibex Bot</a>
       <a href="#mobile" data-nav="mobile">Mobile</a>
       <a href="#tui" data-nav="tui">Terminal</a>
       <a href="#product" data-nav="product">Product</a>
@@ -403,7 +383,7 @@ document.querySelector("#app").innerHTML = `
                 <span class="agent-logo agent-logo-mono" title="Pi"><img src=${pi} alt="Pi" /></span>
                 <span class="agent-logo agent-logo-mono" title="Grok"><img src=${grok} alt="Grok" /></span>
                 <span class="agent-logo" title="DeepSeek Harness"><img src=${deepseekHarness} alt="DeepSeek Harness" /></span>
-                <span class="agent-more" data-hero-more-agents>+16 built-in · more customizable</span>
+                <span class="agent-more" data-hero-more-agents>+59 built-in · any ACP agent</span>
               </div>
             </div>
           </div>
@@ -415,6 +395,7 @@ document.querySelector("#app").innerHTML = `
             <span class="desktop-showcase-thumb" data-desktop-thumb aria-hidden="true"><span class="desktop-showcase-progress" data-desktop-progress></span></span>
             <button class="desktop-showcase-tab is-active" type="button" role="tab" aria-selected="true" data-desktop-view="agent"><i data-lucide="message-square"></i><span data-desktop-tab="agent">Task sessions</span></button>
             <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="files"><i data-lucide="git-branch"></i><span data-desktop-tab="files">Integrated tools</span></button>
+            <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="repohub"><i data-lucide="git-pull-request"></i><span data-desktop-tab="repohub">Repo Hub</span></button>
             <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="management"><i data-lucide="settings"></i><span data-desktop-tab="management">Config Center</span></button>
             <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="usage"><i data-lucide="activity"></i><span data-desktop-tab="usage">Usage Statistics</span></button>
             <button class="desktop-showcase-tab" type="button" role="tab" aria-selected="false" data-desktop-view="phone"><i data-lucide="smartphone"></i><span data-desktop-tab="phone">Phone control</span></button>
@@ -448,8 +429,13 @@ document.querySelector("#app").innerHTML = `
                 </header>
                 <div class="vx-body" data-desktop-shell>
                   <aside class="vx-sidebar">
+                    <div class="vx-sidebar-mode" role="tablist" aria-label="Workspace mode">
+                      <button class="is-active" type="button" data-desktop-action="agent"><span data-i18n="showcase.desktop.sidebarProjects">Projects</span></button>
+                      <button type="button" data-desktop-action="jump-bot"><span data-i18n="showcase.desktop.sidebarBots">Bots</span><span class="vx-bot-pill-dot" aria-hidden="true"></span></button>
+                    </div>
                     <div class="vx-sidebar-actions">
                       <button class="vx-side-btn" type="button" data-desktop-action="new-session"><i data-lucide="plus"></i><span data-i18n="showcase.desktop.newChat">New chat</span></button>
+                      <button class="vx-side-btn" type="button" data-desktop-action="repohub" data-desktop-side="repohub"><i data-lucide="git-pull-request"></i><span data-i18n="showcase.desktop.repohub">Repo Hub</span></button>
                       <button class="vx-side-btn" type="button" data-desktop-action="management" data-desktop-side="management"><i data-lucide="settings"></i><span data-i18n="showcase.desktop.management">Config Center</span></button>
                       <button class="vx-side-btn" type="button" data-desktop-action="usage" data-desktop-side="usage"><i data-lucide="activity"></i><span data-i18n="showcase.desktop.usage">Usage Statistics</span></button>
                     </div>
@@ -1238,6 +1224,10 @@ document.querySelector("#app").innerHTML = `
                       </div>
                     </section>
 
+                    <section class="vx-panel" data-desktop-panel="repohub">
+                      <div class="vx-repohub" data-repohub-root></div>
+                    </section>
+
                     <section class="vx-panel" data-desktop-panel="usage">
                       <div class="vx-usage">
                         <div class="vx-usage-toolbar">
@@ -1634,6 +1624,10 @@ document.querySelector("#app").innerHTML = `
                             <div class="vx-diff-line is-add"><span></span><span class="vx-diff-no">142</span><code>+     let row = TypedRow::from(event.clone());</code></div>
                             <div class="vx-diff-line is-add"><span></span><span class="vx-diff-no">143</span><code>+     self.push_row(row.with_clock(self.clock));</code></div>
                             <div class="vx-diff-line is-ctx"><span class="vx-diff-no">144</span><span class="vx-diff-no">144</span><code>    }</code></div>
+                          </div>
+                          <div class="vx-diff-review-note">
+                            <span><i data-lucide="message-square"></i><span>Guard against monotonic clock skew on reconnect</span></span>
+                            <button type="button">Dispatch to Agent</button>
                           </div>
                         </div>
                         <div class="vx-diff-file">
@@ -2433,6 +2427,8 @@ document.querySelector("#app").innerHTML = `
       </div>
     </section>
 
+    ${botSectionMarkup(docsUrl)}
+
     <section class="mobile-section" id="mobile">
       <div class="section-shell mobile-shell">
         <div class="mobile-head reveal">
@@ -2446,6 +2442,10 @@ document.querySelector("#app").innerHTML = `
             <button class="mobile-scene is-active" type="button" data-mobile-view="agent" aria-pressed="true">
               <span class="mobile-scene-title" data-i18n="remote.scene.agent.title">Watch the turn stream in</span>
               <span class="mobile-scene-desc"><span data-i18n="remote.scene.agent.desc">The live session mirrors itself on your phone — tool runs, diffs and the agent's reply, while the desktop does the heavy lifting.</span></span>
+            </button>
+            <button class="mobile-scene" type="button" data-mobile-view="bot" aria-pressed="false">
+              <span class="mobile-scene-title" data-i18n="remote.scene.bot.title">Full Bot Mode in your pocket</span>
+              <span class="mobile-scene-desc"><span data-i18n="remote.scene.bot.desc">Access your pinned 3D Bots, parallel direct topics, multi-Bot rooms, and inline Agent Canvas directly from the native mobile companion.</span></span>
             </button>
             <button class="mobile-scene" type="button" data-mobile-view="sessions" aria-pressed="false">
               <span class="mobile-scene-title" data-i18n="remote.scene.sessions.title">Every session in your pocket</span>
@@ -2505,6 +2505,26 @@ document.querySelector("#app").innerHTML = `
                             </span>
                             <span class="iphone-composer-usage" aria-hidden="true"><span class="iphone-usage-ring" data-phone-usage></span></span>
                             <span class="iphone-send" data-phone-send aria-hidden="true"><i class="is-send" data-lucide="arrow-up"></i><i class="is-stop" data-lucide="square"></i></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="iphone-pane" data-phone-pane="bot" hidden>
+                      <div class="iphone-bot-head" data-phone-bot-head></div>
+                      <div class="iphone-bot-body" data-phone-bot-body></div>
+                      <div class="iphone-composer">
+                        <div class="iphone-composer-card">
+                          <div class="iphone-composer-field">
+                            <span class="iphone-composer-hint" data-phone-bot-hint>Message Mochi or /btw…</span>
+                          </div>
+                          <div class="iphone-composer-row">
+                            <span class="iphone-composer-plus" aria-hidden="true"><i data-lucide="plus"></i></span>
+                            <span class="iphone-runtime-pill">
+                              <img src=${claude} alt="" />
+                              <span>claude-sonnet-4.5</span>
+                            </span>
+                            <span class="iphone-send" aria-hidden="true"><i class="is-send" data-lucide="arrow-up"></i></span>
                           </div>
                         </div>
                       </div>
@@ -2644,7 +2664,7 @@ document.querySelector("#app").innerHTML = `
               <span class="tui-scene-desc"><span data-i18n="tui.scene.settings.desc">Theme and mode, language, the icon set, reasoning and motion, the default workspace and the key file — one surface with browse, filter, pick and edit, remembered for the next run. Twenty themes ship; a terminal that cannot hold colour still gets the structure.</span></span>
             </button>
             <div class="tui-doc">
-              <a class="inline-doc-link" href="${githubUrl}/blob/main/docs/tui/README.md" target="_blank" rel="noreferrer" data-tui-doc>TUI guide <i data-lucide="arrow-up-right"></i></a>
+              <a class="inline-doc-link" href="${docsUrl("tui")}" data-docs-page="tui" target="_blank" rel="noreferrer" data-tui-doc>TUI guide <i data-lucide="arrow-up-right"></i></a>
             </div>
           </div>
 
@@ -2678,7 +2698,33 @@ document.querySelector("#app").innerHTML = `
       <div class="bento-grid">
         <article class="bento-card reveal">
           <div class="bento-shot" aria-hidden="true">
-            <div class="wb-bar"><i data-lucide="panel-left"></i><strong>Task sessions</strong><span class="wb-bar-meta">Yesterday · 2h</span></div>
+            <div class="wb-bar"><i data-lucide="bot"></i><strong>Vibex Bot</strong><span class="wb-bar-meta">SayGo · Live Stage</span></div>
+            <div class="wb-bot-mini">
+              <div class="wb-bot-strip">
+                ${renderBotAvatarSvg("preset-orb", { color: "coral", size: 32, mood: "listening", shadow: false })}
+                <div><strong>Mochi</strong><small>Parallel topics · DREAM memory</small></div>
+                <span class="wb-saygo-pill">SayGo</span>
+              </div>
+              <div class="wb-bot-strip">
+                ${renderBotAvatarSvg("preset-kitty", { color: "amber", size: 32, mood: "active", shadow: false })}
+                <div><strong>Milo</strong><small>Repo Steward · PR #415</small></div>
+              </div>
+              <div class="wb-bot-strip">
+                ${renderBotAvatarSvg("preset-clover", { color: "emerald", size: 32, mood: "working", shadow: false })}
+                <div><strong>Clover</strong><small>Federated Room · build-linux</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="bento-head"><span class="bento-number">01</span><i data-lucide="bot"></i></div>
+          <h3 data-i18n="bento.bot.title">Vibex Bot &amp; SayGo</h3>
+          <p data-i18n="bento.bot.copy">Autonomous assistants with 15 procedural 3D avatars, persistent DREAM memory, parallel direct topics (/btw, /reset), multi-Bot federated rooms, Bot Live Stage, and SayGo voice desktop co-pilot.</p>
+          <div class="bento-foot" data-i18n="bento.bot.foot">3D Avatars · SayGo · Live Stage · Rooms</div>
+          <a class="bento-doc-link" href="${docsUrl("vibex-bot")}" data-docs-page="vibex-bot" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="panel-left"></i><strong>Task sessions</strong><span class="wb-bar-meta">Intelligent UI · Splits</span></div>
             <div class="wb-sessions">
               <div class="vx-session-row is-selected">
                 <span class="vx-agent-logo"><img src=${openaiLight} alt="" /></span>
@@ -2699,19 +2745,36 @@ document.querySelector("#app").innerHTML = `
             <div class="wb-turnline">
               <span class="wb-turnline-agent"><img src=${openaiLight} alt="" /></span>
               <strong>Worked for 1m 32s</strong>
-              <span class="wb-dim">Called 4 tools · Changed 3 files</span>
+              <span class="wb-dim">HTML Canvas · 3 files changed</span>
             </div>
           </div>
-          <div class="bento-head"><span class="bento-number">01</span><i data-lucide="message-square"></i></div>
-          <h3 data-i18n="bento.sessions.title">Agent sessions</h3>
-          <p data-i18n="bento.sessions.copy">Every turn arrives as structure you can read \u2014 messages, reasoning, plans, tool calls, process detail and changed files \u2014 and sessions stop, fork or resume without losing the thread.</p>
-          <div class="bento-foot" data-i18n="bento.sessions.foot">Timeline · Reasoning · Fork and resume</div>
+          <div class="bento-head"><span class="bento-number">02</span><i data-lucide="message-square"></i></div>
+          <h3 data-i18n="bento.sessions.title">Agent sessions &amp; Intelligent UI</h3>
+          <p data-i18n="bento.sessions.copy">Structured timelines with reasoning, plans, tool calls, interactive native UI cards and sandboxed HTML canvases, next-input prediction, Prompt Polish, cross-worktree splits, and subagent delegation.</p>
+          <div class="bento-foot" data-i18n="bento.sessions.foot">Intelligent UI · Splits · Delegation</div>
           <a class="bento-doc-link" href="${docsUrl("sessions")}" data-docs-page="sessions" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
 
         <article class="bento-card reveal">
           <div class="bento-shot" aria-hidden="true">
-            <div class="wb-bar"><i data-lucide="folder-tree"></i><strong>crates/workbench</strong><span class="wb-bar-meta">Name · Content</span></div>
+            <div class="wb-bar"><i data-lucide="git-pull-request"></i><strong>Repo Hub</strong><span class="wb-bar-meta">GitHub · GitLab · Forgejo</span></div>
+            <div class="wb-bot-mini">
+              <div class="wb-rh-row"><i data-lucide="git-pull-request"></i><span>#418 feat(bot): SayGo subtitles &amp; STT</span><b>+412</b></div>
+              <div class="wb-rh-row"><i data-lucide="git-pull-request"></i><span>#415 perf(remote): binary relay frames</span><b>+289</b></div>
+              <div class="wb-rh-row"><i data-lucide="git-branch"></i><span>Local Branches · main · 3 worktrees</span><b>3</b></div>
+              <div class="wb-footline"><i data-lucide="shield-check"></i><span>Repo Steward</span><span class="wb-dim">AI PR review · CI triage</span></div>
+            </div>
+          </div>
+          <div class="bento-head"><span class="bento-number">03</span><i data-lucide="git-pull-request"></i></div>
+          <h3 data-i18n="bento.repohub.title">Repo Hub &amp; Repo Steward</h3>
+          <p data-i18n="bento.repohub.copy">Manage GitHub, GitLab, and Forgejo PRs, Issues, CI runs, Releases, Projects V2, and local Git branch graphs — and bind a Bot as Repo Steward for AI PR reviews and CI flake triage.</p>
+          <div class="bento-foot" data-i18n="bento.repohub.foot">PRs · Branches · Repo Steward</div>
+          <a class="bento-doc-link" href="${docsUrl("repo-hub")}" data-docs-page="repo-hub" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="folder-tree"></i><strong>crates/workbench</strong><span class="wb-bar-meta">35 grammars · Blame</span></div>
             <div class="wb-search"><i data-lucide="search"></i><span>Search workspace files</span></div>
             <div class="wb-split">
               <div class="wb-tree">
@@ -2733,10 +2796,10 @@ document.querySelector("#app").innerHTML = `
               </div>
             </div>
           </div>
-          <div class="bento-head"><span class="bento-number">02</span><i data-lucide="files"></i></div>
-          <h3 data-i18n="bento.workspace.title">Workspace and editor</h3>
-          <p data-i18n="bento.workspace.copy">Browse the project tree, search file names or file contents, and read or write with revision checks — encoding, line endings and large-file limits stay explicit.</p>
-          <div class="bento-foot" data-i18n="bento.workspace.foot">File tree · Search · Editor</div>
+          <div class="bento-head"><span class="bento-number">04</span><i data-lucide="files"></i></div>
+          <h3 data-i18n="bento.workspace.title">Workspace &amp; rich editor</h3>
+          <p data-i18n="bento.workspace.copy">35 tree-sitter grammars, Blame, diagnostics, rich Markdown (LaTeX, Mermaid, PlantUML, Alerts), selection translation, and docked Side Chat — with explicit encoding and revision checks.</p>
+          <div class="bento-foot" data-i18n="bento.workspace.foot">35 Grammars · Markdown · Side Chat</div>
           <a class="bento-doc-link" href="${docsUrl("code-workbench")}" data-docs-page="code-workbench" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
 
@@ -2744,7 +2807,7 @@ document.querySelector("#app").innerHTML = `
           <div class="bento-shot" aria-hidden="true">
             <div class="wb-bar"><i data-lucide="git-branch"></i><strong>Git</strong><span class="wb-bar-meta">feat/worktree-bridge</span></div>
             <div class="wb-git-tabs">
-              <span class="wb-seg"><span class="is-active">Changes</span><span>Commits</span></span>
+              <span class="wb-seg"><span class="is-active">Changes</span><span>Commits</span><span>Stashes</span></span>
               <span class="wb-tools"><i data-lucide="download"></i><i data-lucide="upload"></i><i data-lucide="rotate-ccw"></i><i data-lucide="undo-2"></i></span>
             </div>
             <div class="vx-git-row is-dir" style="--depth:0"><span class="vx-checkbox"></span><i data-lucide="folder"></i><span class="vx-git-name">src/workbench</span></div>
@@ -2753,14 +2816,14 @@ document.querySelector("#app").innerHTML = `
             <div class="wb-commit">
               <span class="wb-chip">feat<i data-lucide="chevron-down"></i></span>
               <span class="wb-amend"><span class="vx-checkbox"></span>amend</span>
-              <span class="wb-commit-field">Commit message</span>
+              <span class="wb-commit-field">AI commit message</span>
               <span class="wb-btn is-primary">Commit<b>2</b></span>
             </div>
           </div>
-          <div class="bento-head"><span class="bento-number">03</span><i data-lucide="git-branch"></i></div>
+          <div class="bento-head"><span class="bento-number">05</span><i data-lucide="git-branch"></i></div>
           <h3 data-i18n="bento.git.title">Git-native review</h3>
-          <p data-i18n="bento.git.copy">Status, history, diffs and blame sit beside the conversation, with staging, commits, branches, fetch and push — and isolated worktrees whose merges stay guarded.</p>
-          <div class="bento-foot" data-i18n="bento.git.foot">Diffs · Blame · Worktrees</div>
+          <p data-i18n="bento.git.copy">Status, history, Blame, Stashes, inline conflict resolution, AI commit messages, and inline diff review annotations dispatched straight to an Agent — plus isolated Git worktrees.</p>
+          <div class="bento-foot" data-i18n="bento.git.foot">Inline Review · Stashes · Worktrees</div>
           <a class="bento-doc-link" href="${docsUrl("git")}" data-docs-page="git" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
 
@@ -2768,8 +2831,8 @@ document.querySelector("#app").innerHTML = `
           <div class="bento-shot" aria-hidden="true">
             <div class="wb-tabstrip">
               <span class="wb-tab is-active"><i data-lucide="square-terminal"></i><span>Vibex Shell</span><i data-lucide="x"></i></span>
-              <span class="wb-tab"><i data-lucide="file-code"></i><span>README.md</span><i data-lucide="x"></i></span>
-              <span class="wb-tab"><i data-lucide="image"></i><span>diagram.png</span><i data-lucide="x"></i></span>
+              <span class="wb-tab"><i data-lucide="globe"></i><span>Browser</span><i data-lucide="x"></i></span>
+              <span class="wb-tab"><i data-lucide="smartphone"></i><span>Phone</span><i data-lucide="x"></i></span>
               <span class="wb-tab-add"><i data-lucide="plus"></i></span>
             </div>
             <div class="wb-term">
@@ -2781,10 +2844,10 @@ document.querySelector("#app").innerHTML = `
               <div class="vx-term-line"><span class="vx-term-prompt">❯</span><span class="vx-term-cursor"></span></div>
             </div>
           </div>
-          <div class="bento-head"><span class="bento-number">04</span><i data-lucide="square-terminal"></i></div>
-          <h3 data-i18n="bento.terminal.title">Terminal and previews</h3>
-          <p data-i18n="bento.terminal.copy">Native PTYs with ANSI emulation, tabs, resize, scrollback and search run next to the session — and Markdown, images, PDFs and Office files open in the same workbench.</p>
-          <div class="bento-foot" data-i18n="bento.terminal.foot">PTY · Tabs · Previews</div>
+          <div class="bento-head"><span class="bento-number">06</span><i data-lucide="square-terminal"></i></div>
+          <h3 data-i18n="bento.terminal.title">Terminal, browser &amp; devices</h3>
+          <p data-i18n="bento.terminal.copy">Native PTYs with 52 CLI-mode Agents, an embedded CDP browser, guarded Computer Use with virtual desktops, Android Phone Control on virtual displays, and Office/PDF previews.</p>
+          <div class="bento-foot" data-i18n="bento.terminal.foot">PTY · Browser · Computer · Phone</div>
           <a class="bento-doc-link" href="${docsUrl("terminal")}" data-docs-page="terminal" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
 
@@ -2808,31 +2871,31 @@ document.querySelector("#app").innerHTML = `
               <div class="wb-form-row">
                 <span class="wb-input">Release channel</span>
                 <span class="wb-choice is-on">stable</span>
-                <span class="wb-choice">beta</span>
+                <span class="wb-choice">nightly</span>
                 <span class="wb-btn is-sm is-primary">Submit</span>
               </div>
             </div>
           </div>
-          <div class="bento-head"><span class="bento-number">05</span><i data-lucide="shield-check"></i></div>
-          <h3 data-i18n="bento.approvals.title">Approvals and elicitation</h3>
-          <p data-i18n="bento.approvals.copy">Privileged actions pause for your decision with the command and its working directory in front of you, and agents can collect structured answers with typed forms mid-turn.</p>
-          <div class="bento-foot" data-i18n="bento.approvals.foot">Permissions · Typed forms</div>
+          <div class="bento-head"><span class="bento-number">07</span><i data-lucide="shield-check"></i></div>
+          <h3 data-i18n="bento.approvals.title">Approvals &amp; typed forms</h3>
+          <p data-i18n="bento.approvals.copy">Privileged actions pause with the exact command, working directory, and approval diffs in front of you — and Agents can collect structured answers mid-turn with typed forms.</p>
+          <div class="bento-foot" data-i18n="bento.approvals.foot">Exact Permissions · Approval Diffs · Forms</div>
           <a class="bento-doc-link" href="${docsUrl("sessions")}" data-docs-page="sessions" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
 
         <article class="bento-card reveal">
           <div class="bento-shot" aria-hidden="true">
-            <div class="wb-bar"><i data-lucide="bot"></i><strong>Config Center</strong><span class="wb-bar-meta">Agent</span></div>
+            <div class="wb-bar"><i data-lucide="bot"></i><strong>Config Center</strong><span class="wb-bar-meta">59 Agents · Gateway</span></div>
             <div class="wb-navpills">
               <span class="is-active"><i data-lucide="bot"></i>Agent</span>
+              <span><i data-lucide="server"></i>Providers</span>
               <span><i data-lucide="network"></i>MCP</span>
               <span><i data-lucide="book-open"></i>Skills</span>
-              <span><i data-lucide="file-text"></i>Prompt</span>
             </div>
             <div class="wb-agent">
-              <span class="wb-glyph"><img src=${deepseekHarness} alt="" /></span>
-              <span class="wb-col"><strong>DeepSeek Harness</strong><small>8 configurations</small></span>
-              <span class="wb-tools"><i data-lucide="globe"></i><i data-lucide="monitor"></i></span>
+              <span class="wb-glyph"><img src=${claude} alt="" /></span>
+              <span class="wb-col"><strong>Claude Code</strong><small>User CLI · Verified pin</small></span>
+              <span class="wb-tools"><i class="is-on" data-lucide="globe"></i><i class="is-on" data-lucide="monitor"></i></span>
               <span class="wb-switch is-on"></span>
             </div>
             <div class="wb-agent is-selected">
@@ -2842,22 +2905,22 @@ document.querySelector("#app").innerHTML = `
               <span class="wb-switch is-on"></span>
             </div>
             <div class="wb-agent">
-              <span class="wb-glyph"><img src=${claude} alt="" /></span>
-              <span class="wb-col"><strong>Claude Code</strong><small>Update available</small></span>
-              <span class="wb-btn is-sm">Update</span>
+              <span class="wb-glyph"><img src=${antigravity} alt="" /></span>
+              <span class="wb-col"><strong>Antigravity</strong><small>ACP v1.26 · Live quota</small></span>
+              <span class="wb-switch is-on"></span>
             </div>
-            <div class="wb-footline"><i data-lucide="key-round"></i><span>Signed in</span><span class="wb-dim">6 Agent runtimes</span></div>
+            <div class="wb-footline"><i data-lucide="key-round"></i><span>59 built-in &amp; catalog</span><span class="wb-dim">Zero-config scan</span></div>
           </div>
-          <div class="bento-head"><span class="bento-number">06</span><i data-lucide="bot"></i></div>
-          <h3 data-i18n="bento.agents.title">Agents and providers</h3>
-          <p data-i18n="bento.agents.copy">Discover Agent runtimes, enable the ones you want, choose models and reasoning depth, and authenticate providers — provider profiles stay separate from the online route.</p>
-          <div class="bento-foot" data-i18n="bento.agents.foot">Runtimes · Models · Providers</div>
+          <div class="bento-head"><span class="bento-number">08</span><i data-lucide="cpu"></i></div>
+          <h3 data-i18n="bento.agents.title">59 Agents &amp; Local Gateway</h3>
+          <p data-i18n="bento.agents.copy">59 built-in and catalog ACP Agents with zero-config Tier-0 scan, user CLI priority, managed auto-updates, shared Provider profiles, and a protocol-translating Local Gateway.</p>
+          <div class="bento-foot" data-i18n="bento.agents.foot">59 Agents · Auto-Updates · Gateway</div>
           <a class="bento-doc-link" href="${docsUrl("agents-and-providers")}" data-docs-page="agents-and-providers" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
 
         <article class="bento-card reveal">
           <div class="bento-shot" aria-hidden="true">
-            <div class="wb-bar"><i data-lucide="plug"></i><strong>Config Center</strong><span class="wb-bar-meta">MCP · Skills · Prompt</span></div>
+            <div class="wb-bar"><i data-lucide="plug"></i><strong>Config Center</strong><span class="wb-bar-meta">In-App Markets</span></div>
             <div class="wb-navpills">
               <span><i data-lucide="bot"></i>Agent</span>
               <span class="is-active"><i data-lucide="network"></i>MCP</span>
@@ -2866,19 +2929,19 @@ document.querySelector("#app").innerHTML = `
             </div>
             <div class="wb-res"><i data-lucide="network"></i><span class="wb-col"><strong>filesystem</strong><small>stdio · @modelcontextprotocol/server-filesystem</small></span><span class="wb-dot"></span></div>
             <div class="wb-res"><i data-lucide="network"></i><span class="wb-col"><strong>github</strong><small>HTTP · api.githubcopilot.com/mcp</small></span><span class="wb-dot"></span></div>
-            <div class="wb-res"><i data-lucide="book-open"></i><span class="wb-col"><strong>release-notes</strong><small>Workspace · Skill</small></span><span class="wb-dot"></span></div>
-            <div class="wb-actions"><span class="wb-btn">New</span><span class="wb-btn">Import</span><span class="wb-btn is-primary">Detect</span><span class="wb-btn">Health</span></div>
+            <div class="wb-res"><i data-lucide="book-open"></i><span class="wb-col"><strong>release-notes</strong><small>Market · Skill</small></span><span class="wb-dot"></span></div>
+            <div class="wb-actions"><span class="wb-btn">Market</span><span class="wb-btn">Import</span><span class="wb-btn is-primary">Detect</span><span class="wb-btn">Health</span></div>
           </div>
-          <div class="bento-head"><span class="bento-number">07</span><i data-lucide="plug"></i></div>
-          <h3 data-i18n="bento.resources.title">MCP, Skills and Prompts</h3>
-          <p data-i18n="bento.resources.copy">Import, validate and scope MCP servers and reusable Skills and Prompts from one Config Center, so agent context never scatters across unrelated home directories.</p>
-          <div class="bento-foot" data-i18n="bento.resources.foot">MCP · Skills · Prompts</div>
+          <div class="bento-head"><span class="bento-number">09</span><i data-lucide="plug"></i></div>
+          <h3 data-i18n="bento.resources.title">MCP, Skills &amp; Prompts</h3>
+          <p data-i18n="bento.resources.copy">Install MCP servers and Skills from in-app markets, write reusable Prompts, and scope every resource per Agent from one unified NSH Config Center.</p>
+          <div class="bento-foot" data-i18n="bento.resources.foot">Markets · MCP · Skills · Prompts</div>
           <a class="bento-doc-link" href="${docsUrl("mcp-and-skills")}" data-docs-page="mcp-and-skills" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
 
         <article class="bento-card reveal">
           <div class="bento-shot" aria-hidden="true">
-            <div class="wb-bar"><i data-lucide="folder-open"></i><strong>Projects</strong><span class="wb-bar-meta">2 workspaces</span></div>
+            <div class="wb-bar"><i data-lucide="folder-open"></i><strong>Multi-Instance</strong><span class="wb-bar-meta">Single · All · Online</span></div>
             <div class="vx-project-row">
               <span class="vx-project-logo"><img src=${vibexStartupMark} alt="" /></span>
               <strong>vibex</strong>
@@ -2887,45 +2950,62 @@ document.querySelector("#app").innerHTML = `
             <div class="wb-ws-list">
               <div class="wb-ws is-selected">
                 <i data-lucide="git-branch"></i>
-                <span class="wb-col"><strong>Local</strong><small>Current checkout</small></span>
+                <span class="wb-col"><strong>Local · MacBook Pro</strong><small>Current checkout</small></span>
                 <span class="wb-check"><i data-lucide="check"></i></span>
               </div>
               <div class="wb-ws">
-                <i data-lucide="git-branch"></i>
-                <span class="wb-col"><strong>feat/worktree-bridge</strong><small>Worktree</small></span>
+                <i data-lucide="server"></i>
+                <span class="wb-col"><strong>build-linux · SSH</strong><small>feat/worktree-bridge</small></span>
                 <span class="wb-pill">3 sessions</span>
               </div>
               <div class="wb-ws is-new">
-                <i data-lucide="plus"></i>
-                <span class="wb-col"><strong>New Worktree</strong><small>Merge · Rebase · Discard</small></span>
+                <i data-lucide="copy"></i>
+                <span class="wb-col"><strong>Clone session across hosts</strong><small>Preserves timeline &amp; cache</small></span>
               </div>
             </div>
-            <div class="wb-footline"><i data-lucide="refresh-cw"></i><span>Auto continue (all sessions)</span><span class="wb-switch is-on"></span></div>
+            <div class="wb-footline"><i data-lucide="search"></i><span>@host global search</span><span class="wb-switch is-on"></span></div>
           </div>
-          <div class="bento-head"><span class="bento-number">08</span><i data-lucide="folder-open"></i></div>
-          <h3 data-i18n="bento.workspaces.title">Projects and workspaces</h3>
-          <p data-i18n="bento.workspaces.copy">A project is a folder you register; a workspace is how you use it. Work in the current checkout or let Vibex create an isolated Git worktree — each with its own sessions, files, Git and terminals.</p>
-          <div class="bento-foot" data-i18n="bento.workspaces.foot">Projects · Local · Worktrees</div>
+          <div class="bento-head"><span class="bento-number">10</span><i data-lucide="folder-open"></i></div>
+          <h3 data-i18n="bento.workspaces.title">Multi-instance &amp; Workspaces</h3>
+          <p data-i18n="bento.workspaces.copy">Unify local checkouts, isolated Git worktrees, SSH/WSL runtimes, and self-hosted vibex-server in one pooled sidebar — with cross-instance search and native session cloning.</p>
+          <div class="bento-foot" data-i18n="bento.workspaces.foot">Runtime Pool · Worktrees · Cloning</div>
           <a class="bento-doc-link" href="${docsUrl("workspaces")}" data-docs-page="workspaces" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
 
         <article class="bento-card reveal">
           <div class="bento-shot" aria-hidden="true">
-            <div class="wb-bar"><i data-lucide="chart-column"></i><strong>Usage Statistics</strong><span class="wb-bar-meta">7 days</span></div>
+            <div class="wb-bar"><i data-lucide="server"></i><strong>Compute &amp; Port</strong><span class="wb-bar-meta">Remote v2 E2E</span></div>
+            <div class="wb-bot-mini">
+              <div class="wb-compute-row"><strong><i data-lucide="cpu"></i>gpu-box · Linux</strong><span class="wb-compute-badge">Ready</span></div>
+              <div class="wb-rh-row"><i data-lucide="square-terminal"></i><span>vibex_remote_exec · cargo test</span><b>18.4s</b></div>
+              <div class="wb-rh-row"><i data-lucide="shield-check"></i><span>Wipe receipt verified · receipts.jsonl</span><b>OK</b></div>
+              <div class="wb-footline"><i data-lucide="download"></i><span>Project Port v1</span><span class="wb-dim">Git + Worktrees + Sessions</span></div>
+            </div>
+          </div>
+          <div class="bento-head"><span class="bento-number">11</span><i data-lucide="server"></i></div>
+          <h3 data-i18n="bento.compute.title">Compute Worker &amp; Project Port</h3>
+          <p data-i18n="bento.compute.copy">Dispatch approved build and test jobs to paired Linux/macOS Compute Workers with verified wipe receipts, and migrate complete projects across devices with resumable Project Port.</p>
+          <div class="bento-foot" data-i18n="bento.compute.foot">Remote Jobs · Wipe Receipts · Project Port</div>
+          <a class="bento-doc-link" href="${docsUrl("compute-and-port")}" data-docs-page="compute-and-port" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-shot" aria-hidden="true">
+            <div class="wb-bar"><i data-lucide="chart-column"></i><strong>Usage Statistics</strong><span class="wb-bar-meta">All instances · 7d</span></div>
             <div class="wb-range"><span>Today</span><span class="is-active">7 days</span><span>30 days</span><span>All</span></div>
             <div class="wb-metrics">
               <span class="wb-metric"><span>Total tokens</span><strong>55.26B</strong></span>
-              <span class="wb-metric"><span>Turns</span><strong>38,520</strong></span>
-              <span class="wb-metric"><span>Cache hit rate</span><strong>62%</strong></span>
+              <span class="wb-metric"><span>Quotas</span><strong>27 live</strong></span>
+              <span class="wb-metric"><span>Cache hit</span><strong>62%</strong></span>
             </div>
             <div class="vx-usage-modelrow"><span class="vx-usage-modelname">gpt-6-astra</span><div class="vx-usage-modelbar"><span style="width:82%"></span></div><b>24.18B</b></div>
             <div class="vx-usage-modelrow"><span class="vx-usage-modelname">claude-sonnet-4.5</span><div class="vx-usage-modelbar"><span style="width:58%"></span></div><b>16.64B</b></div>
-            <div class="wb-notice"><i data-lucide="bell"></i><span>Codex completed work</span><span class="wb-unread" aria-hidden="true"></span></div>
+            <div class="wb-notice"><i data-lucide="bell"></i><span>Context map &amp; crash-safe replay</span><span class="wb-unread" aria-hidden="true"></span></div>
           </div>
-          <div class="bento-head"><span class="bento-number">09</span><i data-lucide="activity"></i></div>
-          <h3 data-i18n="bento.usage.title">Usage and continuity</h3>
-          <p data-i18n="bento.usage.copy">Token accounting per session, model and project — requests, input, output, cached reads and hit rate — with desktop notifications and timelines that recover across restarts.</p>
-          <div class="bento-foot" data-i18n="bento.usage.foot">Tokens · Cache · Recovery</div>
+          <div class="bento-head"><span class="bento-number">12</span><i data-lucide="activity"></i></div>
+          <h3 data-i18n="bento.usage.title">Usage, quotas &amp; continuity</h3>
+          <p data-i18n="bento.usage.copy">Cross-instance token accounting, live subscription quota telemetry for 27 Agents, an interactive context map treemap, and crash-resilient timelines that recover across restarts.</p>
+          <div class="bento-foot" data-i18n="bento.usage.foot">Cross-Instance · 27 Quotas · Recovery</div>
           <a class="bento-doc-link" href="${docsUrl("usage")}" data-docs-page="usage" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i><span data-i18n-text="bento.readMore"></span><i data-lucide="arrow-up-right"></i></a>
         </article>
       </div>
@@ -2942,7 +3022,9 @@ document.querySelector("#app").innerHTML = `
             ${agentRowsMarkup()}
           </div>
           <p class="agent-marquee-note">
-            <span data-i18n="agents.builtin">16 built-in presets</span>
+            <span data-i18n="agents.builtin">59 built-in &amp; catalog agents</span>
+            <span class="agent-marquee-sep" aria-hidden="true"></span>
+            <span data-i18n="agents.cli">52 native CLI</span>
             <span class="agent-marquee-sep" aria-hidden="true"></span>
             <span data-acp-chip>Any ACP-compatible agent</span>
           </p>
@@ -2977,9 +3059,9 @@ document.querySelector("#app").innerHTML = `
         <p>The local-first AI coding workbench.</p>
       </div>
       <div class="footer-links">
-        <div><span>Product</span><a href="#product">Workbench</a><a href="#mobile">Mobile</a><a href="#tui">Terminal</a><a href="${githubUrl}/releases" target="_blank" rel="noreferrer">Releases</a></div>
-        <div><span>Resources</span><a href="${docsUrl()}" data-docs-page="" target="_blank" rel="noreferrer">Documentation</a><a href="${docsUrl("troubleshooting")}" data-docs-page="troubleshooting" target="_blank" rel="noreferrer">Troubleshooting</a><a href="${githubUrl}" target="_blank" rel="noreferrer">GitHub</a><a href="${githubUrl}/issues" target="_blank" rel="noreferrer">Issues</a></div>
-        <div><span>Project</span><a href="${githubUrl}/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a><a href="${githubUrl}/commits/main" target="_blank" rel="noreferrer">Changelog</a><a href="${githubUrl}/graphs/contributors" target="_blank" rel="noreferrer">Contributors</a></div>
+        <div><span data-i18n="footer.product">Product</span><a href="#bot" data-i18n="footer.bot">Vibex Bot</a><a href="#product" data-i18n="footer.workbench">Workbench</a><a href="#mobile" data-i18n="footer.mobile">Mobile</a><a href="#tui" data-i18n="footer.terminal">Terminal</a><a href="${githubUrl}/releases" target="_blank" rel="noreferrer" data-i18n="footer.releases">Releases</a></div>
+        <div><span data-i18n="footer.resources">Resources</span><a href="${docsUrl()}" data-docs-page="" target="_blank" rel="noreferrer" data-i18n="footer.documentation">Documentation</a><a href="${docsUrl("troubleshooting")}" data-docs-page="troubleshooting" target="_blank" rel="noreferrer" data-i18n="footer.troubleshooting">Troubleshooting</a><a href="${githubUrl}" target="_blank" rel="noreferrer">GitHub</a><a href="${githubUrl}/issues" target="_blank" rel="noreferrer" data-i18n="footer.issues">Issues</a></div>
+        <div><span data-i18n="footer.project">Project</span><a href="${githubUrl}/blob/main/LICENSE" target="_blank" rel="noreferrer" data-i18n="footer.license">License</a><a href="${docsUrl("changelog")}" data-docs-page="changelog" target="_blank" rel="noreferrer" data-i18n="footer.changelog">Changelog</a><a href="${githubUrl}/graphs/contributors" target="_blank" rel="noreferrer" data-i18n="footer.contributors">Contributors</a></div>
       </div>
     </div>
     <div class="footer-bottom section-shell">
@@ -3103,6 +3185,8 @@ function renderIcons() {
     Undo2,
     Upload,
     UserRound,
+    Users,
+    GitPullRequest,
     Wifi,
     X,
     Zap,
@@ -3144,8 +3228,11 @@ function renderIcons() {
 
 renderIcons();
 
+let botShowcase = null;
+
 const textBindings = [
   [".skip-link", "accessibility.skip"],
+  ['[data-nav="bot"]', "nav.bot"],
   ['[data-nav="product"]', "nav.product"],
   ['[data-nav="agents"]', "nav.agents"],
   ['[data-nav="mobile"]', "nav.mobile"],
@@ -3155,6 +3242,7 @@ const textBindings = [
   [".final-actions .button-primary", "nav.get"],
   ["[data-desktop-tab=\"agent\"]", "showcase.desktop.agent"],
   ["[data-desktop-tab=\"files\"]", "showcase.desktop.files"],
+  ["[data-desktop-tab=\"repohub\"]", "showcase.desktop.repohub"],
   ["[data-desktop-tab=\"management\"]", "showcase.desktop.management"],
   ["[data-desktop-tab=\"usage\"]", "showcase.desktop.usage"],
   ["[data-desktop-tab=\"phone\"]", "showcase.desktop.phoneControl"],
@@ -3170,18 +3258,6 @@ const textBindings = [
   ["[data-tui-doc]", "tui.doc"],
   [".final-actions .text-link", "cta.star"],
   [".footer-brand p", "footer.tagline"],
-  [".footer-links > div:nth-child(1) > span", "footer.product"],
-  [".footer-links > div:nth-child(1) a:nth-of-type(1)", "footer.workbench"],
-  [".footer-links > div:nth-child(1) a:nth-of-type(2)", "footer.mobile"],
-  [".footer-links > div:nth-child(1) a:nth-of-type(3)", "footer.releases"],
-  [".footer-links > div:nth-child(2) > span", "footer.resources"],
-  [".footer-links > div:nth-child(2) a:nth-of-type(1)", "footer.documentation"],
-  [".footer-links > div:nth-child(2) a:nth-of-type(2)", "footer.troubleshooting"],
-  [".footer-links > div:nth-child(2) a:nth-of-type(4)", "footer.issues"],
-  [".footer-links > div:nth-child(3) > span", "footer.project"],
-  [".footer-links > div:nth-child(3) a:nth-of-type(1)", "footer.license"],
-  [".footer-links > div:nth-child(3) a:nth-of-type(2)", "footer.changelog"],
-  [".footer-links > div:nth-child(3) a:nth-of-type(3)", "footer.contributors"],
   [".footer-bottom > a", "footer.back"],
 ];
 
@@ -3264,6 +3340,8 @@ function applyLanguage(language, { persist = true } = {}) {
   // rebuilds in the new language (static chrome is re-derived by the passes
   // above).
   if (activeMobileView) setMobileView(activeMobileView);
+
+  botShowcase?.syncLanguage();
 
   // The terminal showcase is a frame of the client in the reader's own
   // language, so the scene on screen is repainted with the copy — a Chinese
@@ -3359,7 +3437,7 @@ if (desktopViewport && desktopCanvas) {
   new ResizeObserver(resizeDesktopShowcase).observe(desktopViewport);
 }
 
-const DESKTOP_VIEWS = ["agent", "files", "management", "usage", "phone", "external"];
+const DESKTOP_VIEWS = ["agent", "files", "repohub", "management", "usage", "phone", "external"];
 const RAIL_LABEL_KEYS = {
   files: "showcase.desktop.railFiles",
   git: "showcase.desktop.railGit",
@@ -3556,6 +3634,9 @@ function setDesktopView(viewKey, { restore = false } = {}) {
     case "files":
       startToolsDemo();
       break;
+    case "repohub":
+      startRepoHubDemo();
+      break;
     case "management":
       startManagementDemo();
       break;
@@ -3611,6 +3692,7 @@ function syncSessionTitle(visible) {
 // workbench, a mode plate on Config Center, a titled plate plus refresh on
 // Usage Statistics. The app swaps the whole segment, never mixes them.
 const TITLE_SECTIONS = {
+  repohub: { icon: "git-pull-request", label: "showcase.desktop.repohub" },
   management: { icon: "settings-2", label: "showcase.desktop.management" },
   usage: { icon: "activity", label: "showcase.desktop.usage" },
 };
@@ -3857,6 +3939,14 @@ desktopShowcase?.querySelectorAll("[data-desktop-action]").forEach((action) => {
     }
     if (kind === "rail-close") {
       desktopShowcase.querySelector("[data-desktop-shell]")?.classList.add("is-rail-collapsed");
+      return;
+    }
+    if (kind === "repohub") {
+      setDesktopView("repohub");
+      return;
+    }
+    if (kind === "jump-bot") {
+      document.querySelector("#bot")?.scrollIntoView({ behavior: "smooth" });
       return;
     }
     if (kind === "management" || kind === "settings") {
@@ -6211,6 +6301,197 @@ function resetUsageState() {
   syncUsageAgentLabel();
 }
 
+const REPOHUB_COPY = {
+  en: {
+    scope: "Current project",
+    cliBadge: "gh CLI · Authenticated",
+    tabs: { prs: "Pull Requests", branches: "Branches", automation: "Automation" },
+    pr1: "feat(bot): SayGo floating subtitles & offline STT",
+    pr2: "perf(remote): binary relay frames & deflate",
+    pr3: "feat(git): inline diff review annotations",
+    prAuthor: "peatboy · 2h ago · +412 −88",
+    stewardTitle: "Repo Steward · Milo (Multi-model deep review)",
+    stewardBody: "Audited 14 changed files across crates/vibex-bot-ui and crates/speech. Zero unsafe FFI buffers; verified SenseVoice Small auto-download defers recording cleanly. Merge remains gated on human approval.",
+    check1Label: "Rust fmt & clippy",
+    check1Val: "Passed · 1m 14s",
+    check2Label: "Desktop & Mobile",
+    check2Val: "Passed · 4m 38s",
+    check3Label: "Steward Guardrail",
+    check3Val: "Human merge gate",
+    branchMain: "v0.2.0 release prep & Remote v2 binary framing",
+    branchSaygo: "floating subtitles, Guide/CoOp/Demonstrate modes",
+    branchPort: "Project Port v1 resumable chunks & wipe receipts",
+    autoTitle: "Repo Steward Live Console",
+    autoScope: "Watch scope: All repository events (Contributor mode available)",
+    autoRule1: "Policy: .vibex/steward.yml · CI flake triage active",
+    autoRule2: "Inbound webhook: POST /webhooks/github · HMAC verified",
+    autoRule3: "Hard invariant: auto-approve & unapproved merge forbidden",
+  },
+  zh: {
+    scope: "当前项目",
+    cliBadge: "gh CLI · 已复用本机登录",
+    tabs: { prs: "拉取请求", branches: "分支图", automation: "自动化" },
+    pr1: "feat(bot): SayGo 悬浮字幕与离线语音转写",
+    pr2: "perf(remote): Remote v2 二进制中继帧与压缩",
+    pr3: "feat(git): 行内 Diff 评审批注直派 Agent",
+    prAuthor: "peatboy · 2 小时前 · +412 −88",
+    stewardTitle: "Repo Steward · 橘子（多模型专家深度评审）",
+    stewardBody: "已完成 crates/vibex-bot-ui 与 crates/speech 共 14 个文件审阅：离线模型自动下载与延迟录音状态机无竞态，未发现阻塞性回归。合并操作始终受人工审批门禁保护。",
+    check1Label: "Rust 格式与检查",
+    check1Val: "通过 · 1m 14s",
+    check2Label: "桌面端与移动端构建",
+    check2Val: "通过 · 4m 38s",
+    check3Label: "安全护栏",
+    check3Val: "人工确认方可合并",
+    branchMain: "v0.2.0 发布准备与 Remote v2 二进制帧",
+    branchSaygo: "SayGo 悬浮字幕、Guide / CoOp / Demonstrate 模式",
+    branchPort: "Project Port v1 断点续传与擦除回执",
+    autoTitle: "Repo Steward 实时控制台",
+    autoScope: "关注范围：全部仓库事件（亦支持贡献者 AuthoredByMe 模式）",
+    autoRule1: "声明式策略：.vibex/steward.yml · CI 抖动分诊已开启",
+    autoRule2: "入站 Webhook：POST /webhooks/github · 签名校验通过",
+    autoRule3: "硬性护栏：严禁自动批准或未经人工确认合并 PR",
+  },
+};
+
+let repoHubTab = "prs";
+
+function renderRepoHubPanel(tabKey = repoHubTab) {
+  repoHubTab = ["prs", "branches", "automation"].includes(tabKey) ? tabKey : "prs";
+  const host = desktopShowcase?.querySelector("[data-repohub-root]");
+  if (!host) return;
+  const c = REPOHUB_COPY[currentLanguage] ?? REPOHUB_COPY.en;
+
+  let bodyHtml = "";
+  if (repoHubTab === "prs") {
+    bodyHtml = `
+      <div class="vx-rh-split">
+        <div class="vx-rh-list">
+          <div class="vx-rh-row is-selected">
+            <div class="vx-rh-row-top"><i data-lucide="git-pull-request"></i><span>#418 ${c.pr1}</span></div>
+            <div class="vx-rh-row-meta"><span>${c.prAuthor}</span><span class="vx-rh-badge is-green">CI 12/12</span></div>
+          </div>
+          <div class="vx-rh-row">
+            <div class="vx-rh-row-top"><i data-lucide="git-pull-request"></i><span>#415 ${c.pr2}</span></div>
+            <div class="vx-rh-row-meta"><span>+289 −104</span><span class="vx-rh-badge is-green">Reviewed</span></div>
+          </div>
+          <div class="vx-rh-row">
+            <div class="vx-rh-row-top"><i data-lucide="git-pull-request"></i><span>#412 ${c.pr3}</span></div>
+            <div class="vx-rh-row-meta"><span>+194 −42</span><span class="vx-rh-badge">Draft</span></div>
+          </div>
+        </div>
+        <div class="vx-rh-detail">
+          <div class="vx-rh-row-top"><i data-lucide="git-pull-request"></i><span>#418 ${c.pr1}</span></div>
+          <div class="vx-rh-steward-card">
+            <div class="vx-rh-steward-head">
+              ${renderBotAvatarSvg("preset-kitty", { color: "amber", size: 24, shadow: false })}
+              <span>${c.stewardTitle}</span>
+            </div>
+            <p>${c.stewardBody}</p>
+          </div>
+          <div class="vx-rh-checks">
+            <div class="vx-rh-check"><small>${c.check1Label}</small><strong>${c.check1Val}</strong></div>
+            <div class="vx-rh-check"><small>${c.check2Label}</small><strong>${c.check2Val}</strong></div>
+            <div class="vx-rh-check"><small>${c.check3Label}</small><strong>${c.check3Val}</strong></div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (repoHubTab === "branches") {
+    bodyHtml = `
+      <div class="vx-rh-branches">
+        <div class="vx-rh-branch-row">
+          <span class="vx-rh-branch-ref"><i data-lucide="git-branch"></i>main</span>
+          <span>${c.branchMain}</span>
+          <span class="vx-rh-badge is-green">HEAD · origin/main</span>
+        </div>
+        <div class="vx-rh-branch-row">
+          <span class="vx-rh-branch-ref"><i data-lucide="git-branch"></i>feat/bot-saygo</span>
+          <span>${c.branchSaygo}</span>
+          <span class="vx-rh-badge">Worktree · +14</span>
+        </div>
+        <div class="vx-rh-branch-row">
+          <span class="vx-rh-branch-ref"><i data-lucide="git-branch"></i>feat/project-port</span>
+          <span>${c.branchPort}</span>
+          <span class="vx-rh-badge">Local Git · +9</span>
+        </div>
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <div class="vx-rh-detail">
+        <div class="vx-rh-steward-head">
+          ${renderBotAvatarSvg("preset-kitty", { color: "amber", size: 30, mood: "working", shadow: false })}
+          <strong>${c.autoTitle}</strong>
+          <span class="vx-rh-badge is-green">Online</span>
+        </div>
+        <div class="vx-rh-branches">
+          <div class="vx-rh-branch-row"><span class="vx-rh-branch-ref"><i data-lucide="eye"></i>Scope</span><span>${c.autoScope}</span><span class="vx-rh-badge">Active</span></div>
+          <div class="vx-rh-branch-row"><span class="vx-rh-branch-ref"><i data-lucide="file-cog"></i>Policy</span><span>${c.autoRule1}</span><span class="vx-rh-badge is-green">Verified</span></div>
+          <div class="vx-rh-branch-row"><span class="vx-rh-branch-ref"><i data-lucide="radio"></i>Webhook</span><span>${c.autoRule2}</span><span class="vx-rh-badge is-green">200 OK</span></div>
+          <div class="vx-rh-branch-row"><span class="vx-rh-branch-ref"><i data-lucide="shield-check"></i>Safety</span><span>${c.autoRule3}</span><span class="vx-rh-badge">Enforced</span></div>
+        </div>
+      </div>
+    `;
+  }
+
+  host.innerHTML = `
+    <div class="vx-rh-head">
+      <div class="vx-rh-repo">
+        <i data-lucide="git-pull-request"></i>
+        <strong>vibex-ai/vibex</strong>
+        <span class="vx-rh-badge">${c.scope}</span>
+      </div>
+      <span class="vx-rh-badge is-green">${c.cliBadge}</span>
+    </div>
+    <div class="vx-rh-tabs">
+      <button class="${repoHubTab === "prs" ? "is-active" : ""}" type="button" data-rh-tab="prs"><i data-lucide="git-pull-request"></i><span>${c.tabs.prs}</span><b>3</b></button>
+      <button class="${repoHubTab === "branches" ? "is-active" : ""}" type="button" data-rh-tab="branches"><i data-lucide="git-branch"></i><span>${c.tabs.branches}</span><b>3</b></button>
+      <button class="${repoHubTab === "automation" ? "is-active" : ""}" type="button" data-rh-tab="automation"><i data-lucide="bot"></i><span>${c.tabs.automation}</span><b>1</b></button>
+    </div>
+    <div class="vx-rh-body">${bodyHtml}</div>
+  `;
+  renderIcons();
+}
+
+desktopShowcase?.addEventListener("click", (event) => {
+  const rhTab = event.target.closest("[data-rh-tab]");
+  if (rhTab) {
+    renderRepoHubPanel(rhTab.dataset.rhTab);
+  }
+});
+
+function startRepoHubDemo() {
+  if (!desktopShowcase) return;
+  scriptStop();
+  replayStop();
+  replayGeneration += 1;
+  replay.running = false;
+  homeDemoActive = false;
+  clearDemoSessionRow();
+  resetProjectCount();
+  resetHomeComposer();
+  const shell = desktopShowcase.querySelector("[data-desktop-shell]");
+  shell?.classList.add("is-fullpage");
+  shell?.classList.remove("is-rail-collapsed");
+  setPreviewOpen(false);
+  setActivePanel("repohub");
+  syncSessionTitle(false);
+  renderRepoHubPanel("prs");
+  const gen = scriptGeneration;
+  if (prefersReducedMotion) return;
+  script.running = true;
+  (async () => {
+    const alive = () => gen === scriptGeneration;
+    await scriptSleep(4200); if (!alive()) return;
+    renderRepoHubPanel("branches");
+    await scriptSleep(3600); if (!alive()) return;
+    renderRepoHubPanel("automation");
+    await scriptSleep(4000); if (!alive()) return;
+    script.running = false;
+  })();
+}
+
 function startUsageDemo() {
   if (!desktopShowcase) return;
   scriptStop();
@@ -6899,7 +7180,7 @@ async function runPhoneControlDemo(stage, gen, c) {
 // ---------------------------------------------------------------------------
 const EXTERNAL_CONTROL_COPY = {
   en: {
-    musePrior: "dev-home Vibex Operator MCP is online (127.0.0.1:8766 · 1 workspace, 8 sessions).",
+    musePrior: "dev-home Vibex Operator MCP is online (127.0.0.1:8766 · 168 unified tools · 1 workspace, 8 sessions).",
     userPrompt: "Ask Vibex on dev-home to fix the flaky worktree merge test, approve the test command if needed, and report back.",
     sessionTitle: "Fix flaky worktree merge test",
     desktopPrompt: "Fix the flaky worktree merge test and verify with cargo test -p vibex-core worktree.",
@@ -6943,7 +7224,7 @@ const EXTERNAL_CONTROL_COPY = {
     attribution: "Agent account · claude-sonnet-4.5",
   },
   zh: {
-    musePrior: "dev-home 的 Vibex Operator MCP 已在线（127.0.0.1:8766 · 1 个工作区，8 个会话）。",
+    musePrior: "dev-home 的 Vibex Operator MCP 已在线（127.0.0.1:8766 · 168 个统一工具 · 1 个工作区，8 个会话）。",
     userPrompt: "让 dev-home 上的 Vibex 修复 worktree 合并测试的偶发失败，有测试审批直接帮我通过，做完把结果告诉我。",
     sessionTitle: "修复 worktree 合并测试的偶发失败",
     desktopPrompt: "修复 worktree 合并测试的偶发失败，并运行 cargo test -p vibex-core worktree 验证。",
@@ -7373,6 +7654,7 @@ const ROTATE_FALLBACK_INTERVAL = 8000;
 const VIEW_DURATIONS = {
   agent: 28000,
   files: 26000,
+  repohub: 15000,
   management: 28000,
   usage: 16000,
   phone: 24000,
@@ -7748,9 +8030,10 @@ window.setInterval(updatePhoneClock, 30_000);
 // the pane, and the rail's thumb carries a per-frame progress fill that
 // auto-advances when a scene's demo completes.
 // ---------------------------------------------------------------------------
-const MOBILE_VIEWS = ["agent", "sessions", "approvals", "pairing"];
+const MOBILE_VIEWS = ["agent", "bot", "sessions", "approvals", "pairing"];
 const MOBILE_VIEW_DURATIONS = {
   agent: 23000,
+  bot: 13000,
   sessions: 12000,
   approvals: 12000,
   pairing: 13000,
@@ -8655,6 +8938,46 @@ function bindMobilePairSheet() {
   });
 }
 
+function renderMobileBotPane() {
+  const head = document.querySelector("[data-phone-bot-head]");
+  const body = document.querySelector("[data-phone-bot-body]");
+  const hint = document.querySelector("[data-phone-bot-hint]");
+  const isZh = currentLanguage === "zh";
+  if (hint) hint.textContent = isZh ? "给圆宝发消息，或 /btw 分叉话题…" : "Message Mochi or /btw to fork…";
+  if (head) {
+    head.innerHTML = `
+      <div class="iphone-bot-toprow">
+        <span class="iphone-nav-circle" aria-hidden="true"><i data-lucide="menu"></i></span>
+        <div class="iphone-bot-center">
+          ${renderBotAvatarSvg("preset-orb", { color: "coral", size: 46, mood: "active", shadow: false })}
+          <span class="iphone-bot-pill"><i></i>${isZh ? "圆宝 · 完整 Bot 模式" : "Mochi · Full Bot Mode"}</span>
+        </div>
+        <span class="iphone-nav-circle" aria-hidden="true"><i data-lucide="users"></i></span>
+      </div>
+    `;
+  }
+  if (body) {
+    body.innerHTML = `
+      <div class="iphone-bot-favs">
+        <div class="iphone-bot-fav">${renderBotAvatarSvg("preset-orb", { color: "coral", size: 34, shadow: false })}<span>${isZh ? "圆宝" : "Mochi"}</span></div>
+        <div class="iphone-bot-fav">${renderBotAvatarSvg("preset-kitty", { color: "amber", size: 34, shadow: false })}<span>${isZh ? "橘子" : "Milo"}</span></div>
+        <div class="iphone-bot-fav">${renderBotAvatarSvg("preset-clover", { color: "emerald", size: 34, mood: "working", shadow: false })}<span>${isZh ? "四叶" : "Clover"}</span></div>
+      </div>
+      <div class="bs-bubble is-user">${isZh ? "同步一下 v0.2.0 夜间构建状态和群聊室进展。" : "Sync the v0.2.0 nightly status and War Room progress."}</div>
+      <div class="bs-bubble is-bot">${isZh ? "全部平台构建已全绿，四叶在 build-linux 上跑完了 412 项远端测试。这是实时 Agent Canvas：" : "All platform builds are green and Clover passed 412 tests on build-linux. Here is your inline Agent Canvas:"}</div>
+      <div class="iphone-bot-canvas">
+        <div class="iphone-bot-canvas-head"><span>${isZh ? "Agent Canvas · 发布就绪" : "Agent Canvas · Release"}</span><span>v0.2.0</span></div>
+        <div class="iphone-bot-canvas-kpis">
+          <div><small>${isZh ? "通过率" : "Pass"}</small><strong>99.6%</strong></div>
+          <div><small>${isZh ? "内置 Agent" : "Agents"}</small><strong>59</strong></div>
+          <div><small>${isZh ? "阻塞项" : "Blockers"}</small><strong>0</strong></div>
+        </div>
+      </div>
+    `;
+  }
+  renderIcons();
+}
+
 function startMobileDemo(viewKey) {
   mobileStop();
   const alive = mobileAlive();
@@ -8663,6 +8986,7 @@ function startMobileDemo(viewKey) {
     // Settled end states, no timers.
     mobileScript.running = false;
     if (viewKey === "agent") renderMobileAgentSettled();
+    else if (viewKey === "bot") renderMobileBotPane();
     else if (viewKey === "sessions") renderMobileSessionsSettled();
     else if (viewKey === "approvals") renderMobileApprovalsIdle();
     else if (viewKey === "pairing") renderMobilePairingSettled();
@@ -8670,6 +8994,10 @@ function startMobileDemo(viewKey) {
   }
   (async () => {
     if (viewKey === "agent") await runMobileAgentDemo(alive);
+    else if (viewKey === "bot") {
+      renderMobileBotPane();
+      await mobileSleep(9500);
+    }
     else if (viewKey === "sessions") await runMobileSessionsDemo(alive);
     else if (viewKey === "approvals") await runMobileApprovalsDemo(alive);
     else if (viewKey === "pairing") await runMobilePairingDemo(alive);
@@ -8945,6 +9273,12 @@ languageSwitchers.forEach((switcher) => {
 document.addEventListener("click", closeLanguageMenus);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeLanguageMenus();
+});
+
+botShowcase = initBotShowcase({
+  getLanguage: () => currentLanguage,
+  renderIcons,
+  prefersReducedMotion,
 });
 
 applyLanguage(currentLanguage, { persist: false });

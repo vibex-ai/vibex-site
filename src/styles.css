@@ -9871,12 +9871,15 @@ h3 {
   font-size: 19px;
 }
 
-.bento-card:nth-child(2) .bento-head svg {
+.bento-card:nth-child(3n + 1) .bento-head svg {
+  color: var(--green);
+}
+
+.bento-card:nth-child(3n + 2) .bento-head svg {
   color: var(--coral);
 }
 
-.bento-card:nth-child(4) .bento-head svg,
-.bento-card:nth-child(5) .bento-head svg {
+.bento-card:nth-child(3n) .bento-head svg {
   color: var(--blue);
 }
 
@@ -13868,19 +13871,20 @@ h3 {
   }
 
   .desktop-showcase-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
     width: 100%;
-    gap: 0;
-    overflow: visible;
+    gap: 10px;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
   }
 
   .desktop-showcase-tab {
-    min-width: 0;
+    flex: 0 0 auto;
     justify-content: center;
     gap: 6px;
-    padding-inline: 4px;
-    font-size: 11.5px;
+    padding-inline: 8px;
+    font-size: 12px;
   }
 
   .desktop-showcase-tab span {

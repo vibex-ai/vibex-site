@@ -95,6 +95,7 @@ const BOT_COPY = {
       topicRelease: "Release notes",
       managedPill: "1 managed session",
       saygoBtn: "Start SayGo",
+      newTopicBtn: "New topic",
       m1User: "Audit the Remote v2 binary frame PR and open an isolated worktree if any transport test flakes.",
       m1Bot: "Reviewed PR #415 with @Milo — binary relay frames trim payload overhead by 58%. `relay_ack_window` flaked once on arm64, so I spun up an isolated worktree to fix and verify it.",
       m1Btw: "Forked via /btw · context preserved",
@@ -186,7 +187,9 @@ const BOT_COPY = {
       b1: "Rendered an interactive readiness canvas on Bot Live Stage. Switch tabs on the right for Browser, Computer, or Android Phone—zero IDE clutter.",
       u2: "Keep the GitHub Actions tab and virtual Android screen ready for final sign-off.",
       b2: "All four Live Stage modalities are attached. Click any tab on the right to inspect or take over.",
-      tabs: { canvas: "Agent Canvas", browser: "Browser", computer: "Computer", phone: "Phone" },
+      tabs: { canvas: "Canvas", browser: "Browser", computer: "Computer", phone: "Phone" },
+      popOut: "Pop out",
+      releasePhone: "Release phone",
       canvasTitle: "v0.2.0 Release Readiness",
       canvasSub: "Sandboxed HTML Canvas · Live runtime projection",
       kpis: ["Test pass rate", "Relay p95", "Built-in Agents", "Blockers"],
@@ -228,7 +231,7 @@ const BOT_COPY = {
       states: { idle: "Idle", thinking: "Thinking", working: "Working", waiting: "Waiting", done: "Done" },
       stageTip: "Click any Bot to center · drag centered Bot to orbit 3D · click again to pet",
       namePlaceholder: "Name your companion",
-      prefs: ["Claude Code · claude-sonnet-4.5", "Warm & Detailed", "Standard", "All Projects"],
+      prefs: ["Claude Code · claude-sonnet-4.5", "Warm & Detailed", "Standard", "Code Worker · On", "Projects · All"],
       adoptPrefix: "Adopt",
       adopted: "Adopted & ready!",
     },
@@ -277,6 +280,7 @@ const BOT_COPY = {
       topicRelease: "发布说明梳理",
       managedPill: "1 个托管会话",
       saygoBtn: "开启 SayGo",
+      newTopicBtn: "新话题",
       m1User: "审一下 Remote v2 二进制帧压缩的 PR，如果远端传输测试有抖动就开独立 worktree 修掉。",
       m1Bot: "已和 @橘子 联审 PR #415，二进制中继帧可将载荷开销压缩 58%。`relay_ack_window` 在 arm64 出现一次超时，已拉起隔离 worktree 修复并复跑。",
       m1Btw: "通过 /btw 分叉旁路 · 保留完整上下文",
@@ -368,7 +372,9 @@ const BOT_COPY = {
       b1: "已在右侧 Bot Live Stage 渲染交互式发布看板。点击顶部标签即可切换内嵌浏览器、电脑操作或 Android 手机控制——零 IDE 干扰。",
       u2: "把 GitHub Actions 页面和手机虚拟副屏也挂在舞台上，方便终审。",
       b2: "四合一舞台全部就绪，点击右侧标签即可随时查看或人工接管。",
-      tabs: { canvas: "Agent Canvas", browser: "浏览器", computer: "电脑操作", phone: "手机控制" },
+      tabs: { canvas: "画布", browser: "浏览器", computer: "电脑", phone: "手机" },
+      popOut: "弹出浮窗",
+      releasePhone: "释放手机",
       canvasTitle: "v0.2.0 发布就绪度",
       canvasSub: "沙盒 HTML 画布 · 实时运行时投影",
       kpis: ["测试通过率", "Relay P95", "内置 Agent", "阻塞项"],
@@ -410,7 +416,7 @@ const BOT_COPY = {
       states: { idle: "待机", thinking: "思考中", working: "工作中", waiting: "等待中", done: "完成" },
       stageTip: "点击任意 Bot 弹入居中 · 按住拖拽 3D 旋转 · 再次点击摸头互动",
       namePlaceholder: "给它起个名字",
-      prefs: ["Claude Code · claude-sonnet-4.5", "温暖详尽", "标准工程", "全部项目"],
+      prefs: ["Claude Code · claude-sonnet-4.5", "温暖详尽", "标准工程", "编码 Worker · 开", "授权项目 · 全部"],
       adoptPrefix: "领养",
       adopted: "已领养就绪！",
     },
@@ -686,8 +692,8 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
           ${bots
             .map(
               (b) => `
-            <button class="bs-fav-tile${!activeRoom && b.id === activeBot.id ? " is-selected" : ""}" type="button" data-bs-bot="${b.id}">
-              ${botAvatarSlot(b.preset, { color: b.color, size: 40, state: b.state, mood: b.mood, depth: 6 })}
+            <button class="bs-fav-tile${!activeRoom && b.id === activeBot.id ? " is-selected" : ""}" type="button" data-bs-bot="${b.id}" style="--fav-tint:${getPalette(b.color).softTint}">
+              ${botAvatarSlot(b.preset, { color: b.color, size: 46, state: b.state, mood: b.mood, depth: 6 })}
               <span>${b.name}</span>
             </button>
           `,
@@ -845,9 +851,13 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
                 <i data-lucide="layers"></i>
                 <span>${c.managedPill}</span>
               </button>
-              <button class="bs-float-pill is-saygo" type="button" data-bs-jump="saygo">
-                <i data-lucide="radio"></i>
+              <button class="bs-float-pill" type="button" data-bs-jump="saygo">
+                <i data-lucide="mic"></i>
                 <span>${c.saygoBtn}</span>
+              </button>
+              <button class="bs-float-pill" type="button" data-bs-topic="btw">
+                <i data-lucide="plus"></i>
+                <span>${c.newTopicBtn}</span>
               </button>
               <button class="bs-float-icon${state.wsInspectorOpen ? " is-active" : ""}" type="button" data-bs-toggle-insp aria-label="Inspector">
                 <i data-lucide="panel-right"></i>
@@ -874,8 +884,9 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
               <div class="bs-composer">
                 <span class="bs-composer-plus"><i data-lucide="plus"></i></span>
                 <span class="bs-composer-hint">${c.composerHint}</span>
+                <span class="bs-composer-rt"><i data-lucide="sparkles"></i><span>Claude Code</span></span>
                 <span class="bs-composer-mic"><i data-lucide="mic"></i></span>
-                <span class="bs-composer-send" style="background:${activePal.color}"><i data-lucide="arrow-up"></i></span>
+                <span class="bs-composer-send"><i data-lucide="arrow-up"></i></span>
               </div>
             </div>
           </div>
@@ -885,7 +896,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
               ? `
             <aside class="bs-inspector">
               <div class="bs-insp-top">
-                <button class="bs-insp-icon" type="button" aria-label="Pin"><i data-lucide="pin"></i></button>
+                <button class="bs-insp-icon is-fav" type="button" aria-label="Favorite"><i data-lucide="star"></i></button>
                 <button class="bs-insp-icon" type="button" data-bs-toggle-insp aria-label="Close"><i data-lucide="x"></i></button>
               </div>
               <div class="bs-insp-hero">
@@ -958,7 +969,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
       companionHtml = `
         <button class="sg-dock-tab" type="button" data-sg-stage="s2" title="Expand SayGo">
           <span class="sg-dock-dot"></span>
-          ${botAvatarSlot("preset-orb", { color: "coral", size: 34, state: "idle", mood: "happy", depth: 6 })}
+          ${botAvatarSlot("preset-orb", { color: "coral", size: 32, state: "idle", mood: "happy", depth: 6 })}
           <span class="sg-dock-bar"></span>
         </button>
       `;
@@ -1259,8 +1270,17 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
                   .join("")}
               </div>
               <div class="ls-stage-chrome">
-                <span><i data-lucide="maximize-2"></i></span>
-                <span><i data-lucide="x"></i></span>
+                ${
+                  mod === "browser"
+                    ? `<button class="ls-chrome-btn" type="button" aria-label="New tab"><i data-lucide="plus"></i></button>`
+                    : mod === "computer"
+                      ? `<button class="ls-stop-btn" type="button"><i data-lucide="square"></i><span>${c.compStop}</span></button><button class="ls-chrome-text" type="button">${c.popOut}</button>`
+                      : mod === "phone"
+                        ? `<button class="ls-chrome-text" type="button">${c.releasePhone}</button><button class="ls-chrome-text" type="button">${c.popOut}</button>`
+                        : ""
+                }
+                <span class="ls-chrome-btn"><i data-lucide="maximize-2"></i></span>
+                <span class="ls-chrome-btn"><i data-lucide="x"></i></span>
               </div>
             </header>
             <div class="ls-stage-body">${stageRightBody}</div>
@@ -1444,22 +1464,23 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
             <div class="st-color-row">
               ${ALL_PALETTE_IDS.map((cid) => {
                 const p = BOT_PALETTES[cid];
-                return `<button class="st-color-dot${cid === state.studioColor ? " is-selected" : ""}" type="button" data-st-color="${cid}" title="${isZh ? p.labelZh : p.labelEn}" style="background:${p.color}"></button>`;
+                return `<button class="st-color-dot${cid === state.studioColor ? " is-selected" : ""}${cid === "monochrome" ? " is-mono" : ""}" type="button" data-st-color="${cid}" title="${isZh ? p.labelZh : p.labelEn}"><i style="background:${p.color}"></i></button>`;
               }).join("")}
+              <button class="st-color-dot st-color-wheel" type="button" data-st-color="plum" title="Custom color"><i></i></button>
             </div>
 
             <div class="st-pref-bar">
               ${c.prefs
                 .map(
                   (label, i) => `
-                <span class="st-quiet-chip"><i data-lucide="${i === 0 ? "sparkles" : i === 1 ? "message-circle" : i === 2 ? "shield-check" : "folder"}"></i><span>${label}</span></span>
+                <span class="st-quiet-chip">${i === 3 ? `<i class="st-chip-dot" style="background:${activePal.color}"></i>` : `<i data-lucide="${i === 0 ? "sparkles" : i === 1 ? "message-circle" : i === 2 ? "shield-check" : "folder"}"></i>`}<span>${label}</span></span>
               `,
                 )
                 .join("")}
             </div>
 
-            <button class="st-adopt-cta${state.studioAdopted ? " is-adopted" : ""}" type="button" data-st-adopt style="--st-cta-glow:${activePal.glow}">
-              <i data-lucide="${state.studioAdopted ? "circle-check" : "sparkles"}"></i>
+            <button class="st-adopt-cta${state.studioAdopted ? " is-adopted" : ""}" type="button" data-st-adopt>
+              ${state.studioAdopted ? `<i data-lucide="circle-check"></i>` : `<span class="st-adopt-dot" style="background:${activePal.color}"></span>`}
               <span>${state.studioAdopted ? c.adopted : `${c.adoptPrefix} ${displayName}`}</span>
             </button>
           </div>

@@ -105,9 +105,11 @@ import {
   Smartphone,
   Square,
   Sparkles,
+  Star,
   Settings2,
   SquareTerminal,
   SunMedium,
+  Tag,
   Trash2,
   TriangleAlert,
   Undo2,
@@ -3184,8 +3186,10 @@ function renderIcons() {
     Smartphone,
     Square,
     Sparkles,
+    Star,
     Settings2,
     SquareTerminal,
+    Tag,
     Trash2,
     SunMedium,
     TriangleAlert,
@@ -6376,11 +6380,11 @@ const REPOHUB_COPY = {
     graphTitle: "Commit topology · Local Git",
     graphHint: "gh CLI · Authenticated",
     commits: [
-      { lane: 0, color: "#34d399", ref: "main", msg: "chore(release): prepare v0.2.0 manifest & notes", sha: "8f42c1a", time: "22m ago" },
-      { lane: 1, color: "#f97316", ref: "feat/bot-saygo", msg: "feat(bot): animated 3-card translucent subtitles", sha: "4d91e0b", time: "2h ago" },
-      { lane: 1, color: "#f97316", ref: "", msg: "feat(speech): SenseVoice Small + Silero VAD offline pipeline", sha: "2b80f7c", time: "4h ago" },
-      { lane: 2, color: "#38bdf8", ref: "feat/project-port", msg: "feat(port): resumable chunks & remote wipe receipts", sha: "9c17a4e", time: "6h ago" },
-      { lane: 0, color: "#34d399", ref: "origin/main", msg: "perf(remote): binary relay framing & deflate negotiation", sha: "1e65d90", time: "Yesterday" },
+      { lane: 0, color: "#00c950", ref: "main", msg: "chore(release): prepare v0.2.0 manifest & notes", sha: "8f42c1a", time: "22m ago" },
+      { lane: 1, color: "#4ca5ff", ref: "feat/bot-saygo", msg: "feat(bot): animated 3-card translucent subtitles", sha: "4d91e0b", time: "2h ago" },
+      { lane: 1, color: "#4ca5ff", ref: "", msg: "feat(speech): SenseVoice Small + Silero VAD offline pipeline", sha: "2b80f7c", time: "4h ago" },
+      { lane: 2, color: "#ff951c", ref: "feat/project-port", msg: "feat(port): resumable chunks & remote wipe receipts", sha: "9c17a4e", time: "6h ago" },
+      { lane: 0, color: "#00c950", ref: "origin/main", msg: "perf(remote): binary relay framing & deflate negotiation", sha: "1e65d90", time: "Yesterday" },
     ],
     autoTitle: "Repo Steward Console",
     autoSub: "Autonomous watcher bound to Milo · Balanced preset",
@@ -6470,11 +6474,11 @@ const REPOHUB_COPY = {
     graphTitle: "提交拓扑图 · 本地 Git",
     graphHint: "gh CLI · 已复用本机登录",
     commits: [
-      { lane: 0, color: "#34d399", ref: "main", msg: "chore(release): 准备 v0.2.0 发布清单与说明", sha: "8f42c1a", time: "22 分钟前" },
-      { lane: 1, color: "#f97316", ref: "feat/bot-saygo", msg: "feat(bot): 3 层半透明深度渐变悬浮字幕", sha: "4d91e0b", time: "2 小时前" },
-      { lane: 1, color: "#f97316", ref: "", msg: "feat(speech): SenseVoice Small + Silero VAD 离线管线", sha: "2b80f7c", time: "4 小时前" },
-      { lane: 2, color: "#38bdf8", ref: "feat/project-port", msg: "feat(port): 断点续传分片与远端擦除回执", sha: "9c17a4e", time: "6 小时前" },
-      { lane: 0, color: "#34d399", ref: "origin/main", msg: "perf(remote): 二进制中继帧与压缩协商", sha: "1e65d90", time: "昨天" },
+      { lane: 0, color: "#00c950", ref: "main", msg: "chore(release): 准备 v0.2.0 发布清单与说明", sha: "8f42c1a", time: "22 分钟前" },
+      { lane: 1, color: "#4ca5ff", ref: "feat/bot-saygo", msg: "feat(bot): 3 层半透明深度渐变悬浮字幕", sha: "4d91e0b", time: "2 小时前" },
+      { lane: 1, color: "#4ca5ff", ref: "", msg: "feat(speech): SenseVoice Small + Silero VAD 离线管线", sha: "2b80f7c", time: "4 小时前" },
+      { lane: 2, color: "#ff951c", ref: "feat/project-port", msg: "feat(port): 断点续传分片与远端擦除回执", sha: "9c17a4e", time: "6 小时前" },
+      { lane: 0, color: "#00c950", ref: "origin/main", msg: "perf(remote): 二进制中继帧与压缩协商", sha: "1e65d90", time: "昨天" },
     ],
     autoTitle: "Repo Steward 控制台",
     autoSub: "绑定橘子自动值守 · Balanced 平衡预设",
@@ -6505,14 +6509,14 @@ let repoHubPrIndex = 0;
 function renderRepoHubCommitGraphSvg(commit, idx, total) {
   const x = [16, 38, 60];
   const cx = x[commit.lane] ?? 16;
-  const topLine = idx > 0 ? `<line x1="16" y1="0" x2="16" y2="44" stroke="#34d399" stroke-opacity="0.45" stroke-width="2" />` : `<line x1="16" y1="22" x2="16" y2="44" stroke="#34d399" stroke-opacity="0.45" stroke-width="2" />`;
+  const topLine = idx > 0 ? `<line x1="16" y1="0" x2="16" y2="44" stroke="#00c950" stroke-opacity="0.45" stroke-width="2" />` : `<line x1="16" y1="22" x2="16" y2="44" stroke="#00c950" stroke-opacity="0.45" stroke-width="2" />`;
   let extra = "";
   if (idx === 1) {
-    extra = `<path d="M 16 0 C 16 14 38 10 38 22 L 38 44" fill="none" stroke="#f97316" stroke-width="2" />`;
+    extra = `<path d="M 16 0 C 16 14 38 10 38 22 L 38 44" fill="none" stroke="#4ca5ff" stroke-width="2" />`;
   } else if (idx === 2) {
-    extra = `<path d="M 38 0 L 38 22 C 38 34 16 32 16 44" fill="none" stroke="#f97316" stroke-width="2" />`;
+    extra = `<path d="M 38 0 L 38 22 C 38 34 16 32 16 44" fill="none" stroke="#4ca5ff" stroke-width="2" />`;
   } else if (idx === 3) {
-    extra = `<path d="M 16 0 C 16 12 60 12 60 22 C 60 32 16 32 16 44" fill="none" stroke="#38bdf8" stroke-width="2" />`;
+    extra = `<path d="M 16 0 C 16 12 60 12 60 22 C 60 32 16 32 16 44" fill="none" stroke="#ff951c" stroke-width="2" />`;
   } else if (idx === total - 1) {
     extra = "";
   }
@@ -6520,7 +6524,7 @@ function renderRepoHubCommitGraphSvg(commit, idx, total) {
     <svg width="76" height="44" viewBox="0 0 76 44" aria-hidden="true">
       ${topLine}
       ${extra}
-      <circle cx="${cx}" cy="22" r="5" fill="${commit.color}" stroke="var(--vx-card)" stroke-width="2" />
+      <circle cx="${cx}" cy="22" r="4.5" fill="${commit.color}" stroke="var(--vx-card)" stroke-width="2" />
     </svg>
   `;
 }
@@ -6681,13 +6685,13 @@ function renderRepoHubPanel(tabKey = repoHubTab) {
         <i data-lucide="chevron-down"></i>
       </div>
       <div class="vx-rh-pill-strip" role="tablist">
-        <button class="${repoHubTab === "prs" ? "is-active" : ""}" type="button" data-rh-tab="prs"><span>${c.tabs.prs}</span><b>3</b></button>
-        <button type="button" data-rh-tab="prs"><span>${c.tabs.issues}</span><b>12</b></button>
-        <button type="button" data-rh-tab="branches"><span>${c.tabs.ci}</span></button>
-        <button type="button" data-rh-tab="branches"><span>${c.tabs.releases}</span></button>
-        <button type="button" data-rh-tab="prs"><span>${c.tabs.projects}</span></button>
-        <button class="${repoHubTab === "branches" ? "is-active" : ""}" type="button" data-rh-tab="branches"><span>${c.tabs.branches}</span></button>
-        <button class="${repoHubTab === "automation" ? "is-active" : ""}" type="button" data-rh-tab="automation"><span>${c.tabs.automation}</span></button>
+        <button class="${repoHubTab === "prs" ? "is-active" : ""}" type="button" data-rh-tab="prs"><i data-lucide="git-pull-request"></i><span>${c.tabs.prs}</span><b>3</b></button>
+        <button type="button" data-rh-tab="prs"><i data-lucide="circle-dot"></i><span>${c.tabs.issues}</span><b>12</b></button>
+        <button type="button" data-rh-tab="branches"><i data-lucide="play"></i><span>${c.tabs.ci}</span></button>
+        <button type="button" data-rh-tab="branches"><i data-lucide="tag"></i><span>${c.tabs.releases}</span></button>
+        <button type="button" data-rh-tab="prs"><i data-lucide="layout-dashboard"></i><span>${c.tabs.projects}</span></button>
+        <button class="${repoHubTab === "branches" ? "is-active" : ""}" type="button" data-rh-tab="branches"><i data-lucide="git-branch"></i><span>${c.tabs.branches}</span></button>
+        <button class="${repoHubTab === "automation" ? "is-active" : ""}" type="button" data-rh-tab="automation"><i data-lucide="bot"></i><span>${c.tabs.automation}</span></button>
       </div>
       <div class="vx-rh-right-tools">
         <button class="vx-rh-steward-pill" type="button" data-rh-tab="automation">

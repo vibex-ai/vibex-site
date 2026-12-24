@@ -775,6 +775,25 @@ h3 {
   border-radius: 12px;
   background: #09090b;
   box-shadow: 0 56px 110px -44px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.035);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.desktop-showcase-viewport.is-dual-active {
+  overflow: visible;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.desktop-showcase-viewport.is-dual-active .desktop-app {
+  background: transparent;
+  overflow: visible;
+}
+
+.desktop-showcase-viewport.is-dual-active .desktop-app > .vx-titlebar,
+.desktop-showcase-viewport.is-dual-active .desktop-app > .vx-body {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .desktop-showcase-canvas {
@@ -14088,12 +14107,9 @@ h3 {
   z-index: 30;
   display: grid;
   align-items: stretch;
-  gap: 18px;
-  padding: 16px 20px;
-  background:
-    radial-gradient(circle at 22% 14%, rgba(255, 255, 255, 0.035), transparent 52%),
-    radial-gradient(circle at 84% 84%, rgba(59, 130, 246, 0.06), transparent 48%),
-    #070709;
+  gap: 24px;
+  padding: 0;
+  background: transparent;
 }
 
 .vx-dual-stage[hidden] {
@@ -14101,11 +14117,11 @@ h3 {
 }
 
 .vx-dual-stage.is-phone {
-  grid-template-columns: minmax(0, 1fr) 344px;
+  grid-template-columns: minmax(0, 1fr) 348px;
 }
 
 .vx-dual-stage.is-external {
-  grid-template-columns: 344px minmax(0, 1fr);
+  grid-template-columns: 348px minmax(0, 1fr);
 }
 
 .vx-stage-desktop {
@@ -14115,10 +14131,10 @@ h3 {
   height: 100%;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--vx-border);
+  border: 1px solid #30352f;
   border-radius: 12px;
   background: var(--vx-bg);
-  box-shadow: 0 26px 64px -26px rgba(0, 0, 0, 0.88);
+  box-shadow: 0 42px 92px -34px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.035);
 }
 
 .vx-stage-desktop .vx-titlebar-side {
@@ -15316,14 +15332,12 @@ h3 {
 
 /* Light-mode sweep parity for dual-device stages */
 .desktop-app.is-light .vx-dual-stage {
-  background:
-    radial-gradient(circle at 22% 14%, rgba(0, 0, 0, 0.025), transparent 52%),
-    radial-gradient(circle at 84% 84%, rgba(59, 130, 246, 0.05), transparent 48%),
-    #eceef1;
+  background: transparent;
 }
 
 .desktop-app.is-light .vx-stage-desktop {
-  box-shadow: 0 22px 50px -24px rgba(15, 23, 42, 0.24);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 28px 64px -26px rgba(15, 23, 42, 0.24);
 }
 
 .desktop-app.is-light .vx-stage-bezel {

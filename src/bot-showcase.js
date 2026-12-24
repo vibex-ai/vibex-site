@@ -117,37 +117,72 @@ const BOT_COPY = {
       predictHint: "Looks great, let's get to work",
       runtimePill: "Agent Account/Gemini Helium",
       effortLow: "Low",
-      quick: { pause: "Pause", topic: "New topic", soul: "SOUL", export: "Export" },
+      quick: { pause: "Pause", topic: "New chat", soul: "SOUL", export: "Export" },
       inspTabs: { activity: "Activity", library: "Library", access: "Access" },
-      needsYou: "Needs you",
-      needsYouText: "PR #415 · Approve CI rerun on linux-arm64",
-      approve: "Approve",
-      approved: "Approved",
-      openPr: "Open PR",
-      followUps: "Follow-ups",
-      followUp1: "Verify v0.2.0 SHA-256 release manifest",
-      watches: "Pending watches",
-      watch1: "PR #418 · Waiting for macOS universal artifact",
-      memory: "Persistent Memory · DREAM",
-      mem1: "Prefers conventional commits with English subjects and narrow verification gates.",
-      mem2: "Keeps Remote v2 relay compatibility backward-safe for v0.1.17 clients.",
-      routines: "Scheduled Routines",
-      rt1: "Morning release digest · 09:00 · Main",
-      rt2: "PR flake patrol · Every 2h · CI triage",
-      runtimeHead: "Independent Runtime",
-      worktreeHead: "Managed Worktrees",
-      capsHead: "Capabilities & Safety",
-      cap1: "Browser & Agent Canvas · Allowed",
-      cap2: "Computer Use & SayGo · Confirm risky actions",
-      cap3: "Repo Steward · Auto-approve forbidden",
-      statusActive: "Active",
-      statusNeedsYou: "1 need you",
-      statusWorking: "Working",
-      kipRole: "Adaptive 3D Companion",
-      nimbusRole: "Calm Research Partner",
-      kittyRole: "Sharp-Eyed Reviewer",
-      novaRole: "Creative Spark",
-      mochiRole: "Phone & Daily Assistant",
+      welcomeGreet: "Hi! I'm {name}, glad to officially join your companion lineup~",
+      welcomeBody: "No repository bound yet—just let me know whenever you're ready. Whether breaking down specs, delegating code tasks, or keeping track of daily chores, I've got you covered. Where should we start today?",
+      welcomeChips: [
+        "Inspect my current workspace & projects",
+        "Set up a daily morning briefing routine",
+        "Remember my working preferences first",
+        "Chat about what you can take off my plate",
+      ],
+      actEmptyTitle: "No pending items right now",
+      actEmptyDesc: "Tasks, background engineering runs, and scheduled patrols assigned in chat will appear live here.",
+      actAutoHead: "Automation & Watches",
+      actPatrol: "Proactive Patrol",
+      actTopicsHead: "Topics",
+      actTopicMeta: "Yesterday 15:00 · 1 message",
+      actTodayHead: "Today's Progress (24H)",
+      actRefresh: "Refresh",
+      actDelivered: "0 delivered",
+      actBlockers: "0 blockers",
+      libMemTitle: "Long-term Memory",
+      libMemStats: "1 / 200 entries · 9 B",
+      libMemForget: "Forget by keyword",
+      libMemOrganize: "Distill history",
+      libSoulTitle: "Personality & Rules",
+      libSoulDesc: "Define tone, behavioral boundaries, and collaboration rules",
+      libNotesHead: "Topic Notes",
+      libNotesDesc: "Capture long-term project or domain references consulted automatically in chat.",
+      libFilesHead: "Workspace Files",
+      accSaygoSub: "Voice & pointer co-pilot for this desktop",
+      accSaygoStart: "Start SayGo",
+      accSaygoCfg: "Configure",
+      accSaygoModes: ["Guide only", "CoOp", "Demonstrate"],
+      accProjHead: "Accessible Projects",
+      accProjMore: "Manage 6 more projects",
+      accRemoteHead: "Remote Device Access",
+      accManage: "Manage",
+      accUnauth: "Not granted",
+      accHandoff: "Handoff Workspaces",
+      accCollab: "Collaborate with Bots",
+      accCollabList: "Mochi · Kip",
+      setTitle: "Settings",
+      setSec1: "Engine & Identity",
+      setModel: "Agent & Model",
+      setModelVal: "Agent Account/Gemini H...",
+      setLook: "Avatar & Behavior",
+      setLookVal: "Warm Detailed · Standard",
+      setTag: "Tags & Groups",
+      setTagVal: "Engineering",
+      setEnabled: "Enabled",
+      setSec2: "Automation & Memory",
+      setPatrol: "Proactive Patrol & Routines",
+      setMemOrg: "Memory Distillation & SOUL",
+      setSec3: "SayGo & Runtime",
+      setSaygoEnv: "SayGo & Local Environment",
+      setFollowDef: "Follow default",
+      setRemoteVal: "2 devices",
+      setExport: "Export backup",
+      setCopyPath: "Copy workspace path",
+      setDelete: "Delete Bot",
+      statusActive: "Online",
+      kipRole: "Curious & sharp-eyed companion who catches edge cases and keeps quality tight.",
+      nimbusRole: "Calm, clear-headed thinker who distills messy context into structured plans.",
+      kittyRole: "Curious & sharp-eyed reviewer who spots edge cases and safeguards quality.",
+      novaRole: "Bright creative spark for brainstorming and breaking through blocks.",
+      mochiRole: "Warm everyday companion connected to your phone and daily workflows.",
       kipSub: "Switched to Bumblebee amber (v4)…",
       nimbusSub: "Hi, I'm Nimbus—ready to help organize…",
       kittySub: "Hi, I'm Kitty—glad to join your lineup…",
@@ -322,37 +357,72 @@ const BOT_COPY = {
       predictHint: "就用这个吧，我们开始干活",
       runtimePill: "Agent 账户/Gemini Helium",
       effortLow: "Low",
-      quick: { pause: "暂停", topic: "新话题", soul: "灵魂档案", export: "导出" },
+      quick: { pause: "暂停", topic: "新对话", soul: "SOUL", export: "导出" },
       inspTabs: { activity: "动态", library: "知识库", access: "设备与权限" },
-      needsYou: "待确认",
-      needsYouText: "PR #415 · 确认重跑 linux-arm64 CI",
-      approve: "批准",
-      approved: "已批准",
-      openPr: "打开 PR",
-      followUps: "跟进事项",
-      followUp1: "夜间构建完成后核验 v0.2.0 SHA-256 清单",
-      watches: "待处理监听",
-      watch1: "PR #418 · 等待 macOS 通用包产物就绪",
-      memory: "持久记忆 · DREAM 蒸馏",
-      mem1: "偏好英文 conventional commit 格式，提交前运行最小相关验证门禁。",
-      mem2: "保持 Remote v2 与 v0.1.17 旧客户端双向兼容与安全降级。",
-      routines: "定时例程",
-      rt1: "每日发布早报 · 09:00 · 主话题",
-      rt2: "CI 抖动巡检 · 每 2 小时 · CI 分诊",
-      runtimeHead: "独立运行配置",
-      worktreeHead: "托管 Worktree",
-      capsHead: "能力与安全边界",
-      cap1: "内嵌浏览器与 Agent Canvas · 已允许",
-      cap2: "电脑操作与 SayGo · 高风险动作需确认",
-      cap3: "Repo Steward · 严禁自动批准或合并 PR",
+      welcomeGreet: "嗨！我是 {name}，很高兴正式加入你的搭档阵容~",
+      welcomeBody: "现在还没有绑定项目仓库，等你需要时跟我说一声，不管是拆解需求、安排代码任务给后台搭档、还是盯着进度和日常琐事，我都可以帮你打理得井井有条。今天想先从哪件事开始呀？",
+      welcomeChips: [
+        "看看我当前的工作区和项目",
+        "帮我建一个每天早上的简报任务",
+        "先记一下我的工作偏好",
+        "聊聊你能帮我分担哪些事",
+      ],
+      actEmptyTitle: "当前暂无待处理事项",
+      actEmptyDesc: "在对话中安排任务、后台开发或定时巡检后，实时动态会显示在这里。",
+      actAutoHead: "自动化与监听",
+      actPatrol: "主动巡检",
+      actTopicsHead: "话题列表",
+      actTopicMeta: "昨天 15:00 · 1 条消息",
+      actTodayHead: "今日进展 (24H)",
+      actRefresh: "刷新",
+      actDelivered: "0 已交付",
+      actBlockers: "0 阻塞项",
+      libMemTitle: "长期记忆",
+      libMemStats: "已记录 1 / 200 条 · 9 B",
+      libMemForget: "按关键词遗忘",
+      libMemOrganize: "历史整理",
+      libSoulTitle: "性格与原则",
+      libSoulDesc: "定义 Bot 的语气风格、行为边界与协作原则",
+      libNotesHead: "主题笔记",
+      libNotesDesc: "按项目或领域沉淀长期参考资料，对话时 Bot 会自动查阅。",
+      libFilesHead: "工作区文件",
+      accSaygoSub: "语音与指点协同操作本机桌面",
+      accSaygoStart: "启动 SayGo",
+      accSaygoCfg: "配置",
+      accSaygoModes: ["只指不点", "协同操作", "看我示范"],
+      accProjHead: "可访问的项目",
+      accProjMore: "管理其余 6 个项目",
+      accRemoteHead: "远程设备权限",
+      accManage: "管理",
+      accUnauth: "未授权",
+      accHandoff: "移交工作区",
+      accCollab: "协同其他 BOT",
+      accCollabList: "团子 · 胶囊",
+      setTitle: "设置",
+      setSec1: "引擎与身份",
+      setModel: "Agent 与模型",
+      setModelVal: "Agent 账户/Gemini H...",
+      setLook: "形象与行为",
+      setLookVal: "温和详尽 · 标准工程",
+      setTag: "标签与分组",
+      setTagVal: "工程协作",
+      setEnabled: "启用状态",
+      setSec2: "自动化与记忆",
+      setPatrol: "主动巡检与例行任务",
+      setMemOrg: "记忆整理与性格",
+      setSec3: "SayGo 与运行环境",
+      setSaygoEnv: "SayGo 与本机环境",
+      setFollowDef: "跟随默认",
+      setRemoteVal: "2 台设备",
+      setExport: "导出备份",
+      setCopyPath: "复制工作区路径",
+      setDelete: "删除 Bot",
       statusActive: "在线",
-      statusNeedsYou: "1 待确认",
-      statusWorking: "处理中",
-      kipRole: "多变 3D 形象常驻搭档",
-      nimbusRole: "冷静梳理与研究伙伴",
-      kittyRole: "细节捕手与评审搭档",
-      novaRole: "灵感闪烁的创意伙伴",
-      mochiRole: "手机联动与日常助手",
+      kipRole: "好奇敏锐的细节捕手，擅长发现隐蔽问题、审视边界情况并帮你把控品质。",
+      nimbusRole: "安静松弛的思考伙伴，把纷繁的信息理清脉络并沉淀清晰方案。",
+      kittyRole: "好奇敏锐的细节捕手，擅长发现隐蔽问题、审视边界情况并帮你把控品质。",
+      novaRole: "灵感充沛的创意伙伴，在卡壳时为你点亮新思路。",
+      mochiRole: "温润踏实的日常伙伴，已联动你的手机与常用工作流。",
       kipSub: "已换成大黄蜂同款 amber（琥珀黄）啦…",
       nimbusSub: "嗨，我是云朵，刚搬进来报到～ 平时你可以把…",
       kittySub: "嗨！我是小猫，很高兴正式加入你的搭档阵容…",
@@ -571,13 +641,14 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
   const state = {
     view: "workspace",
     dark: true,
-    // Workspace (1:1 Bot Space matching real Vibex Dark & Light screenshots)
+    // Workspace (1:1 Bot Space matching real Vibex Dark, Light & 4-View Inspector screenshots)
     wsBot: "kip",
     wsEvoColor: "amber",
     wsTopic: "main",
-    wsInspectorOpen: false,
-    wsInspectorTab: "activity",
-    wsNeedsApproved: false,
+    wsInspectorOpen: true,
+    wsInspectorTab: "library", // activity | library | access
+    wsInspectorSettings: false,
+    wsToggles: { enabled: true, patrol: false, proj0: false, proj1: false, proj2: false },
     // SayGo (1:1 BotLivePillRoot)
     saygoStage: "s2", // s1 | s2 | s3 | dock
     saygoMode: "coop", // guide | coop | demonstrate
@@ -836,60 +907,276 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
           : c.topicMainTitle;
 
     const fmtCode = (s) => s.replace(/`([^`]+)`/g, `<code>$1</code>`);
+    const projCount = [state.wsToggles.proj0, state.wsToggles.proj1, state.wsToggles.proj2].filter(Boolean).length;
+    const toggleBtn = (key) =>
+      `<button class="bs-switch${state.wsToggles[key] ? " is-on" : ""}" type="button" role="switch" aria-checked="${state.wsToggles[key]}" data-bs-switch="${key}"><i></i></button>`;
 
-    let inspectorBody = "";
-    if (state.wsInspectorTab === "activity") {
-      inspectorBody = `
-        <div class="bs-card ${state.wsNeedsApproved ? "is-resolved" : "is-warn"}">
-          <div class="bs-card-head"><i data-lucide="bell"></i><span>${c.needsYou}</span><b>${state.wsNeedsApproved ? "0" : "1"}</b></div>
-          <p class="bs-card-text">${c.needsYouText}</p>
-          <div class="bs-card-actions">
-            <button class="bs-mini-btn ${state.wsNeedsApproved ? "is-done" : "is-primary"}" type="button" data-bs-approve>
-              <i data-lucide="check"></i><span>${state.wsNeedsApproved ? c.approved : c.approve}</span>
-            </button>
-            <button class="bs-mini-btn" type="button"><i data-lucide="external-link"></i><span>${c.openPr}</span></button>
+    let inspectorPanelHtml = "";
+    if (state.wsInspectorOpen) {
+      if (state.wsInspectorSettings) {
+        // 1:1 Image 2: `< 小猫 / 设置` grouped Apple-Settings sheet
+        inspectorPanelHtml = `
+          <aside class="bs-inspector is-settings">
+            <div class="bs-set-head">
+              <button class="bs-insp-icon" type="button" data-bs-settings="0" aria-label="Back"><i data-lucide="chevron-left"></i></button>
+              <div class="bs-set-crumb"><span>${activeBot.name}</span><em>/</em><strong>${c.setTitle}</strong></div>
+              <button class="bs-insp-icon" type="button" data-bs-toggle-insp aria-label="Close"><i data-lucide="x"></i></button>
+            </div>
+            <div class="bs-set-body">
+              <div class="bs-set-sec">${c.setSec1}</div>
+              <div class="bs-set-group">
+                <div class="bs-set-row"><i data-lucide="cpu"></i><span>${c.setModel}</span><small>${c.setModelVal}</small><i class="bs-chev" data-lucide="chevron-right"></i></div>
+                <div class="bs-set-row"><i data-lucide="sliders-horizontal"></i><span>${c.setLook}</span><small>${c.setLookVal}</small><i class="bs-chev" data-lucide="chevron-right"></i></div>
+                <div class="bs-set-row"><i data-lucide="tag"></i><span>${c.setTag}</span><small>${c.setTagVal}</small><i class="bs-chev" data-lucide="chevron-right"></i></div>
+                <div class="bs-set-row"><i data-lucide="zap"></i><span>${c.setEnabled}</span>${toggleBtn("enabled")}</div>
+              </div>
+
+              <div class="bs-set-sec">${c.setSec2}</div>
+              <div class="bs-set-group">
+                <div class="bs-set-row"><i data-lucide="eye"></i><span>${c.setPatrol}</span>${toggleBtn("patrol")}</div>
+                <div class="bs-set-row"><i data-lucide="brain"></i><span>${c.setMemOrg}</span><small>1/200</small><i class="bs-chev" data-lucide="chevron-right"></i></div>
+              </div>
+
+              <div class="bs-set-sec">${c.setSec3}</div>
+              <div class="bs-set-group">
+                <div class="bs-set-row"><i data-lucide="mic"></i><span>${c.setSaygoEnv}</span><small>${c.setFollowDef}</small><i class="bs-chev" data-lucide="chevron-right"></i></div>
+                <div class="bs-set-row"><i data-lucide="server"></i><span>${c.accRemoteHead}</span><small>${c.setRemoteVal}</small><i class="bs-chev" data-lucide="chevron-right"></i></div>
+              </div>
+
+              <div class="bs-set-group">
+                <div class="bs-set-row"><i data-lucide="upload"></i><span>${c.setExport}</span></div>
+                <div class="bs-set-row"><i data-lucide="copy"></i><span>${c.setCopyPath}</span></div>
+              </div>
+
+              <button class="bs-set-danger" type="button"><i data-lucide="trash-2"></i><span>${c.setDelete}</span></button>
+            </div>
+          </aside>
+        `;
+      } else {
+        let inspectorBody = "";
+        if (state.wsInspectorTab === "activity") {
+          // 1:1 Image 3: 动态 (Activity)
+          inspectorBody = `
+            <div class="bs-card">
+              <div class="bs-empty-head"><i data-lucide="list-checks"></i><strong>${c.actEmptyTitle}</strong></div>
+              <p class="bs-card-sub">${c.actEmptyDesc}</p>
+            </div>
+            <div class="bs-card">
+              <div class="bs-card-head"><span>${c.actAutoHead}</span><i data-lucide="chevron-down"></i><span class="bs-card-plus"><i data-lucide="plus"></i></span></div>
+              <div class="bs-toggle-row"><span class="bs-toggle-label"><i data-lucide="eye"></i>${c.actPatrol}</span>${toggleBtn("patrol")}</div>
+            </div>
+            <div class="bs-card">
+              <div class="bs-card-head"><span>${c.actTopicsHead} 1</span><i data-lucide="chevron-down"></i><span class="bs-card-plus"><i data-lucide="message-square-plus"></i></span></div>
+              <div class="bs-topic-inset">
+                <i data-lucide="check"></i>
+                <div><strong>${c.topicMain}</strong><small>${c.actTopicMeta}</small></div>
+                <em>${c.topicMain}</em>
+              </div>
+            </div>
+            <div class="bs-card">
+              <div class="bs-today-head"><span>${c.actTodayHead} <i data-lucide="chevron-right"></i></span><button class="bs-refresh-pill" type="button">${c.actRefresh}</button></div>
+              <div class="bs-stat-pills">
+                <span class="is-green">${c.actDelivered}</span>
+                <span>${c.actBlockers}</span>
+              </div>
+            </div>
+          `;
+        } else if (state.wsInspectorTab === "library") {
+          // 1:1 Image 4: 知识库 (Library — iconic amber MEMORY.md + indigo SOUL.md cards!)
+          inspectorBody = `
+            <div class="bs-card is-memory">
+              <div class="bs-lib-top">
+                <span class="bs-lib-icon is-amber"><i data-lucide="book-open"></i></span>
+                <div class="bs-lib-titles"><strong>${c.libMemTitle}</strong><small>MEMORY.md</small></div>
+                <div class="bs-lib-tools"><i data-lucide="sparkles"></i><i data-lucide="pencil"></i></div>
+              </div>
+              <div class="bs-mem-bar"><i></i></div>
+              <div class="bs-lib-foot">
+                <span>${c.libMemStats}</span>
+                <div class="bs-lib-links"><span>${c.libMemForget}</span><span>${c.libMemOrganize}</span></div>
+              </div>
+            </div>
+
+            <div class="bs-card is-soul">
+              <div class="bs-lib-top">
+                <span class="bs-lib-icon is-indigo"><i data-lucide="sparkles"></i></span>
+                <div class="bs-lib-titles">
+                  <div class="bs-soul-row"><strong>${c.libSoulTitle}</strong><span>SOUL.md</span></div>
+                  <small>${c.libSoulDesc}</small>
+                </div>
+                <i class="bs-soul-chev" data-lucide="chevron-right"></i>
+              </div>
+            </div>
+
+            <div class="bs-card">
+              <div class="bs-card-head"><span>${c.libNotesHead}</span><i data-lucide="chevron-down"></i><span class="bs-card-plus"><i data-lucide="plus"></i></span></div>
+              <p class="bs-card-sub">${c.libNotesDesc}</p>
+            </div>
+
+            <div class="bs-card is-compact-row">
+              <span>${c.libFilesHead} <b>4</b></span>
+              <i data-lucide="chevron-right"></i>
+            </div>
+          `;
+        } else {
+          // 1:1 Image 1: 设备与权限 (Access — BOT SAYGO + Accessible Projects + Remote Devices + Handoff + Collab)
+          const projects = [
+            { key: "proj0", name: "ayi-ai-project", path: "~/code/ayi-ai-project" },
+            { key: "proj1", name: "flink-job", path: "~/code/hyperpaas/flink-job" },
+            { key: "proj2", name: "flink-mes", path: "~/code/hyperpaas/flink-mes" },
+          ];
+          inspectorBody = `
+            <div class="bs-card">
+              <div class="bs-card-head"><span class="bs-caps">BOT SAYGO</span><button class="bs-link-more" type="button" data-bs-jump="saygo">${c.accSaygoCfg} <i data-lucide="chevron-right"></i></button></div>
+              <div class="bs-saygo-row">
+                <span>${c.accSaygoSub}</span>
+                <button class="bs-saygo-launch" type="button" data-bs-jump="saygo"><i data-lucide="mic"></i><span>${c.accSaygoStart}</span></button>
+              </div>
+              <div class="bs-mode-chips">
+                ${c.accSaygoModes.map((m) => `<span>${m}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="bs-card">
+              <div class="bs-card-head"><span>${c.accProjHead} <b>${projCount}/9</b></span><i data-lucide="chevron-down"></i></div>
+              <div class="bs-proj-list">
+                ${projects
+                  .map(
+                    (pr) => `
+                  <div class="bs-proj-row">
+                    <i data-lucide="folder"></i>
+                    <div><strong>${pr.name}</strong><small>${pr.path}</small></div>
+                    ${toggleBtn(pr.key)}
+                  </div>
+                `,
+                  )
+                  .join("")}
+              </div>
+              <button class="bs-proj-more" type="button">${c.accProjMore}</button>
+            </div>
+
+            <div class="bs-card">
+              <div class="bs-card-head"><span>${c.accRemoteHead} <b>2</b></span><span class="bs-link-more">${c.accManage} <i data-lucide="chevron-right"></i></span></div>
+              <div class="bs-remote-row"><span class="bs-dot is-green"></span><strong>dev-home</strong><small>${c.accUnauth} <i data-lucide="chevron-right"></i></small></div>
+              <div class="bs-remote-row"><span class="bs-dot is-green"></span><strong>VM-0-10-ubuntu</strong><small>${c.accUnauth} <i data-lucide="chevron-right"></i></small></div>
+            </div>
+
+            <div class="bs-card is-compact-row"><span>${c.accHandoff} <b>22</b></span><i data-lucide="chevron-right"></i></div>
+            <div class="bs-card is-compact-row"><span>${c.accCollab} <b>${c.accCollabList}</b></span><i data-lucide="chevron-right"></i></div>
+          `;
+        }
+
+        inspectorPanelHtml = `
+          <aside class="bs-inspector">
+            <div class="bs-insp-top">
+              <button class="bs-insp-icon" type="button" aria-label="Favorite"><i data-lucide="star"></i></button>
+              <button class="bs-insp-icon" type="button" data-bs-settings="1" aria-label="Settings"><i data-lucide="settings"></i></button>
+              <button class="bs-insp-icon" type="button" data-bs-toggle-insp aria-label="Close"><i data-lucide="x"></i></button>
+            </div>
+            <div class="bs-insp-hero">
+              <div class="bs-insp-av">
+                ${botAvatarSlot(activeBot.preset, {
+                  color: activeBot.color,
+                  size: 76,
+                  state: activeBot.state,
+                  mood: activeBot.mood,
+                  followPointer: true,
+                  depth: 7,
+                })}
+              </div>
+              <div class="bs-insp-name-row">
+                <strong>${activeBot.name}</strong>
+                <span class="bs-status-pill is-ok">${c.statusActive}</span>
+              </div>
+              <small>${activeBot.role}</small>
+              <div class="bs-quick-grid">
+                <span><i data-lucide="pause"></i><small>${c.quick.pause}</small></span>
+                <span><i data-lucide="message-square-plus"></i><small>${c.quick.topic}</small></span>
+                <span><i data-lucide="sparkles"></i><small>${c.quick.soul}</small></span>
+                <span><i data-lucide="upload"></i><small>${c.quick.export}</small></span>
+              </div>
+            </div>
+            <div class="bs-insp-tabs">
+              ${["activity", "library", "access"]
+                .map(
+                  (tab) => `
+                <button class="${state.wsInspectorTab === tab ? "is-active" : ""}" type="button" data-bs-insp="${tab}">${c.inspTabs[tab]}</button>
+              `,
+                )
+                .join("")}
+            </div>
+            <div class="bs-insp-divider"></div>
+            <div class="bs-insp-body">${inspectorBody}</div>
+          </aside>
+        `;
+      }
+    }
+
+    const showWelcomeChat = activeBot.id === "kitty";
+    const messagesHtml = showWelcomeChat
+      ? `
+        <div class="bs-time-stamp">15:00</div>
+        <div class="bs-bubble is-bot bs-welcome-bubble">
+          <p>${c.welcomeGreet.replace("{name}", `<span class="bs-inline-bot">${botAvatarSlot(activeBot.preset, { color: activeBot.color, size: 15, depth: 4 })} ${activeBot.name}</span>`)}</p>
+          <p>${c.welcomeBody}</p>
+        </div>
+        <div class="bs-welcome-chips">
+          ${c.welcomeChips
+            .map(
+              (chip, idx) => `
+            <span class="bs-welcome-chip"><i data-lucide="${idx === 0 ? "folder" : idx === 1 ? "clock" : idx === 2 ? "sparkles" : "users"}"></i><span>${chip}</span></span>
+          `,
+            )
+            .join("")}
+        </div>
+      `
+      : `
+        <button class="bs-evo-card" type="button" data-bs-evo="indigo">
+          <span class="bs-evo-av">${botAvatarSlot("preset-crown", { color: "indigo", size: 44, state: "idle", depth: 6 })}</span>
+          <span class="bs-evo-meta">
+            <small class="is-indigo"><i data-lucide="sparkles"></i>${c.evoTag}</small>
+            <strong>${c.evo1Title}</strong>
+            <span class="bs-evo-tags"><i class="bs-evo-dot" style="background:#6366F1"></i>${c.evo1Color} <em class="is-indigo">${c.evo3d}</em> <b>v3</b></span>
+          </span>
+          <i class="bs-evo-chev" data-lucide="chevron-right"></i>
+        </button>
+
+        <div class="bs-bot-row-msg">
+          <div class="bs-bubble is-bot">
+            <p>${fmtCode(c.b1Lead)}</p>
+            <ul class="bs-bot-list-ul">
+              ${c.b1Items.map((it) => `<li>${fmtCode(it)}</li>`).join("")}
+            </ul>
+            <p>${fmtCode(c.b1Outro)}</p>
+          </div>
+          <div class="bs-msg-tools" aria-hidden="true">
+            <span><i data-lucide="undo-2"></i></span>
+            <span><i data-lucide="copy"></i></span>
           </div>
         </div>
-        <div class="bs-card">
-          <div class="bs-card-head"><i data-lucide="list-checks"></i><span>${c.followUps}</span><b>1</b></div>
-          <div class="bs-item-row"><span class="bs-dot is-green"></span><span>${c.followUp1}</span></div>
+
+        <div class="bs-user-wrap">
+          <div class="bs-bubble is-user">${c.u1}</div>
+          <span class="bs-reaction-chip" aria-hidden="true">🤖</span>
         </div>
-        <div class="bs-card">
-          <div class="bs-card-head"><i data-lucide="eye"></i><span>${c.watches}</span><b>1</b></div>
-          <div class="bs-item-row"><span class="bs-dot is-blue"></span><span>${c.watch1}</span></div>
-        </div>
-      `;
-    } else if (state.wsInspectorTab === "library") {
-      inspectorBody = `
-        <div class="bs-card">
-          <div class="bs-card-head"><i data-lucide="sparkles"></i><span>${c.memory}</span></div>
-          <div class="bs-mem-pill">${c.mem1}</div>
-          <div class="bs-mem-pill">${c.mem2}</div>
-        </div>
-        <div class="bs-card">
-          <div class="bs-card-head"><i data-lucide="calendar-clock"></i><span>${c.routines}</span><b>2</b></div>
-          <div class="bs-item-row"><i data-lucide="clock"></i><span>${c.rt1}</span></div>
-          <div class="bs-item-row"><i data-lucide="refresh-cw"></i><span>${c.rt2}</span></div>
-        </div>
-      `;
-    } else {
-      inspectorBody = `
-        <div class="bs-card">
-          <div class="bs-card-head"><i data-lucide="cpu"></i><span>${c.runtimeHead}</span></div>
-          <div class="bs-runtime-chip"><i data-lucide="sparkles"></i><span>${c.runtimePill}</span></div>
-        </div>
-        <div class="bs-card">
-          <div class="bs-card-head"><i data-lucide="git-branch"></i><span>${c.worktreeHead}</span><b>1</b></div>
-          <div class="bs-item-row"><span class="bs-dot is-green"></span><code>feat/relay-ack-fix</code></div>
-        </div>
-        <div class="bs-card">
-          <div class="bs-card-head"><i data-lucide="shield-check"></i><span>${c.capsHead}</span></div>
-          <div class="bs-item-row"><i data-lucide="globe"></i><span>${c.cap1}</span></div>
-          <div class="bs-item-row"><i data-lucide="monitor"></i><span>${c.cap2}</span></div>
-          <div class="bs-item-row"><i data-lucide="lock-keyhole"></i><span>${c.cap3}</span></div>
+
+        <button class="bs-evo-card" type="button" data-bs-evo="amber">
+          <span class="bs-evo-av">${botAvatarSlot("preset-crown", { color: "amber", size: 44, state: "idle", depth: 6 })}</span>
+          <span class="bs-evo-meta">
+            <small class="is-amber"><i data-lucide="sparkles"></i>${c.evoTag}</small>
+            <strong>${c.evo2Title}</strong>
+            <span class="bs-evo-tags"><i class="bs-evo-dot" style="background:#F59E0B"></i>${c.evo2Color} <em class="is-amber">${c.evo3d}</em> <b>v4</b></span>
+          </span>
+          <i class="bs-evo-chev" data-lucide="chevron-right"></i>
+        </button>
+
+        <div class="bs-bot-row-msg">
+          <div class="bs-bubble is-bot">
+            <p>${fmtCode(c.b2Lead)}</p>
+            <p>${fmtCode(c.b2Outro)}</p>
+          </div>
         </div>
       `;
-    }
 
     panel.innerHTML = `
       <div class="bs-desktop-wrap">
@@ -907,20 +1194,26 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
               </div>
             </div>
 
-            <button class="bs-floating-center-capsule" type="button" data-bs-toggle-insp title="Toggle Inspector">
-              ${botAvatarSlot(activeBot.preset, {
-                color: activeBot.color,
-                size: 68,
-                state: activeBot.state,
-                mood: activeBot.mood,
-                followPointer: true,
-                depth: 7,
-                attrs: 'data-bs-center-av="1"',
-              })}
-              <span class="bs-center-nameplate">
-                <strong>${activeBot.name}</strong>
-              </span>
-            </button>
+            ${
+              state.wsInspectorOpen
+                ? ""
+                : `
+              <button class="bs-floating-center-capsule" type="button" data-bs-toggle-insp title="Open Inspector">
+                ${botAvatarSlot(activeBot.preset, {
+                  color: activeBot.color,
+                  size: 68,
+                  state: activeBot.state,
+                  mood: activeBot.mood,
+                  followPointer: true,
+                  depth: 7,
+                  attrs: 'data-bs-center-av="1"',
+                })}
+                <span class="bs-center-nameplate">
+                  <strong>${activeBot.name}</strong>
+                </span>
+              </button>
+            `
+            }
 
             <div class="bs-floating-top-right">
               <button class="bs-float-pill" type="button" data-bs-jump="saygo">
@@ -931,66 +1224,30 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
                 <i data-lucide="plus"></i>
                 <span>${c.newTopicBtn}</span>
               </button>
-              <button class="bs-float-icon${state.wsInspectorOpen ? " is-active" : ""}" type="button" data-bs-toggle-insp aria-label="Inspector">
-                <i data-lucide="panel-right"></i>
-              </button>
+              ${
+                state.wsInspectorOpen
+                  ? ""
+                  : `<button class="bs-float-icon" type="button" data-bs-toggle-insp aria-label="Open Inspector"><i data-lucide="panel-right"></i></button>`
+              }
             </div>
 
-            <div class="bs-messages">
-              <button class="bs-evo-card" type="button" data-bs-evo="indigo">
-                <span class="bs-evo-av">${botAvatarSlot("preset-crown", { color: "indigo", size: 46, state: "idle", depth: 6 })}</span>
-                <span class="bs-evo-meta">
-                  <small class="is-indigo"><i data-lucide="sparkles"></i>${c.evoTag}</small>
-                  <strong>${c.evo1Title}</strong>
-                  <span class="bs-evo-tags"><i class="bs-evo-dot" style="background:#6366F1"></i>${c.evo1Color} <em class="is-indigo">${c.evo3d}</em> <b>v3</b></span>
-                </span>
-                <i class="bs-evo-chev" data-lucide="chevron-right"></i>
-              </button>
-
-              <div class="bs-bot-row-msg">
-                <div class="bs-bubble is-bot">
-                  <p>${fmtCode(c.b1Lead)}</p>
-                  <ul class="bs-bot-list-ul">
-                    ${c.b1Items.map((it) => `<li>${fmtCode(it)}</li>`).join("")}
-                  </ul>
-                  <p>${fmtCode(c.b1Outro)}</p>
-                </div>
-                <div class="bs-msg-tools" aria-hidden="true">
-                  <span><i data-lucide="undo-2"></i></span>
-                  <span><i data-lucide="copy"></i></span>
-                </div>
-              </div>
-
-              <div class="bs-user-wrap">
-                <div class="bs-bubble is-user">${c.u1}</div>
-                <span class="bs-reaction-chip" aria-hidden="true">🤖</span>
-              </div>
-
-              <button class="bs-evo-card" type="button" data-bs-evo="amber">
-                <span class="bs-evo-av">${botAvatarSlot("preset-crown", { color: "amber", size: 46, state: "idle", depth: 6 })}</span>
-                <span class="bs-evo-meta">
-                  <small class="is-amber"><i data-lucide="sparkles"></i>${c.evoTag}</small>
-                  <strong>${c.evo2Title}</strong>
-                  <span class="bs-evo-tags"><i class="bs-evo-dot" style="background:#F59E0B"></i>${c.evo2Color} <em class="is-amber">${c.evo3d}</em> <b>v4</b></span>
-                </span>
-                <i class="bs-evo-chev" data-lucide="chevron-right"></i>
-              </button>
-
-              <div class="bs-bot-row-msg">
-                <div class="bs-bubble is-bot">
-                  <p>${fmtCode(c.b2Lead)}</p>
-                  <p>${fmtCode(c.b2Outro)}</p>
-                </div>
-              </div>
+            <div class="bs-messages${state.wsInspectorOpen ? " is-insp-open" : ""}">
+              ${messagesHtml}
             </div>
 
             <div class="bs-composer-area">
-              <div class="bs-turn-pill">
-                ${botAvatarSlot(activeBot.preset, { color: activeBot.color, size: 18, state: "idle", depth: 5 })}
-                <span>${c.turnDone}</span>
-                <b>2</b>
-                <i data-lucide="chevron-up"></i>
-              </div>
+              ${
+                showWelcomeChat
+                  ? ""
+                  : `
+                <div class="bs-turn-pill">
+                  ${botAvatarSlot(activeBot.preset, { color: activeBot.color, size: 18, state: "idle", depth: 5 })}
+                  <span>${c.turnDone}</span>
+                  <b>2</b>
+                  <i data-lucide="chevron-up"></i>
+                </div>
+              `
+              }
               <div class="bs-composer">
                 <span class="bs-composer-plus"><i data-lucide="plus"></i></span>
                 <span class="bs-composer-hint">${c.predictHint}</span>
@@ -1003,51 +1260,7 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
             </div>
           </div>
 
-          ${
-            state.wsInspectorOpen
-              ? `
-            <aside class="bs-inspector">
-              <div class="bs-insp-top">
-                <button class="bs-insp-icon is-fav" type="button" aria-label="Favorite"><i data-lucide="star"></i></button>
-                <button class="bs-insp-icon" type="button" data-bs-toggle-insp aria-label="Close"><i data-lucide="x"></i></button>
-              </div>
-              <div class="bs-insp-hero">
-                <div class="bs-insp-av">
-                  ${botAvatarSlot(activeBot.preset, {
-                    color: activeBot.color,
-                    size: 82,
-                    state: activeBot.state,
-                    mood: activeBot.mood,
-                    followPointer: true,
-                    depth: 7,
-                  })}
-                </div>
-                <div class="bs-insp-name-row">
-                  <strong>${activeBot.name}</strong>
-                  <span class="bs-status-pill is-ok"><i></i>${c.statusActive}</span>
-                </div>
-                <small>${activeBot.role}</small>
-                <div class="bs-quick-grid">
-                  <span><i data-lucide="pause"></i><small>${c.quick.pause}</small></span>
-                  <span><i data-lucide="plus"></i><small>${c.quick.topic}</small></span>
-                  <span><i data-lucide="sparkles"></i><small>${c.quick.soul}</small></span>
-                  <span><i data-lucide="share"></i><small>${c.quick.export}</small></span>
-                </div>
-              </div>
-              <div class="bs-insp-tabs">
-                ${["activity", "library", "access"]
-                  .map(
-                    (tab) => `
-                  <button class="${state.wsInspectorTab === tab ? "is-active" : ""}" type="button" data-bs-insp="${tab}">${c.inspTabs[tab]}</button>
-                `,
-                  )
-                  .join("")}
-              </div>
-              <div class="bs-insp-body">${inspectorBody}</div>
-            </aside>
-          `
-              : ""
-          }
+          ${inspectorPanelHtml}
         </div>
       </div>
     `;
@@ -1770,6 +1983,22 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
     }
     if (event.target.closest("[data-bs-toggle-insp]")) {
       state.wsInspectorOpen = !state.wsInspectorOpen;
+      state.wsInspectorSettings = false;
+      renderWorkspacePanel();
+      renderIcons();
+      return;
+    }
+    const bsSet = event.target.closest("[data-bs-settings]");
+    if (bsSet) {
+      state.wsInspectorSettings = bsSet.dataset.bsSettings === "1";
+      renderWorkspacePanel();
+      renderIcons();
+      return;
+    }
+    const bsSwitch = event.target.closest("[data-bs-switch]");
+    if (bsSwitch) {
+      const k = bsSwitch.dataset.bsSwitch;
+      state.wsToggles[k] = !state.wsToggles[k];
       renderWorkspacePanel();
       renderIcons();
       return;
@@ -1777,19 +2006,9 @@ export function initBotShowcase({ getLanguage, renderIcons, prefersReducedMotion
     const bsInsp = event.target.closest("[data-bs-insp]");
     if (bsInsp) {
       state.wsInspectorTab = bsInsp.dataset.bsInsp;
+      state.wsInspectorSettings = false;
       renderWorkspacePanel();
       renderIcons();
-      return;
-    }
-    if (event.target.closest("[data-bs-approve]")) {
-      state.wsNeedsApproved = !state.wsNeedsApproved;
-      renderWorkspacePanel();
-      renderIcons();
-      if (state.wsNeedsApproved) {
-        const av = getMountedAvatar(root.querySelector('[data-bs-center-av="1"]'));
-        av?.update({ state: "done", mood: "happy" });
-        window.setTimeout(() => av?.update({ state: "idle", mood: "happy" }), 2600);
-      }
       return;
     }
     // SayGo controls

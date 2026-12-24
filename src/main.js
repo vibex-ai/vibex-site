@@ -56,6 +56,7 @@ import {
   Gauge,
   GitBranch,
   GitCommitHorizontal,
+  GitMerge,
   GitPullRequest,
   Github,
   Globe,
@@ -153,7 +154,12 @@ import "./tui.css";
 import "./tui-frames.css";
 import "./bot.css";
 import { BUILT_IN_AGENTS } from "./agents-catalog.js";
-import { renderBotAvatarSvg } from "./bot-avatars.js";
+import {
+  botAvatarSlot,
+  destroyBotAvatars,
+  getMountedAvatar,
+  hydrateBotAvatars,
+} from "./bot-avatars.js";
 import { botSectionMarkup, initBotShowcase } from "./bot-showcase.js";
 import { TUI_FRAME_COLUMNS, TUI_FRAME_ROWS, TUI_FRAMES } from "./tui-frames.js";
 import {
@@ -429,15 +435,15 @@ document.querySelector("#app").innerHTML = `
                 </header>
                 <div class="vx-body" data-desktop-shell>
                   <aside class="vx-sidebar">
+                    <div class="vx-sidebar-actions">
+                      <button class="vx-side-btn" type="button" data-desktop-action="new-session"><i data-lucide="plus"></i><span data-i18n="showcase.desktop.newChat">New chat</span></button>
+                      <button class="vx-side-btn" type="button" data-desktop-action="management" data-desktop-side="management"><i data-lucide="settings"></i><span data-i18n="showcase.desktop.management">Config Center</span><span class="vx-side-badge">2</span></button>
+                      <button class="vx-side-btn" type="button" data-desktop-action="usage" data-desktop-side="usage"><i data-lucide="activity"></i><span data-i18n="showcase.desktop.usage">Usage Statistics</span></button>
+                      <button class="vx-side-btn" type="button" data-desktop-action="repohub" data-desktop-side="repohub"><i data-lucide="git-pull-request"></i><span data-i18n="showcase.desktop.repohub">Repo Hub</span></button>
+                    </div>
                     <div class="vx-sidebar-mode" role="tablist" aria-label="Workspace mode">
                       <button class="is-active" type="button" data-desktop-action="agent"><span data-i18n="showcase.desktop.sidebarProjects">Projects</span></button>
                       <button type="button" data-desktop-action="jump-bot"><span data-i18n="showcase.desktop.sidebarBots">Bots</span><span class="vx-bot-pill-dot" aria-hidden="true"></span></button>
-                    </div>
-                    <div class="vx-sidebar-actions">
-                      <button class="vx-side-btn" type="button" data-desktop-action="new-session"><i data-lucide="plus"></i><span data-i18n="showcase.desktop.newChat">New chat</span></button>
-                      <button class="vx-side-btn" type="button" data-desktop-action="repohub" data-desktop-side="repohub"><i data-lucide="git-pull-request"></i><span data-i18n="showcase.desktop.repohub">Repo Hub</span></button>
-                      <button class="vx-side-btn" type="button" data-desktop-action="management" data-desktop-side="management"><i data-lucide="settings"></i><span data-i18n="showcase.desktop.management">Config Center</span></button>
-                      <button class="vx-side-btn" type="button" data-desktop-action="usage" data-desktop-side="usage"><i data-lucide="activity"></i><span data-i18n="showcase.desktop.usage">Usage Statistics</span></button>
                     </div>
                     <div class="vx-sidebar-divider"></div>
                     <div class="vx-projects-head">
@@ -2701,16 +2707,16 @@ document.querySelector("#app").innerHTML = `
             <div class="wb-bar"><i data-lucide="bot"></i><strong>Vibex Bot</strong><span class="wb-bar-meta">SayGo · Live Stage</span></div>
             <div class="wb-bot-mini">
               <div class="wb-bot-strip">
-                ${renderBotAvatarSvg("preset-orb", { color: "coral", size: 32, mood: "listening", shadow: false })}
+                ${botAvatarSlot("preset-orb", { color: "coral", size: 34, state: "idle", mood: "happy", depth: 6 })}
                 <div><strong>Mochi</strong><small>Parallel topics · DREAM memory</small></div>
                 <span class="wb-saygo-pill">SayGo</span>
               </div>
               <div class="wb-bot-strip">
-                ${renderBotAvatarSvg("preset-kitty", { color: "amber", size: 32, mood: "active", shadow: false })}
+                ${botAvatarSlot("preset-kitty", { color: "amber", size: 34, state: "idle", depth: 6 })}
                 <div><strong>Milo</strong><small>Repo Steward · PR #415</small></div>
               </div>
               <div class="wb-bot-strip">
-                ${renderBotAvatarSvg("preset-clover", { color: "emerald", size: 32, mood: "working", shadow: false })}
+                ${botAvatarSlot("preset-clover", { color: "emerald", size: 34, state: "working", depth: 6 })}
                 <div><strong>Clover</strong><small>Federated Room · build-linux</small></div>
               </div>
             </div>
@@ -3131,6 +3137,7 @@ function renderIcons() {
     FolderOpen,
     GitBranch,
     GitCommitHorizontal,
+    GitMerge,
     Github,
     Ellipsis,
     Globe,
@@ -6303,158 +6310,407 @@ function resetUsageState() {
 
 const REPOHUB_COPY = {
   en: {
-    scope: "Current project",
-    cliBadge: "gh CLI · Authenticated",
-    tabs: { prs: "Pull Requests", branches: "Branches", automation: "Automation" },
-    pr1: "feat(bot): SayGo floating subtitles & offline STT",
-    pr2: "perf(remote): binary relay frames & deflate",
-    pr3: "feat(git): inline diff review annotations",
-    prAuthor: "peatboy · 2h ago · +412 −88",
-    stewardTitle: "Repo Steward · Milo (Multi-model deep review)",
-    stewardBody: "Audited 14 changed files across crates/vibex-bot-ui and crates/speech. Zero unsafe FFI buffers; verified SenseVoice Small auto-download defers recording cleanly. Merge remains gated on human approval.",
+    repo: "vibex-ai/vibex",
+    stewardName: "Milo",
+    newBtn: "New",
+    tabs: {
+      prs: "PRs",
+      issues: "Issues",
+      ci: "CI Runs",
+      releases: "Releases",
+      projects: "Projects",
+      branches: "Branches",
+      automation: "Automation",
+    },
+    searchPlaceholder: "Search title, author, or #number",
+    states: ["Open", "Merged", "Closed", "All"],
+    mergeBtn: "Merge",
+    previewBtn: "Preview",
+    subtabs: ["Overview", "Checks (12)", "Files (14)"],
+    prs: [
+      {
+        num: "#418",
+        title: "feat(bot): SayGo floating subtitles & offline STT",
+        branch: "feat/bot-saygo",
+        author: "peatboy · 2h ago · +412 −88",
+        badge: "CI 12/12",
+        badgeOk: true,
+        summaryTitle: "Description",
+        summary: "Adds frameless 68px SayGo floating mascot, 3 translucent depth-faded subtitle cards, SenseVoice Small + Silero VAD offline STT, and polite CoOp auto-yield.",
+        stewardHead: "Repo Steward · Milo (Multi-model deep review)",
+        stewardBody: "Audited 14 changed files across crates/vibex-bot-ui and crates/speech. Zero unsafe FFI buffers; verified SenseVoice auto-download defers recording cleanly. Merge remains gated on human approval.",
+      },
+      {
+        num: "#415",
+        title: "perf(remote): binary relay frames & deflate",
+        branch: "perf/remote-v2-frames",
+        author: "peatboy · 5h ago · +289 −104",
+        badge: "Reviewed",
+        badgeOk: true,
+        summaryTitle: "Description",
+        summary: "Introduces negotiated relay_binary_v1 + frame_deflate_v1 compression with clean fallback to v0.1.17 JSON frames and bounded 512 KiB chunking.",
+        stewardHead: "Repo Steward · Milo (Protocol compatibility verified)",
+        stewardBody: "All 412 remote transport & backward-compatibility soak tests passed on linux-arm64 and macos-arm64. Payload overhead trimmed by 58%.",
+      },
+      {
+        num: "#412",
+        title: "feat(git): inline diff review annotations",
+        branch: "feat/git-inline-review",
+        author: "peatboy · 1d ago · +194 −42",
+        badge: "Draft",
+        badgeOk: false,
+        summaryTitle: "Description",
+        summary: "Allows attaching inline code review comments directly on changed diff lines and dispatching the annotation set to the active Agent turn.",
+        stewardHead: "Repo Steward · Milo (Draft check)",
+        stewardBody: "Line-range anchoring holds across hunk collapses and theme switches. Ready for final review once keyboard shortcut docs land.",
+      },
+    ],
     check1Label: "Rust fmt & clippy",
     check1Val: "Passed · 1m 14s",
     check2Label: "Desktop & Mobile",
     check2Val: "Passed · 4m 38s",
     check3Label: "Steward Guardrail",
     check3Val: "Human merge gate",
-    branchMain: "v0.2.0 release prep & Remote v2 binary framing",
-    branchSaygo: "floating subtitles, Guide/CoOp/Demonstrate modes",
-    branchPort: "Project Port v1 resumable chunks & wipe receipts",
-    autoTitle: "Repo Steward Live Console",
-    autoScope: "Watch scope: All repository events (Contributor mode available)",
-    autoRule1: "Policy: .vibex/steward.yml · CI flake triage active",
-    autoRule2: "Inbound webhook: POST /webhooks/github · HMAC verified",
-    autoRule3: "Hard invariant: auto-approve & unapproved merge forbidden",
+    branchLocal: "Local branches",
+    branchRemote: "Remotes",
+    graphTitle: "Commit topology · Local Git",
+    graphHint: "gh CLI · Authenticated",
+    commits: [
+      { lane: 0, color: "#34d399", ref: "main", msg: "chore(release): prepare v0.2.0 manifest & notes", sha: "8f42c1a", time: "22m ago" },
+      { lane: 1, color: "#f97316", ref: "feat/bot-saygo", msg: "feat(bot): animated 3-card translucent subtitles", sha: "4d91e0b", time: "2h ago" },
+      { lane: 1, color: "#f97316", ref: "", msg: "feat(speech): SenseVoice Small + Silero VAD offline pipeline", sha: "2b80f7c", time: "4h ago" },
+      { lane: 2, color: "#38bdf8", ref: "feat/project-port", msg: "feat(port): resumable chunks & remote wipe receipts", sha: "9c17a4e", time: "6h ago" },
+      { lane: 0, color: "#34d399", ref: "origin/main", msg: "perf(remote): binary relay framing & deflate negotiation", sha: "1e65d90", time: "Yesterday" },
+    ],
+    autoTitle: "Repo Steward Console",
+    autoSub: "Autonomous watcher bound to Milo · Balanced preset",
+    autoKv: [
+      ["Autonomy preset", "Balanced (Proactive review, human merge gate)"],
+      ["Watch scope", "All repository events (Contributor mode supported)"],
+      ["Policy file", ".vibex/steward.yml · Loaded"],
+      ["Inbound webhook", "POST /webhooks/github · HMAC verified"],
+      ["Budget & workers", "2 concurrent workers · 400k tokens/day"],
+      ["Hard invariant", "Auto-approve & unapproved merge forbidden"],
+    ],
+    offerHead: "Pending human offer · PR #418",
+    offerBody: "linux-arm64 shard stalled for 14m waiting for runner lease. Ready to trigger targeted failed-job rerun once approved.",
+    offerApprove: "Approve rerun",
+    offerDismiss: "Dismiss",
+    runsHead: "Recent Steward audit runs",
+    runs: [
+      ["PR #418 · Deep multi-model review", "14 files · 0 blockers", "12m ago"],
+      ["PR #415 · Remote v2 compatibility check", "412/412 tests green", "2h ago"],
+      ["Run #892 · CI flake classifier", "Marked runner stall", "3h ago"],
+    ],
   },
   zh: {
-    scope: "当前项目",
-    cliBadge: "gh CLI · 已复用本机登录",
-    tabs: { prs: "拉取请求", branches: "分支图", automation: "自动化" },
-    pr1: "feat(bot): SayGo 悬浮字幕与离线语音转写",
-    pr2: "perf(remote): Remote v2 二进制中继帧与压缩",
-    pr3: "feat(git): 行内 Diff 评审批注直派 Agent",
-    prAuthor: "peatboy · 2 小时前 · +412 −88",
-    stewardTitle: "Repo Steward · 橘子（多模型专家深度评审）",
-    stewardBody: "已完成 crates/vibex-bot-ui 与 crates/speech 共 14 个文件审阅：离线模型自动下载与延迟录音状态机无竞态，未发现阻塞性回归。合并操作始终受人工审批门禁保护。",
+    repo: "vibex-ai/vibex",
+    stewardName: "橘子",
+    newBtn: "新建",
+    tabs: {
+      prs: "PRs",
+      issues: "Issues",
+      ci: "CI 运行",
+      releases: "发布",
+      projects: "看板",
+      branches: "分支图",
+      automation: "自动化",
+    },
+    searchPlaceholder: "搜索标题、作者或 #编号",
+    states: ["开放", "已合并", "已关闭", "全部"],
+    mergeBtn: "合并",
+    previewBtn: "预览",
+    subtabs: ["概览", "检查 (12)", "文件 (14)"],
+    prs: [
+      {
+        num: "#418",
+        title: "feat(bot): SayGo 悬浮字幕与离线语音转写",
+        branch: "feat/bot-saygo",
+        author: "peatboy · 2 小时前 · +412 −88",
+        badge: "CI 12/12",
+        badgeOk: true,
+        summaryTitle: "变更说明",
+        summary: "新增无边框 68px SayGo 悬浮伴随形象、3 层半透明浮动字幕、SenseVoice Small + Silero VAD 本地离线转写，以及 CoOp 物理输入自动礼让。",
+        stewardHead: "Repo Steward · 橘子（多模型专家深度评审）",
+        stewardBody: "已完成 crates/vibex-bot-ui 与 crates/speech 共 14 个文件审阅：离线模型自动下载与延迟录音状态机无竞态，未发现阻塞性回归。合并操作始终受人工审批门禁保护。",
+      },
+      {
+        num: "#415",
+        title: "perf(remote): Remote v2 二进制中继帧与压缩",
+        branch: "perf/remote-v2-frames",
+        author: "peatboy · 5 小时前 · +289 −104",
+        badge: "已评审",
+        badgeOk: true,
+        summaryTitle: "变更说明",
+        summary: "引入可协商的 relay_binary_v1 与 frame_deflate_v1 帧压缩，对 v0.1.17 旧客户端安全回退 JSON 帧并约束 512 KiB 分片边界。",
+        stewardHead: "Repo Steward · 橘子（协议兼容性验证通过）",
+        stewardBody: "全部 412 项远端传输与向下兼容压测在 linux-arm64 与 macos-arm64 全绿，载荷体积压缩 58%。",
+      },
+      {
+        num: "#412",
+        title: "feat(git): 行内 Diff 评审批注直派 Agent",
+        branch: "feat/git-inline-review",
+        author: "peatboy · 1 天前 · +194 −42",
+        badge: "草稿",
+        badgeOk: false,
+        summaryTitle: "变更说明",
+        summary: "支持在 Diff 变更行直接添加行内评审批注，并将审阅集合一键派发给当前 Agent 回合自动修复。",
+        stewardHead: "Repo Steward · 橘子（草稿检查）",
+        stewardBody: "行号锚定在折叠区块与明暗主题切换下保持稳定，补全快捷键文档后即可转正评审。",
+      },
+    ],
     check1Label: "Rust 格式与检查",
     check1Val: "通过 · 1m 14s",
     check2Label: "桌面端与移动端构建",
     check2Val: "通过 · 4m 38s",
-    check3Label: "安全护栏",
+    check3Label: "Steward 安全护栏",
     check3Val: "人工确认方可合并",
-    branchMain: "v0.2.0 发布准备与 Remote v2 二进制帧",
-    branchSaygo: "SayGo 悬浮字幕、Guide / CoOp / Demonstrate 模式",
-    branchPort: "Project Port v1 断点续传与擦除回执",
-    autoTitle: "Repo Steward 实时控制台",
-    autoScope: "关注范围：全部仓库事件（亦支持贡献者 AuthoredByMe 模式）",
-    autoRule1: "声明式策略：.vibex/steward.yml · CI 抖动分诊已开启",
-    autoRule2: "入站 Webhook：POST /webhooks/github · 签名校验通过",
-    autoRule3: "硬性护栏：严禁自动批准或未经人工确认合并 PR",
+    branchLocal: "本地分支",
+    branchRemote: "远端引用",
+    graphTitle: "提交拓扑图 · 本地 Git",
+    graphHint: "gh CLI · 已复用本机登录",
+    commits: [
+      { lane: 0, color: "#34d399", ref: "main", msg: "chore(release): 准备 v0.2.0 发布清单与说明", sha: "8f42c1a", time: "22 分钟前" },
+      { lane: 1, color: "#f97316", ref: "feat/bot-saygo", msg: "feat(bot): 3 层半透明深度渐变悬浮字幕", sha: "4d91e0b", time: "2 小时前" },
+      { lane: 1, color: "#f97316", ref: "", msg: "feat(speech): SenseVoice Small + Silero VAD 离线管线", sha: "2b80f7c", time: "4 小时前" },
+      { lane: 2, color: "#38bdf8", ref: "feat/project-port", msg: "feat(port): 断点续传分片与远端擦除回执", sha: "9c17a4e", time: "6 小时前" },
+      { lane: 0, color: "#34d399", ref: "origin/main", msg: "perf(remote): 二进制中继帧与压缩协商", sha: "1e65d90", time: "昨天" },
+    ],
+    autoTitle: "Repo Steward 控制台",
+    autoSub: "绑定橘子自动值守 · Balanced 平衡预设",
+    autoKv: [
+      ["自治预设", "Balanced（主动评审，合并严格人工确认）"],
+      ["关注范围", "全部仓库事件（支持贡献者 AuthoredByMe 模式）"],
+      ["策略文件", ".vibex/steward.yml · 已加载"],
+      ["入站 Webhook", "POST /webhooks/github · HMAC 验签通过"],
+      ["预算与并发", "2 个并发 Worker · 400k tokens/日"],
+      ["硬性护栏", "严禁自动批准或未经确认合并 PR"],
+    ],
+    offerHead: "待人工确认提案 · PR #418",
+    offerBody: "检测到 linux-arm64 分片已等待 runner 心跳 14 分钟，批准后即可定向重跑失败分片。",
+    offerApprove: "批准重跑",
+    offerDismiss: "忽略",
+    runsHead: "近期 Steward 审计记录",
+    runs: [
+      ["PR #418 · 多模型深度评审", "14 个文件 · 0 阻塞项", "12 分钟前"],
+      ["PR #415 · Remote v2 兼容验证", "412/412 测试全绿", "2 小时前"],
+      ["运行 #892 · CI 抖动分类器", "已归类为 runner 卡死", "3 小时前"],
+    ],
   },
 };
 
 let repoHubTab = "prs";
+let repoHubPrIndex = 0;
+
+function renderRepoHubCommitGraphSvg(commit, idx, total) {
+  const x = [16, 38, 60];
+  const cx = x[commit.lane] ?? 16;
+  const topLine = idx > 0 ? `<line x1="16" y1="0" x2="16" y2="44" stroke="#34d399" stroke-opacity="0.45" stroke-width="2" />` : `<line x1="16" y1="22" x2="16" y2="44" stroke="#34d399" stroke-opacity="0.45" stroke-width="2" />`;
+  let extra = "";
+  if (idx === 1) {
+    extra = `<path d="M 16 0 C 16 14 38 10 38 22 L 38 44" fill="none" stroke="#f97316" stroke-width="2" />`;
+  } else if (idx === 2) {
+    extra = `<path d="M 38 0 L 38 22 C 38 34 16 32 16 44" fill="none" stroke="#f97316" stroke-width="2" />`;
+  } else if (idx === 3) {
+    extra = `<path d="M 16 0 C 16 12 60 12 60 22 C 60 32 16 32 16 44" fill="none" stroke="#38bdf8" stroke-width="2" />`;
+  } else if (idx === total - 1) {
+    extra = "";
+  }
+  return `
+    <svg width="76" height="44" viewBox="0 0 76 44" aria-hidden="true">
+      ${topLine}
+      ${extra}
+      <circle cx="${cx}" cy="22" r="5" fill="${commit.color}" stroke="var(--vx-card)" stroke-width="2" />
+    </svg>
+  `;
+}
 
 function renderRepoHubPanel(tabKey = repoHubTab) {
   repoHubTab = ["prs", "branches", "automation"].includes(tabKey) ? tabKey : "prs";
   const host = desktopShowcase?.querySelector("[data-repohub-root]");
   if (!host) return;
+  destroyBotAvatars(host);
   const c = REPOHUB_COPY[currentLanguage] ?? REPOHUB_COPY.en;
+  const activePr = c.prs[repoHubPrIndex] ?? c.prs[0];
 
   let bodyHtml = "";
   if (repoHubTab === "prs") {
     bodyHtml = `
-      <div class="vx-rh-split">
-        <div class="vx-rh-list">
-          <div class="vx-rh-row is-selected">
-            <div class="vx-rh-row-top"><i data-lucide="git-pull-request"></i><span>#418 ${c.pr1}</span></div>
-            <div class="vx-rh-row-meta"><span>${c.prAuthor}</span><span class="vx-rh-badge is-green">CI 12/12</span></div>
+      <div class="vx-rh-master-detail">
+        <div class="vx-rh-master">
+          <div class="vx-rh-master-controls">
+            <div class="vx-rh-search"><i data-lucide="search"></i><span>${c.searchPlaceholder}</span></div>
+            <div class="vx-rh-state-seg">
+              ${c.states.map((label, i) => `<span${i === 0 ? ' class="is-active"' : ""}>${label}</span>`).join("")}
+            </div>
           </div>
-          <div class="vx-rh-row">
-            <div class="vx-rh-row-top"><i data-lucide="git-pull-request"></i><span>#415 ${c.pr2}</span></div>
-            <div class="vx-rh-row-meta"><span>+289 −104</span><span class="vx-rh-badge is-green">Reviewed</span></div>
-          </div>
-          <div class="vx-rh-row">
-            <div class="vx-rh-row-top"><i data-lucide="git-pull-request"></i><span>#412 ${c.pr3}</span></div>
-            <div class="vx-rh-row-meta"><span>+194 −42</span><span class="vx-rh-badge">Draft</span></div>
+          <div class="vx-rh-pr-list">
+            ${c.prs
+              .map(
+                (pr, idx) => `
+              <button class="vx-rh-pr-row${idx === repoHubPrIndex ? " is-selected" : ""}" type="button" data-rh-pr="${idx}">
+                <div class="vx-rh-pr-top"><i data-lucide="git-pull-request"></i><span>${pr.num} ${pr.title}</span></div>
+                <div class="vx-rh-pr-meta"><span>${pr.author}</span><span class="vx-rh-badge${pr.badgeOk ? " is-green" : ""}">${pr.badge}</span></div>
+              </button>
+            `,
+              )
+              .join("")}
           </div>
         </div>
         <div class="vx-rh-detail">
-          <div class="vx-rh-row-top"><i data-lucide="git-pull-request"></i><span>#418 ${c.pr1}</span></div>
-          <div class="vx-rh-steward-card">
-            <div class="vx-rh-steward-head">
-              ${renderBotAvatarSvg("preset-kitty", { color: "amber", size: 24, shadow: false })}
-              <span>${c.stewardTitle}</span>
+          <div class="vx-rh-detail-head">
+            <div class="vx-rh-detail-title">
+              <h4>${activePr.title}<span>${activePr.num}</span></h4>
+              <div class="vx-rh-detail-branch">
+                <span class="vx-rh-badge is-green">${c.states[0]}</span>
+                <code>${activePr.branch}</code>
+                <span>→</span>
+                <code>main</code>
+              </div>
             </div>
-            <p>${c.stewardBody}</p>
+            <div class="vx-rh-detail-actions">
+              <button class="vx-rh-btn is-primary" type="button"><i data-lucide="git-merge"></i><span>${c.mergeBtn}</span></button>
+              <button class="vx-rh-btn" type="button"><i data-lucide="eye"></i><span>${c.previewBtn}</span></button>
+              <button class="vx-rh-btn" type="button" aria-label="More"><i data-lucide="ellipsis"></i></button>
+            </div>
           </div>
-          <div class="vx-rh-checks">
-            <div class="vx-rh-check"><small>${c.check1Label}</small><strong>${c.check1Val}</strong></div>
-            <div class="vx-rh-check"><small>${c.check2Label}</small><strong>${c.check2Val}</strong></div>
-            <div class="vx-rh-check"><small>${c.check3Label}</small><strong>${c.check3Val}</strong></div>
+          <div class="vx-rh-subtabs">
+            ${c.subtabs.map((s, i) => `<span${i === 0 ? ' class="is-active"' : ""}>${s}</span>`).join("")}
+          </div>
+          <div class="vx-rh-detail-body">
+            <div class="vx-rh-md-plate">
+              <strong>${activePr.summaryTitle}</strong>
+              ${activePr.summary}
+            </div>
+            <div class="vx-rh-steward-card">
+              <div class="vx-rh-steward-head">
+                ${botAvatarSlot("preset-kitty", { color: "amber", size: 26, state: "idle", mood: "happy", depth: 6 })}
+                <span>${activePr.stewardHead}</span>
+              </div>
+              <p>${activePr.stewardBody}</p>
+            </div>
+            <div class="vx-rh-checks">
+              <div class="vx-rh-check"><small>${c.check1Label}</small><strong>${c.check1Val}</strong></div>
+              <div class="vx-rh-check"><small>${c.check2Label}</small><strong>${c.check2Val}</strong></div>
+              <div class="vx-rh-check"><small>${c.check3Label}</small><strong>${c.check3Val}</strong></div>
+            </div>
           </div>
         </div>
       </div>
     `;
   } else if (repoHubTab === "branches") {
     bodyHtml = `
-      <div class="vx-rh-branches">
-        <div class="vx-rh-branch-row">
-          <span class="vx-rh-branch-ref"><i data-lucide="git-branch"></i>main</span>
-          <span>${c.branchMain}</span>
-          <span class="vx-rh-badge is-green">HEAD · origin/main</span>
+      <div class="vx-rh-branches-split">
+        <div class="vx-rh-branch-side">
+          <div class="vx-rh-branch-sec">${c.branchLocal}</div>
+          <div class="vx-rh-branch-item is-selected"><i data-lucide="git-branch"></i><code>main</code><span>HEAD</span></div>
+          <div class="vx-rh-branch-item"><i data-lucide="git-branch"></i><code>feat/bot-saygo</code><span>+14</span></div>
+          <div class="vx-rh-branch-item"><i data-lucide="git-branch"></i><code>feat/project-port</code><span>+9</span></div>
+          <div class="vx-rh-branch-sec">${c.branchRemote}</div>
+          <div class="vx-rh-branch-item"><i data-lucide="globe"></i><code>origin/main</code><span>synced</span></div>
         </div>
-        <div class="vx-rh-branch-row">
-          <span class="vx-rh-branch-ref"><i data-lucide="git-branch"></i>feat/bot-saygo</span>
-          <span>${c.branchSaygo}</span>
-          <span class="vx-rh-badge">Worktree · +14</span>
-        </div>
-        <div class="vx-rh-branch-row">
-          <span class="vx-rh-branch-ref"><i data-lucide="git-branch"></i>feat/project-port</span>
-          <span>${c.branchPort}</span>
-          <span class="vx-rh-badge">Local Git · +9</span>
+        <div class="vx-rh-graph-pane">
+          <div class="vx-rh-graph-title">
+            <span>${c.graphTitle}</span>
+            <span class="vx-rh-badge is-green">${c.graphHint}</span>
+          </div>
+          <div class="vx-rh-graph-list">
+            ${c.commits
+              .map(
+                (cm, idx) => `
+              <div class="vx-rh-graph-row">
+                ${renderRepoHubCommitGraphSvg(cm, idx, c.commits.length)}
+                <div class="vx-rh-graph-msg">
+                  ${cm.ref ? `<span class="vx-rh-ref-tag" style="background:${cm.color}">${cm.ref}</span>` : ""}
+                  <span>${cm.msg}</span>
+                </div>
+                <span class="vx-rh-sha">${cm.sha}</span>
+                <span class="vx-rh-time">${cm.time}</span>
+              </div>
+            `,
+              )
+              .join("")}
+          </div>
         </div>
       </div>
     `;
   } else {
     bodyHtml = `
-      <div class="vx-rh-detail">
-        <div class="vx-rh-steward-head">
-          ${renderBotAvatarSvg("preset-kitty", { color: "amber", size: 30, mood: "working", shadow: false })}
-          <strong>${c.autoTitle}</strong>
-          <span class="vx-rh-badge is-green">Online</span>
+      <div class="vx-rh-steward-split">
+        <div class="vx-rh-steward-panel">
+          <div class="vx-rh-steward-head">
+            ${botAvatarSlot("preset-kitty", { color: "amber", size: 38, state: "working", mood: "happy", depth: 6 })}
+            <div>
+              <strong>${c.autoTitle}</strong>
+              <div style="font-size:11px;color:var(--vx-muted-fg);font-weight:400">${c.autoSub}</div>
+            </div>
+            <span class="vx-rh-badge is-green" style="margin-left:auto">Online</span>
+          </div>
+          ${c.autoKv.map(([k, v]) => `<div class="vx-rh-kv"><span>${k}</span><strong>${v}</strong></div>`).join("")}
         </div>
-        <div class="vx-rh-branches">
-          <div class="vx-rh-branch-row"><span class="vx-rh-branch-ref"><i data-lucide="eye"></i>Scope</span><span>${c.autoScope}</span><span class="vx-rh-badge">Active</span></div>
-          <div class="vx-rh-branch-row"><span class="vx-rh-branch-ref"><i data-lucide="file-cog"></i>Policy</span><span>${c.autoRule1}</span><span class="vx-rh-badge is-green">Verified</span></div>
-          <div class="vx-rh-branch-row"><span class="vx-rh-branch-ref"><i data-lucide="radio"></i>Webhook</span><span>${c.autoRule2}</span><span class="vx-rh-badge is-green">200 OK</span></div>
-          <div class="vx-rh-branch-row"><span class="vx-rh-branch-ref"><i data-lucide="shield-check"></i>Safety</span><span>${c.autoRule3}</span><span class="vx-rh-badge">Enforced</span></div>
+        <div class="vx-rh-steward-panel">
+          <div class="vx-rh-offer-card">
+            <strong>${c.offerHead}</strong>
+            <p>${c.offerBody}</p>
+            <div class="vx-rh-detail-actions" style="margin-top:10px">
+              <button class="vx-rh-btn is-primary" type="button"><i data-lucide="check"></i><span>${c.offerApprove}</span></button>
+              <button class="vx-rh-btn" type="button">${c.offerDismiss}</button>
+            </div>
+          </div>
+          <div style="font-size:11.5px;font-weight:600;color:var(--vx-muted-fg);margin-top:4px">${c.runsHead}</div>
+          ${c.runs
+            .map(
+              ([title, sub, time]) => `
+            <div class="vx-rh-kv">
+              <div><strong>${title}</strong><div style="font-size:10.5px;color:var(--vx-muted-fg)">${sub}</div></div>
+              <span>${time}</span>
+            </div>
+          `,
+            )
+            .join("")}
         </div>
       </div>
     `;
   }
 
   host.innerHTML = `
-    <div class="vx-rh-head">
-      <div class="vx-rh-repo">
-        <i data-lucide="git-pull-request"></i>
-        <strong>vibex-ai/vibex</strong>
-        <span class="vx-rh-badge">${c.scope}</span>
+    <div class="vx-rh-topbar">
+      <div class="vx-rh-scope">
+        <i data-lucide="git-branch"></i>
+        <span>${c.repo}</span>
+        <i data-lucide="chevron-down"></i>
       </div>
-      <span class="vx-rh-badge is-green">${c.cliBadge}</span>
-    </div>
-    <div class="vx-rh-tabs">
-      <button class="${repoHubTab === "prs" ? "is-active" : ""}" type="button" data-rh-tab="prs"><i data-lucide="git-pull-request"></i><span>${c.tabs.prs}</span><b>3</b></button>
-      <button class="${repoHubTab === "branches" ? "is-active" : ""}" type="button" data-rh-tab="branches"><i data-lucide="git-branch"></i><span>${c.tabs.branches}</span><b>3</b></button>
-      <button class="${repoHubTab === "automation" ? "is-active" : ""}" type="button" data-rh-tab="automation"><i data-lucide="bot"></i><span>${c.tabs.automation}</span><b>1</b></button>
+      <div class="vx-rh-pill-strip" role="tablist">
+        <button class="${repoHubTab === "prs" ? "is-active" : ""}" type="button" data-rh-tab="prs"><span>${c.tabs.prs}</span><b>3</b></button>
+        <button type="button" data-rh-tab="prs"><span>${c.tabs.issues}</span><b>12</b></button>
+        <button type="button" data-rh-tab="branches"><span>${c.tabs.ci}</span></button>
+        <button type="button" data-rh-tab="branches"><span>${c.tabs.releases}</span></button>
+        <button type="button" data-rh-tab="prs"><span>${c.tabs.projects}</span></button>
+        <button class="${repoHubTab === "branches" ? "is-active" : ""}" type="button" data-rh-tab="branches"><span>${c.tabs.branches}</span></button>
+        <button class="${repoHubTab === "automation" ? "is-active" : ""}" type="button" data-rh-tab="automation"><span>${c.tabs.automation}</span></button>
+      </div>
+      <div class="vx-rh-right-tools">
+        <button class="vx-rh-steward-pill" type="button" data-rh-tab="automation">
+          ${botAvatarSlot("preset-kitty", { color: "amber", size: 22, state: "idle", depth: 5 })}
+          <span>${c.stewardName}</span>
+          <span class="vx-rh-steward-dot"></span>
+        </button>
+        <button class="vx-rh-new-btn" type="button"><i data-lucide="plus"></i><span>${c.newBtn}</span></button>
+      </div>
     </div>
     <div class="vx-rh-body">${bodyHtml}</div>
   `;
+  hydrateBotAvatars(host, { reducedMotion: prefersReducedMotion });
   renderIcons();
 }
 
 desktopShowcase?.addEventListener("click", (event) => {
+  const rhPr = event.target.closest("[data-rh-pr]");
+  if (rhPr) {
+    repoHubPrIndex = Number(rhPr.dataset.rhPr) || 0;
+    renderRepoHubPanel("prs");
+    return;
+  }
   const rhTab = event.target.closest("[data-rh-tab]");
   if (rhTab) {
     renderRepoHubPanel(rhTab.dataset.rhTab);
@@ -7823,6 +8079,17 @@ if (desktopApp && desktopCanvas) {
     sweepCloneRefs = new WeakMap();
     desktopCanvas.appendChild(desktopLightApp);
     indexClone(desktopApp, desktopLightApp);
+    const hydrateMirrorAvatars = () => {
+      desktopLightApp?.querySelectorAll("[data-oba-preset]").forEach((slot) => {
+        if (!getMountedAvatar(slot)) {
+          slot.innerHTML = "";
+        }
+      });
+      if (desktopLightApp) {
+        hydrateBotAvatars(desktopLightApp, { reducedMotion: prefersReducedMotion });
+      }
+    };
+    hydrateMirrorAvatars();
     // An innerHTML snapshot doesn't carry live form values; the demo types
     // into them via .value, so copy the current text once on build.
     desktopApp.querySelectorAll("textarea, input").forEach((el) => {
@@ -7912,6 +8179,7 @@ if (desktopApp && desktopCanvas) {
         if (copy.scrollTop !== el.scrollTop) copy.scrollTop = el.scrollTop;
         if (copy.scrollLeft !== el.scrollLeft) copy.scrollLeft = el.scrollLeft;
       });
+      hydrateMirrorAvatars();
     }).observe(desktopApp, { attributes: true, childList: true, characterData: true, subtree: true });
 
     // Scrolls never surface as DOM mutations; mirror them wholesale. The
@@ -8945,23 +9213,26 @@ function renderMobileBotPane() {
   const isZh = currentLanguage === "zh";
   if (hint) hint.textContent = isZh ? "给圆宝发消息，或 /btw 分叉话题…" : "Message Mochi or /btw to fork…";
   if (head) {
+    destroyBotAvatars(head);
     head.innerHTML = `
       <div class="iphone-bot-toprow">
         <span class="iphone-nav-circle" aria-hidden="true"><i data-lucide="menu"></i></span>
         <div class="iphone-bot-center">
-          ${renderBotAvatarSvg("preset-orb", { color: "coral", size: 46, mood: "active", shadow: false })}
+          ${botAvatarSlot("preset-orb", { color: "coral", size: 50, state: "idle", mood: "happy", depth: 6 })}
           <span class="iphone-bot-pill"><i></i>${isZh ? "圆宝 · 完整 Bot 模式" : "Mochi · Full Bot Mode"}</span>
         </div>
         <span class="iphone-nav-circle" aria-hidden="true"><i data-lucide="users"></i></span>
       </div>
     `;
+    hydrateBotAvatars(head, { reducedMotion: prefersReducedMotion });
   }
   if (body) {
+    destroyBotAvatars(body);
     body.innerHTML = `
       <div class="iphone-bot-favs">
-        <div class="iphone-bot-fav">${renderBotAvatarSvg("preset-orb", { color: "coral", size: 34, shadow: false })}<span>${isZh ? "圆宝" : "Mochi"}</span></div>
-        <div class="iphone-bot-fav">${renderBotAvatarSvg("preset-kitty", { color: "amber", size: 34, shadow: false })}<span>${isZh ? "橘子" : "Milo"}</span></div>
-        <div class="iphone-bot-fav">${renderBotAvatarSvg("preset-clover", { color: "emerald", size: 34, mood: "working", shadow: false })}<span>${isZh ? "四叶" : "Clover"}</span></div>
+        <div class="iphone-bot-fav">${botAvatarSlot("preset-orb", { color: "coral", size: 34, state: "idle", mood: "happy", depth: 5 })}<span>${isZh ? "圆宝" : "Mochi"}</span></div>
+        <div class="iphone-bot-fav">${botAvatarSlot("preset-kitty", { color: "amber", size: 34, state: "idle", depth: 5 })}<span>${isZh ? "橘子" : "Milo"}</span></div>
+        <div class="iphone-bot-fav">${botAvatarSlot("preset-clover", { color: "emerald", size: 34, state: "working", depth: 5 })}<span>${isZh ? "四叶" : "Clover"}</span></div>
       </div>
       <div class="bs-bubble is-user">${isZh ? "同步一下 v0.2.0 夜间构建状态和群聊室进展。" : "Sync the v0.2.0 nightly status and War Room progress."}</div>
       <div class="bs-bubble is-bot">${isZh ? "全部平台构建已全绿，四叶在 build-linux 上跑完了 412 项远端测试。这是实时 Agent Canvas：" : "All platform builds are green and Clover passed 412 tests on build-linux. Here is your inline Agent Canvas:"}</div>
@@ -8974,6 +9245,7 @@ function renderMobileBotPane() {
         </div>
       </div>
     `;
+    hydrateBotAvatars(body, { reducedMotion: prefersReducedMotion });
   }
   renderIcons();
 }
@@ -9279,6 +9551,10 @@ botShowcase = initBotShowcase({
   getLanguage: () => currentLanguage,
   renderIcons,
   prefersReducedMotion,
+});
+
+hydrateBotAvatars(document.querySelector("#product"), {
+  reducedMotion: prefersReducedMotion,
 });
 
 applyLanguage(currentLanguage, { persist: false });

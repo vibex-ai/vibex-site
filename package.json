@@ -10,7 +10,8 @@
     "frames": "node scripts/tui-frames.mjs"
   },
   "dependencies": {
-    "lucide": "^0.468.0"
+    "lucide": "^0.468.0",
+    "open-bot-avatar": "^0.5.2"
   },
   "devDependencies": {
     "jsdom": "^30.0.1",

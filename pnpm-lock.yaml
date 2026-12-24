@@ -11,6 +11,9 @@ importers:
       lucide:
         specifier: ^0.468.0
         version: 0.468.0
+      open-bot-avatar:
+        specifier: ^0.5.2
+        version: 0.5.2
     devDependencies:
       jsdom:
         specifier: ^30.0.1
@@ -450,6 +453,9 @@ packages:
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
+  open-bot-avatar@0.5.2:
+    resolution: {integrity: sha512-JjSYD9Bd5M6dSKOTr+eD7T3v4Ef9ErxYmTE3UCmSPSLLqsqq4yss3SvYEk8STTq4qEHfJGJYsjg3Dalct6Vphw==}
+
   parse5@8.0.1:
     resolution: {integrity: sha512-z1e/HMG90obSGeidlli3hj7cbocou0/wa5HacvI3ASx34PecNjNQeaHNo5WIZpWofN9kgkqV1q5YvXe3F0FoPw==}
 
@@ -880,6 +886,8 @@ snapshots:
   mdn-data@2.27.1: {}
 
   nanoid@3.3.18: {}
+
+  open-bot-avatar@0.5.2: {}
 
   parse5@8.0.1:
     dependencies:
